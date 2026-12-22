@@ -162,7 +162,7 @@ var W = [
  v7:['1 Corinthians 13:7','bears all things, believes all things, hopes all things, and endures all things.','Love keeps bearing, keeps believing, keeps hoping.']},
 
 {t:'Our Direction', tool:'vow', tn:'The marriage statement',
- intro:'A good marriage is not only face to face. It is also side by side, looking in the same direction.\n\nThis week, take out the marriage statement you wrote on the Fun Day, finish it and frame it. Eight weeks is not the end. It is the start of your family’s new habits.',
+ intro:'A good marriage is not only face to face. It is also side by side, looking in the same direction.\n\nThis week, take out the marriage statement you wrote on the Fun Gathering, finish it and frame it. Eight weeks is not the end. It is the start of your family’s new habits.',
  v1:['Psalm 127:1','Unless Yahweh builds the house, they who build it labor in vain.','For a home to stand firm, it needs a strength greater than our own.'],
  d:[
   {t:'What our family values most', r:'Every family has things it values most, yet they are rarely said aloud. Honesty? Being there for each other? Generosity to others?\n\nWhen they go unsaid and life gets busy, the most important things are the first to be sacrificed. Today each of you names three, and see which ones match. Those that match are your family’s foundation.', a:'Each name three things “our family values most”, and find the ones you share.', v:['Amos 3:3','Do two walk together, unless they have agreed?','Two people go far only when they are heading the same way.']},
@@ -533,7 +533,7 @@ function wake(on) {
 function vHost() {
   var h, i, u, L, sg, x;
   if (HOST.u < 0) {
-    h = back('Me', 'nav', 'me') + '<h1>Fun Day host page</h1><p class="sub">Connect to a large screen and tap each unit in order. The teaching is all in the videos; the host only needs to follow the page.</p>';
+    h = back('Me', 'nav', 'me') + '<h1>Fun Gathering host page</h1><p class="sub">Connect to a large screen and tap each unit in order. The teaching is all in the videos; the host only needs to follow the page.</p>';
     for (i = 0; i < SCHED.length; i++) {
       u = SCHED[i];
       h += '<div class="card row" data-a="hunit" data-p="' + i + '"><div><span class="wn">' + u[0] + ' ' + T('min', u[2]) + '</span><b>' + u[1] + (u[3] >= 0 ? ' ' + LESSON[u[3]].t : '') + '</b>' + (u[3] >= 0 ? '<p>' + LESSON[u[3]].s + '</p>' : '') + '</div><span class="arr">›</span></div>';
@@ -595,12 +595,12 @@ function gradImage() {
 }
 
 function vOnboard() {
-  return '<div class="hero"><div class="logo">💞</div><h1>321 Couples Together</h1><p>The eight weeks after the Fun Day: five minutes a day, one date a week.</p></div>' +
+  return '<div class="hero"><div class="logo">💞</div><h1>321 Couples Together</h1><p>The eight weeks after the Fun Gathering: five minutes a day, one date a week.</p></div>' +
     '<div class="card"><label>My name</label><input id="n0" maxlength="12" placeholder="e.g. David">' +
     '<label>My spouse’s name</label><input id="n1" maxlength="12" placeholder="e.g. Sarah (may be left blank)">' +
     '<p class="hint">If you share this phone, you can switch “who is using it” at the top of the screen. If you each use your own phone, leave your spouse’s name blank.</p>' +
     '<label>First day of the eight weeks</label><input id="sd" type="date" value="' + ymd(today0()) + '">' +
-    '<p class="hint">Usually the day after the Fun Day. Every seven days the next week opens automatically.</p></div>' +
+    '<p class="hint">Usually the day after the Fun Gathering. Every seven days the next week opens automatically.</p></div>' +
     '<div class="card soft"><b>What you write stays on this phone.</b><p>Notes, reviews and apology drafts are never uploaded and no one else can see them. Clearing your browser data deletes them too.</p></div>' +
     btn('start', 'Begin the eight weeks');
 }
@@ -675,7 +675,7 @@ function vWeeks() {
 }
 
 function vTools() {
-  var p = pos(), cur = p.w ? W[p.w - 1].tool : '', h = '<h1>Toolbox</h1><p class="sub">The six tools from the Fun Day, ready whenever you need them.</p><div class="grid">', i, t;
+  var p = pos(), cur = p.w ? W[p.w - 1].tool : '', h = '<h1>Toolbox</h1><p class="sub">The six tools from the Fun Gathering, ready whenever you need them.</p><div class="grid">', i, t;
   for (i = 0; i < TOOLS.length; i++) {
     t = TOOLS[i];
     h += '<div class="tool" data-a="tool" data-p="' + t[0] + '">' + (cur === t[0] ? '<span class="now">This week</span>' : '') + '<div class="ti">' + t[3] + '</div><b>' + t[1] + '</b><p>' + t[2] + '</p></div>';
@@ -794,16 +794,16 @@ function vMe() {
   h += '<div class="card"><h3>Our record</h3><p>' + T('donen', esc(nm(0)), countDone(0)) + (solo() ? '' : T('sep') + T('donen', esc(nm(1)), countDone(1))) + '</p><p>' + T('ndates', dateCount()) + T('sep2') + T('ndeps', S.dep.length) + T('sep2') + T('nmeets', S.meet.length) + '</p></div>';
   h += '<div class="card"><label>' + T('lang') + '</label><div class="pills">' + (function () { var o = '', i; for (i = 0; i < LANGS.length; i++) { o += LANGS[i][1] ? '<a class="pill" href="' + LANGS[i][1] + '">' + LANGS[i][0] + '</a>' : '<span class="pill on">' + LANGS[i][0] + '</span>'; } return o; })() + '</div></div>';
   h += '<div class="card soft"><b>About your data</b><p>Unpaired, everything stays on this phone and nothing is uploaded. Once paired, only completion status, love deposits, date nights, submitted reviews, family meeting conclusions and the marriage statement are synced; notes and drafts stay on your phone. In a group, others see only your names, whether you had a date this week, and chat messages; the companion can also see whether each weekly item was done.</p></div>';
-  h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 Our check-in</b><p>Before starting, in Week 8, and six months on</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 Fun Day host page</b><p>On the day: connect a large screen, follow the schedule, play and time</p></div><span class="arr">›</span></div>';
+  h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 Our check-in</b><p>Before starting, in Week 8, and six months on</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 Fun Gathering host page</b><p>On the day: connect a large screen, follow the schedule, play and time</p></div><span class="arr">›</span></div>';
   h += btn('nav', 'I need help', 'help', 'ghost') + btn('reset', 'Delete all my data', null, 'danger');
-  h += '<p class="sign">Xinpu Friend Church · Kingdom 321 Air Fellowship<br>Preview 0.5</p>';
+  h += '<p class="sign">Xinpu Friend Church · Kingdom 321 Air Fellowship<br>Preview 0.5.1</p>';
   return h;
 }
 
 function vHelp() {
   var h = back('Back', 'nav', 'today') + '<h1>I need help</h1><div class="card warn"><b>If you or your children are in danger right now, call your local emergency number immediately.</b></div>', i;
   h += '<div class="card"><h3>In these situations, please seek professional help first</h3><ul><li>Physical violence, threats, or living in ongoing fear</li><li>Being restricted in movement, money or contact with others</li><li>Addiction to alcohol, gambling, drugs or the like</li><li>An ongoing affair</li><li>Severe depression, or thoughts of harming yourself</li></ul><p>The tools in this app are for couples where both are safe and equal. In an unsafe relationship you do not need to apologize first or take the blame first. It is not your fault.</p></div>';
-  h += '<div class="card soft"><p>You can also contact your companion couple or the Fun Day care team privately. What you share will be kept confidential.</p><p>Nothing you tap on this page is recorded.</p></div>';
+  h += '<div class="card soft"><p>You can also contact your companion couple or the Fun Gathering care team privately. What you share will be kept confidential.</p><p>Nothing you tap on this page is recorded.</p></div>';
   return h;
 }
 
