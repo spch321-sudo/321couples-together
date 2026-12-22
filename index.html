@@ -56,7 +56,7 @@ ul{margin:.2rem 0;padding-left:1.2rem}li{margin:.3rem 0}
 .wkc.lock{opacity:.6}.wkc.lock .wkh{cursor:default}
 .days{border-top:1px solid #F0E4D4}.dayr{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid #F7EEE2;cursor:pointer}
 .dk{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EFE3D2;color:#8A6A55;text-align:center;line-height:1.9rem;font-size:.9rem;font-weight:700}.dk.ok{background:#4E9A57;color:#fff}
-.hero{text-align:center;padding:.5rem 0 .5rem}.cover{display:block;width:100%;max-width:22rem;margin:0 auto .8rem;border-radius:1.2rem;box-shadow:0 3px 12px rgba(90,50,20,.2)}.logo{font-size:3.4rem;line-height:1.2}
+.hero{text-align:center;padding:.5rem 0 .5rem}.cover{display:block;width:100%;max-width:22rem;margin:0 auto .8rem;border-radius:1.2rem;box-shadow:0 3px 12px rgba(90,50,20,.2)}.tcover{margin-bottom:1.1rem}.logo{font-size:3.4rem;line-height:1.2}
 .vimg{display:block;width:100%;border-radius:.8rem;margin-top:1rem;box-shadow:0 2px 8px rgba(90,50,20,.15)}
 .helpl{display:block;margin:2rem auto 0;border:0;background:none;color:#A08672;text-decoration:underline;font:inherit;font-size:.9rem;min-height:2.6rem}
 .sign{text-align:center;color:#B9A594;font-size:.8rem;margin-top:1.5rem}
@@ -608,6 +608,7 @@ function vOnboard() {
 function vToday() {
   var p = pos(), h = '', x, done, t, dn, nd, i;
   if (S.pause) { h += '<div class="card warn" data-a="tool" data-p="pause"><b>暫停中</b>　<span id="pz"></span>　點這裡查看</div>'; }
+  h += '<img class="cover tcover" src="cover.jpg" alt="">';
   if (p.pre) {
     h += '<div class="card"><h2>' + T('startson', showD(parseD(S.start))) + '</h2><p>' + T('prestart', p.pre) + '</p></div>';
   } else if (p.grad) {
