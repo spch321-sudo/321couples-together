@@ -65,6 +65,9 @@ nav button{flex:1;border:0;background:none;color:#A08672;font:inherit;font-size:
 .from{display:block;color:#A08672;font-size:.78rem}.from a,.board a{color:#C8553D;text-decoration:underline;cursor:pointer}
 .board{width:100%;border-collapse:collapse;font-size:.95rem}.board th{color:#8A6A55;font-size:.8rem;text-align:left;padding:.3rem .2rem;border-bottom:1px solid #EADBC8}.board td{padding:.55rem .2rem;border-bottom:1px solid #F4E8D8;vertical-align:top}
 nav button span{position:relative}.badge{display:none;position:absolute;top:0;right:-.5rem;width:.6rem;height:.6rem;border-radius:50%;background:#D7263D}.badge.on{display:block}
+main.wide{max-width:60rem;font-size:1.25rem}main.wide .tm.big{font-size:6rem}.tm.last{color:#D7263D}.act.big{font-size:1.5rem}.bigl li{font-size:1.3rem;font-weight:600;margin:.8rem 0}
+.pill.num{min-width:3rem;min-height:3rem;font-size:1.1rem}
+.vid{position:relative;padding-top:56.25%}.vid iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;border-radius:.8rem}
 #toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:#3B2A22;color:#fff;border-radius:2rem;padding:.6rem 1.2rem;font-size:.95rem;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}#toast.on{opacity:.95}
 </style>
 </head>
@@ -189,10 +192,33 @@ var GUIDE = [
  {o:'八週以來，你們家最大的改變是什麼？', s:['我們選了哪三個習慣要留下來？','願意的話，唸出你們的婚姻宣言。'], tip:'這是結業聚會。為每一家祝福；邀請願意的夫妻成為下一梯的陪伴員，不勉強。'}
 ];
 
+var LESSON = [
+ {t:'重新看見你', s:'友誼與愛的存款', talk:['互問「愛的地圖」：你最近最大的壓力是什麼？你現在最期待的一件事是什麼？','各說三件我欣賞對方的事。'], play:'把一句感謝寫在便利貼上，貼在對方的手冊封面。'},
+ {t:'聽懂你的心', s:'傾聽與表達', talk:['用發言卡談一件小事，不談家裡最大的衝突。','每人各當一次說的人和聽的人。聽的人只複述：「你的意思是……對嗎？」'], play:'背對背畫圖：一人描述圖形，一人照著畫。'},
+ {t:'吵架也能更靠近', s:'衝突、暫停與修復', talk:['約定我們家的暫停手勢。','各說一句：「上次吵架，我可以負責的那一份是……」'], play:'從修復語句卡挑出三句「我說得出口的」，交換給對方看。'},
+ {t:'我們是一隊', s:'金錢、家務、孩子、雙方父母', talk:['定出「超過多少錢要先商量」的金額。','在家務清單上各勾一項「我願意接手的事」。'], play:'單手合作：夫妻各只用一隻手，一起綁好一個蝴蝶結。'},
+ {t:'親密再升溫', s:'饒恕、情感與身體的親密', talk:['各自寫下一件想向對方道歉的事，用完整的四句說出來。','談一談：什麼時候我最感到被你愛？'], play:'本堂不安排團體活動，全程保持安靜。'},
+ {t:'一起走向哪裡', s:'共同方向與婚姻宣言', talk:['一起寫婚姻宣言的三句話。','各自寫一封情書，當場交給對方，回家再讀。'], play:'安靜書寫，不安排活動。'}
+];
+var SEG = [['看',18,'播放課程影片'],['練',20,'夫妻兩人私下對話'],['樂',7,'小活動'],['定',5,'各自在手冊寫下「我要先做的一件事」']];
+var SCHED = [
+ ['09:00','報到迎賓',30,-1,'領名牌與夫妻手冊，拍一張「今天的我們」迎賓合照。'],
+ ['09:30','開場與破冰',30,-1,'歡迎大家。三個原則：夫妻的事只在夫妻之間談；改變從我開始；人比事重要。接著玩「默契大考驗」：夫妻背對背，同時舉牌回答十題。'],
+ ['10:00','第 1 堂',50,0,''],['10:50','茶點',15,-1,'自由交流。'],['11:05','第 2 堂',50,1,''],
+ ['11:55','午餐約會',80,-2,'兩人一桌，用約會題卡聊天。不談孩子的功課，不談工作。'],
+ ['13:15','同樂時間',30,-1,'夫妻猜歌、比手畫腳、兩人三腳接力。夫妻永遠同一隊；不設懲罰；可以不參加；每個活動不超過十分鐘。'],
+ ['13:45','第 3 堂',50,2,''],['14:35','第 4 堂',50,3,''],['15:25','下午茶',15,-1,'自由交流。'],['15:40','第 5 堂',50,4,''],['16:30','第 6 堂',50,5,''],
+ ['17:20','祝福禮與啟動',25,-1,'夫妻面對面牽手，彼此祝福；可以一起，也可以安靜坐著。安裝 App、兩人配對、加入小家，最後拍大合照。']
+];
+var LUNCH = ['我們第一次約會，你印象最深的是什麼？','這一年你最開心的一天是哪一天？','如果下個月多出三天假，你想怎麼過？','你小時候最喜歡的一道菜是誰做的？','最近有什麼事，你很希望我多問你一句？','你覺得我哪一點和剛認識時最不一樣？','有什麼事是你一直想學、還沒開始的？','我做的哪一件小事，讓你覺得被照顧？','十年後的某個早晨，你希望我們在做什麼？','今天到現在，你最想記住的一刻是什麼？'];
+var VIDEO = ['', '', '', '', '', ''];
+var SVQ = ['我們每天至少有一次好好說話的時間。','我常對另一半說出具體的感謝。','另一半說話時，我能專心聽完。','意見不同時，我們能平靜地談。','吵架之後，我們知道怎麼和好。','做錯事時，我能向另一半好好道歉。','錢的事，我們能坦白商量。','家務與照顧家人的分工，我覺得公平。','我們有固定的兩人時間。','我對我們的婚姻整體感到滿意。'];
+
 var KEY = 'cf321v1';
 var API = 'https://couples-sync.spch321.workers.dev';
 var SYNCING = 0, SYNCT = 0, PAIR = {};
 var GP = 0, GT = 0, GDRAFT = '';
+var HOST = {u: -1, seg: -1, end: 0, card: 0}, SV = {t: '', a: []}, WL = null;
 var S = null;
 var V = {n: 'today'};
 var TK = {who: 0, t0: 0};
@@ -453,6 +479,102 @@ function vGroup() {
   return h;
 }
 
+function svWhich() {
+  var sv = S.sv || {}, me = S.who, p = pos();
+  if (!(sv.pre && sv.pre[me])) { return 'pre'; }
+  if ((p.grad || p.w === 8) && !(sv.post && sv.post[me])) { return 'post'; }
+  if (dayIdx() >= 180 && !(sv.fu && sv.fu[me])) { return 'fu'; }
+  return '';
+}
+function svAvg(a) { var n = 0, i; if (!a) { return 0; } for (i = 0; i < a.length; i++) { n += a[i]; } return Math.round(n / a.length * 10) / 10; }
+function vSurvey() {
+  var t = SV.t || svWhich(), me = S.who, sv = S.sv || {}, h = back('我的', 'nav', 'me') + '<h1>我們的小測驗</h1>', i, j, nmT = {pre: '開始前', post: '第 8 週', fu: '半年後'}, a, b;
+  if (t) {
+    SV.t = t;
+    h += '<p class="sub">' + nmT[t] + '的測驗，' + esc(nm(me)) + ' 作答。十句話，憑直覺選：1 是很不符合，5 是非常符合。你的分數另一半看不到。</p>';
+    for (i = 0; i < SVQ.length; i++) {
+      h += '<div class="card"><label>' + (i + 1) + '. ' + SVQ[i] + '</label><div class="pills">';
+      for (j = 1; j <= 5; j++) { h += '<button class="pill num ' + (SV.a[i] === j ? 'on' : '') + '" data-a="svp" data-p="' + i + '-' + j + '">' + j + '</button>'; }
+      h += '</div></div>';
+    }
+    return h + btn('svsend', '送出') + '<p class="hint">分數會以匿名方式送出，只用來統計課程整體的幫助有多大，不含暱稱，也不會和你們的其他資料連在一起。</p>';
+  }
+  a = sv.pre && sv.pre[me]; b = (sv.fu && sv.fu[me]) || (sv.post && sv.post[me]);
+  h += '<div class="card main ctr"><div class="tag">' + esc(nm(me)) + ' 的平均分數</div><div class="tm big">' + svAvg(a) + (b ? ' → ' + svAvg(b) : '') + '</div><p>' + (b ? '開始前 → ' + ((sv.fu && sv.fu[me]) ? '半年後' : '第 8 週') : '第 8 週時再做一次，就能看見改變。') + '</p></div>';
+  h += '<table class="board"><tr><th>題目</th><th>開始前</th>' + (b ? '<th>之後</th>' : '') + '</tr>';
+  for (i = 0; i < SVQ.length; i++) { h += '<tr><td>' + SVQ[i] + '</td><td>' + (a ? a[i] : '－') + '</td>' + (b ? '<td>' + b[i] + (b[i] > a[i] ? ' ↑' : '') + '</td>' : '') + '</tr>'; }
+  return h + '</table><p class="hint">分數沒有好壞，它只是讓你看見自己走到哪裡。</p>';
+}
+function wake(on) {
+  try {
+    if (on && navigator.wakeLock && !WL) { navigator.wakeLock.request('screen').then(function (l) { WL = l; })['catch'](function () {}); }
+    if (!on && WL) { WL.release(); WL = null; }
+  } catch (e) {}
+}
+function vHost() {
+  var h, i, u, L, sg, x;
+  if (HOST.u < 0) {
+    h = back('我的', 'nav', 'me') + '<h1>同樂會主持頁</h1><p class="sub">接上大螢幕後，照順序點每個單元。課程內容都在影片裡，主持人只需要照頁面按鍵。</p>';
+    for (i = 0; i < SCHED.length; i++) {
+      u = SCHED[i];
+      h += '<div class="card row" data-a="hunit" data-p="' + i + '"><div><span class="wn">' + u[0] + '　' + u[2] + ' 分鐘</span><b>' + u[1] + (u[3] >= 0 ? '　' + LESSON[u[3]].t : '') + '</b>' + (u[3] >= 0 ? '<p>' + LESSON[u[3]].s + '</p>' : '') + '</div><span class="arr">›</span></div>';
+    }
+    return h;
+  }
+  u = SCHED[HOST.u];
+  h = back('流程表', 'hunit', '-1') + '<div class="wk">' + u[0] + '　' + u[2] + ' 分鐘</div>';
+  if (u[3] < 0) {
+    h += '<h1>' + u[1] + '</h1><div class="read"><p>' + u[4] + '</p></div>';
+    if (u[3] === -2) { h += '<div class="card main ctr"><div class="tag">約會題卡 ' + (HOST.card + 1) + ' / ' + LUNCH.length + '</div><p class="act big">' + LUNCH[HOST.card] + '</p>' + btn('hcard', '下一題', null, 'ghost') + '</div>'; }
+    h += '<div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : u[2] + ':00') + '</div>' + (HOST.end ? btn('hstop', '停止計時', null, 'ghost') : btn('hgo', '開始倒數 ' + u[2] + ' 分鐘', u[2])) + '</div>';
+  } else {
+    L = LESSON[u[3]];
+    h += '<h1>' + u[1] + '　' + L.t + '</h1><p class="sub">' + L.s + '</p><div class="pills">';
+    for (i = 0; i < SEG.length; i++) { h += '<button class="pill ' + (HOST.seg === i ? 'on' : '') + '" data-a="hseg" data-p="' + i + '">' + SEG[i][0] + '　' + SEG[i][1] + ' 分</button>'; }
+    h += '</div>';
+    if (HOST.seg < 0) { h += '<div class="card soft"><p>每堂四段：看影片 18 分鐘，夫妻對話 20 分鐘，小活動 7 分鐘，寫下行動 5 分鐘。點上面的段落開始。</p></div>'; }
+    else {
+      sg = SEG[HOST.seg];
+      h += '<div class="card main"><div class="tag">' + sg[0] + '　' + sg[2] + '</div>';
+      if (HOST.seg === 0) { x = VIDEO[u[3]]; h += x ? '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(x) + '" allowfullscreen></iframe></div>' : '<p class="act">請播放第 ' + (u[3] + 1) + ' 堂課程影片。</p><p class="hint">影片上架後，會直接顯示在這裡。</p>'; }
+      else if (HOST.seg === 1) { h += '<ul class="bigl"><li>' + L.talk[0] + '</li><li>' + L.talk[1] + '</li></ul><p class="hint">兩人私下對話，其他人聽不到。請播放輕音樂。</p>'; }
+      else if (HOST.seg === 2) { h += '<p class="act big">' + L.play + '</p>'; }
+      else { h += '<p class="act big">我要先做的一件事</p><p>只寫我自己可以做的，不寫對方該做的。</p>'; }
+      h += '</div><div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : sg[1] + ':00') + '</div>' + (HOST.end ? btn('hstop', '停止計時', null, 'ghost') : btn('hgo', '開始倒數 ' + sg[1] + ' 分鐘', sg[1])) + '</div>';
+    }
+  }
+  if (HOST.u < SCHED.length - 1) { h += btn('hunit', '下一個單元：' + SCHED[HOST.u + 1][1], HOST.u + 1, 'ghost'); }
+  return h;
+}
+function gradImage() {
+  var c = document.createElement('canvas'), ctx, y, f = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif', url, d0 = parseD(S.start), d1 = parseD(S.start), i;
+  d1.setDate(d1.getDate() + 55);
+  c.width = 1080; c.height = 1350; ctx = c.getContext('2d');
+  if (!ctx) { toast('這個瀏覽器無法產生圖片'); return; }
+  ctx.fillStyle = '#FBF5EC'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = '#E9C9A8'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, 964, 1234);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#A88B76'; ctx.font = '36px ' + f; ctx.fillText('321夫妻同行 · 八週結業', 540, 190);
+  ctx.fillStyle = '#C8553D'; ctx.font = 'bold 84px ' + f; ctx.fillText(nm(0) + (S.names[1] ? ' ♥ ' + S.names[1] : ''), 540, 330);
+  ctx.fillStyle = '#8A6A55'; ctx.font = '34px ' + f; ctx.fillText(ymd(d0) + ' ～ ' + ymd(d1), 540, 400);
+  ctx.fillStyle = '#3B2A22'; ctx.font = 'bold 54px ' + f;
+  ctx.fillText('約會 ' + dateCount() + ' 次', 540, 540);
+  ctx.fillText('愛的存款 ' + S.dep.length + ' 筆', 540, 630);
+  ctx.fillText('家庭會議 ' + S.meet.length + ' 次', 540, 720);
+  y = 860;
+  if (S.vow[0] || S.vow[2]) {
+    ctx.fillStyle = '#A88B76'; ctx.font = '32px ' + f; ctx.fillText('我們的婚姻宣言', 540, y); y += 60;
+    ctx.fillStyle = '#3B2A22'; ctx.font = '40px ' + f;
+    if (S.vow[0]) { y = wrapText(ctx, '我們家最看重' + S.vow[0], 540, y, 840, 58); }
+    if (S.vow[2]) { y = wrapText(ctx, '未來一年，我們要一起' + S.vow[2], 540, y, 840, 58); }
+  }
+  ctx.fillStyle = '#8A6A55'; ctx.font = '30px ' + f; ctx.fillText('三股合成的繩子不容易折斷。　傳道書 4:12', 540, 1210);
+  ctx.fillStyle = '#B9A594'; ctx.font = '24px ' + f; ctx.fillText('貴格會新埔教會 · 國度321空中團契', 540, 1258);
+  try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { toast('無法產生圖片'); return; }
+  $('gout').innerHTML = '<img class="vimg" alt="結業卡" src="' + url + '"><a class="btn ghost" download="結業卡.jpg" href="' + url + '">下載圖片</a><p class="hint">也可以長按圖片儲存。</p>';
+}
+
 function vOnboard() {
   return '<div class="hero"><div class="logo">💞</div><h1>321夫妻同行</h1><p>同樂會之後的八週：每天 5 分鐘，每週一次約會。</p></div>' +
     '<div class="card"><label>我的暱稱</label><input id="n0" maxlength="12" placeholder="例如：志明">' +
@@ -470,7 +592,7 @@ function vToday() {
   if (p.pre) {
     h += '<div class="card"><h2>八週將在 ' + showD(parseD(S.start)) + ' 開始</h2><p>還有 ' + p.pre + ' 天。在這之前，工具箱裡的六個工具都可以先用。</p></div>';
   } else if (p.grad) {
-    h += '<div class="card grad"><div class="logo">🎉</div><h2>八週走完了</h2><p>' + esc(nm(0)) + (solo() ? '' : ' 和 ' + esc(nm(1))) + '，謝謝你們一起走到這裡。</p><p>八週不是結束，是你們家新習慣的開始。每個月至少一次約會夜，工具箱隨時可以用。</p>' + btn('tab', '看看我們的婚姻宣言', 'vow', 'ghost') + '</div>';
+    h += '<div class="card grad"><div class="logo">🎉</div><h2>八週走完了</h2><p>' + esc(nm(0)) + (solo() ? '' : ' 和 ' + esc(nm(1))) + '，謝謝你們一起走到這裡。</p><p>八週不是結束，是你們家新習慣的開始。每個月至少一次約會夜，工具箱隨時可以用。</p>' + btn('gcard', '做一張結業卡') + '<div id="gout"></div>' + btn('tab', '看看我們的婚姻宣言', 'vow', 'ghost') + '</div>';
     h += '<div class="card"><h3>我們的八週</h3><p>' + esc(nm(0)) + ' 完成 ' + countDone(0) + ' 項' + (solo() ? '' : '，' + esc(nm(1)) + ' 完成 ' + countDone(1) + ' 項') + '；約會 ' + dateCount() + ' 次。</p>' + btn('nav', '回看八週內容', 'weeks', 'ghost') + '</div>';
   } else {
     x = W[p.w - 1];
@@ -488,6 +610,7 @@ function vToday() {
     h += '<div class="card row" data-a="date" data-p="' + p.w + '"><div><b>約會夜</b><p>' + t + '</p></div><span class="arr">›</span></div>';
   }
   if (S.sync) { nd = newDeps(); for (i = 0; i < nd.length && i < 3; i++) { h = '<div class="card ok" data-a="tool" data-p="deposit">💛 ' + esc(nm(nd[i].w)) + '：謝謝你今天' + esc(nd[i].a) + (nd[i].b ? '，這讓我' + esc(nd[i].b) : '') + '。</div>' + h; } }
+  if (svWhich() && !p.pre) { h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 ' + (svWhich() === 'pre' ? '開始前，先做個一分鐘小測驗' : (svWhich() === 'post' ? '八週了，再做一次小測驗' : '半年了，再做一次小測驗')) + '</b><p>十句話，看見自己走到哪裡</p></div><span class="arr">›</span></div>'; }
   h += '<div class="card row" data-a="nav" data-p="weeks"><div><b>📅 八週進度</b><p>回看或補做每一天</p></div><span class="arr">›</span></div>';
   if (!S.sync && !S.names[1]) { h += '<div class="card row" data-a="nav" data-p="pair"><div><b>📱 和另一半的手機配對</b><p>配對後可以看到彼此今天是否完成</p></div><span class="arr">›</span></div>'; }
   h += '<div class="card row" data-a="tool" data-p="deposit"><div><b>💛 送一句感謝</b><p>我已經存了 ' + depCount(S.who) + ' 筆愛的存款</p></div><span class="arr">›</span></div>';
@@ -651,8 +774,9 @@ function vMe() {
   h += '<label>「聖經怎麼說」</label><div class="pills"><button class="pill ' + (!S.set.bible ? 'on' : '') + '" data-a="bible" data-p="0">點開才顯示</button><button class="pill ' + (S.set.bible ? 'on' : '') + '" data-a="bible" data-p="1">直接顯示</button></div></div>';
   h += '<div class="card"><h3>我們的紀錄</h3><p>' + esc(nm(0)) + ' 完成 ' + countDone(0) + ' 項' + (solo() ? '' : '，' + esc(nm(1)) + ' 完成 ' + countDone(1) + ' 項') + '</p><p>約會 ' + dateCount() + ' 次；愛的存款 ' + S.dep.length + ' 筆；家庭會議 ' + S.meet.length + ' 次</p></div>';
   h += '<div class="card soft"><b>關於你的資料</b><p>沒有配對時，所有內容只存在這支手機裡，不會上傳。配對後，只同步完成狀態、愛的存款、約會夜、送出的回顧、家庭會議結論與婚姻宣言；筆記和草稿仍然只在你的手機。加入小家後，小家的人只看得到你們的暱稱、這週有沒有約會，和聊天室的訊息；陪伴員另外看得到每週各項「有沒有做」。</p></div>';
+  h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 我們的小測驗</b><p>開始前、第 8 週、半年後各一次</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 同樂會主持頁</b><p>當天接大螢幕，照流程播放與計時</p></div><span class="arr">›</span></div>';
   h += btn('nav', '我需要幫助', 'help', 'ghost') + btn('reset', '刪除我的全部資料', null, 'danger');
-  h += '<p class="sign">貴格會新埔教會 · 國度321空中團契<br>試用版 0.3.1</p>';
+  h += '<p class="sign">貴格會新埔教會 · 國度321空中團契<br>試用版 0.4</p>';
   return h;
 }
 
@@ -684,11 +808,13 @@ function render() {
   else if (n === 'help') { h = vHelp(); }
   else if (n === 'pair') { h = vPair(); }
   else if (n === 'group') { h = vGroup(); }
+  else if (n === 'host') { h = vHost(); }
+  else if (n === 'survey') { h = vSurvey(); }
   else { h = vToday(); }
   top = '<header><span class="brand">321夫妻同行</span>' + (S.sync ? (S.sync.paired ? '<span class="who">🔗 ' + esc(nm(S.sync.me)) + '</span>' : '') : (solo() ? '' : '<button class="who" data-a="who">現在是：<b>' + esc(nm(S.who)) + '</b> ⇄</button>')) + '</header>';
-  cur = (n === 'day') ? (V.b === 6 ? 'dates' : 'today') : ((n === 'deposit' || n === 'talk' || n === 'pause' || n === 'sorry' || n === 'meet' || n === 'vow') ? 'tools' : (n === 'help' || n === 'pair' ? 'me' : (n === 'weeks' ? 'today' : n)));
+  cur = (n === 'day') ? (V.b === 6 ? 'dates' : 'today') : ((n === 'deposit' || n === 'talk' || n === 'pause' || n === 'sorry' || n === 'meet' || n === 'vow') ? 'tools' : (n === 'help' || n === 'pair' || n === 'host' || n === 'survey' ? 'me' : (n === 'weeks' ? 'today' : n)));
   for (i = 0; i < tabs.length; i++) { nav += '<button class="' + (cur === tabs[i][0] ? 'on' : '') + '" data-a="nav" data-p="' + tabs[i][0] + '"><span>' + tabs[i][2] + (tabs[i][0] === 'group' ? '<i id="gbadge" class="badge' + (S.grp && n !== 'group' && (S.grp.last || 0) > (S.grp.read || 0) ? ' on' : '') + '"></i>' : '') + '</span>' + tabs[i][1] + '</button>'; }
-  $('app').innerHTML = top + '<main>' + h + '<button class="helpl" data-a="nav" data-p="help">我需要幫助</button></main><nav>' + nav + '</nav>';
+  $('app').innerHTML = top + '<main' + (n === 'host' ? ' class="wide"' : '') + '>' + h + '<button class="helpl" data-a="nav" data-p="help">我需要幫助</button></main><nav>' + nav + '</nav>';
   tick();
 }
 
@@ -697,6 +823,7 @@ function tick() {
   var now = new Date().getTime(), e, left;
   if (!S) { return; }
   e = $('tkt'); if (e) { e.textContent = mmss(Math.floor((now - TK.t0) / 1000)); }
+  if (HOST.end) { left = Math.ceil((HOST.end - now) / 1000); e = $('htm'); if (e) { e.textContent = left > 0 ? mmss(left) : '時間到'; e.className = 'tm big' + (left <= 60 ? ' last' : ''); } if (left <= 0 && !HOST.rang) { HOST.rang = 1; if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400]); } catch (x2) {} } } }
   if (S.pause) {
     left = Math.ceil((S.pause - now) / 1000);
     e = $('pz'); if (e) { e.textContent = left > 0 ? '還有 ' + mmss(left) : '時間到了，回來談吧'; }
@@ -760,7 +887,7 @@ function act(a, p, el) {
   }
   if (a === 'nav') { if (V.n === 'group' && $('gm')) { GDRAFT = $('gm').value; } if (p === 'group' && S.grp) { S.grp.read = S.grp.last || 0; save(); } go(p); if (p === 'group') { gpoll(); } return; }
   if (a === 'tab') { go(p); return; }
-  if (a === 'who') { if (S.sync) { return; } S.who = other(); save(); render(); toast('現在是 ' + nm(S.who)); return; }
+  if (a === 'who') { if (S.sync) { return; } S.who = other(); SV = {t: '', a: []}; save(); render(); toast('現在是 ' + nm(S.who)); return; }
   if (a === 'day') { k = p.split('-'); w = +k[0]; d = +k[1]; if (!unlocked(w)) { toast('這一週還沒開啟'); return; } go('day', w, d); return; }
   if (a === 'done') { k = p.split('-'); w = +k[0]; d = +k[1]; if (d === 1 && !(S.first[w] && S.first[w][S.who])) { toast('先寫下這週你要先做的一件事'); return; } markDone(w, d); render(); toast(bothDone(w, d) && !solo() ? '今天我們都做到了！' : '做到了，很好！'); return; }
   if (a === 'wtog') { w = +p; go('weeks', V.a === w ? 0 : w); return; }
@@ -835,6 +962,22 @@ function act(a, p, el) {
   if (a === 'ggreet') { GDRAFT = (p ? p + '，' : '') + '這週還好嗎？記得把約會夜排進去喔 💞'; render(); if ($('gm')) { $('gm').focus(); } return; }
   if (a === 'gset') { y = {gname: $('gn').value, at: $('ga').value, link: $('gl').value.replace(/^\s+|\s+$/g, '')}; if (y.link && !/^https:\/\//.test(y.link)) { toast('視訊連結要以 https:// 開頭'); return; } gapi('/g/set', y, function (j) { if (j.ok) { toast('已儲存'); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } gpoll(); } else { toast('無法儲存'); } }); return; }
   if (a === 'gleave') { if (!window.confirm('確定要離開這個小家嗎？')) { return; } gapi('/g/leave', {}, function () {}); S.grp = null; GDRAFT = ''; save(); go('group'); toast('已離開小家'); return; }
+  if (a === 'hunit') { HOST.u = +p; HOST.seg = -1; HOST.end = 0; HOST.rang = 0; HOST.card = 0; wake(HOST.u >= 0); render(); window.scrollTo(0, 0); return; }
+  if (a === 'hseg') { HOST.seg = +p; HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hgo') { HOST.end = new Date().getTime() + (+p) * 60000; HOST.rang = 0; wake(1); render(); return; }
+  if (a === 'hstop') { HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hcard') { HOST.card = (HOST.card + 1) % LUNCH.length; render(); return; }
+  if (a === 'gcard') { gradImage(); return; }
+  if (a === 'svp') { k = p.split('-'); SV.a[+k[0]] = +k[1]; x = el.parentNode.querySelectorAll('.pill'); for (i = 0; i < x.length; i++) { x[i].className = 'pill num' + (i + 1 === +k[1] ? ' on' : ''); } return; }
+  if (a === 'svsend') {
+    for (i = 0; i < SVQ.length; i++) { if (!SV.a[i]) { toast('第 ' + (i + 1) + ' 題還沒選'); return; } }
+    if (!S.sv) { S.sv = {}; } if (!S.sv[SV.t]) { S.sv[SV.t] = [null, null]; }
+    S.sv[SV.t][S.who] = SV.a.slice(0, 10);
+    if (!S.aid) { S.aid = [uidn(), uidn()]; }
+    x = {aid: S.aid[S.who], t: SV.t, a: SV.a.slice(0, 10)};
+    try { fetch(API + '/survey', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(x)})['catch'](function () {}); } catch (e) {}
+    SV = {t: '', a: []}; save(); render(); window.scrollTo(0, 0); toast('謝謝你，已經記下來了'); return;
+  }
   if (a === 'fs') { S.set.fs = +p; save(); render(); return; }
   if (a === 'bible') { S.set.bible = +p; save(); render(); return; }
   if (a === 'reset') { if (window.confirm('確定要刪除這支手機上的全部資料嗎？刪除後無法復原。')) { if (S.sync) { api('/me', 'DELETE', null, function () {}); } if (S.grp) { gapi('/g/leave', {}, function () {}); } try { localStorage.removeItem(KEY); } catch (e) {} S = null; V = {n: 'today'}; render(); } return; }

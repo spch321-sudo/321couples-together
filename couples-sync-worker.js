@@ -1,6 +1,6 @@
 // couples-sync：321夫妻同行 的夫妻配對與同步（Cloudflare Worker + D1，綁定名稱 DB）
-// 資料表會自動建立。首頁回傳 {"ok":true,"service":"couples-sync","v":2,"group":true}
-const V = 2;
+// 資料表會自動建立。首頁回傳 {"ok":true,"service":"couples-sync","v":3,"group":true,"survey":true}
+const V = 3;
 const ALLOW = ['https://spch321-sudo.github.io'];
 const CODE_MS = 10 * 60 * 1000;
 let inited = false;
@@ -16,7 +16,8 @@ async function init(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS grp (id TEXT PRIMARY KEY, code TEXT UNIQUE, name TEXT, at TEXT, link TEXT, created INTEGER)'),
     db.prepare('CREATE TABLE IF NOT EXISTS gmem (tok TEXT PRIMARY KEY, gid TEXT, fam TEXT, name TEXT, role TEXT, sum TEXT, ts INTEGER)'),
     db.prepare('CREATE TABLE IF NOT EXISTS gmsg (id INTEGER PRIMARY KEY AUTOINCREMENT, gid TEXT, fam TEXT, name TEXT, text TEXT, ts INTEGER)'),
-    db.prepare('CREATE INDEX IF NOT EXISTS gmsg_g ON gmsg (gid, id)')
+    db.prepare('CREATE INDEX IF NOT EXISTS gmsg_g ON gmsg (gid, id)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS survey (aid TEXT, t TEXT, a TEXT, ts INTEGER, PRIMARY KEY (aid, t))')
   ]);
   inited = true;
 }
@@ -169,9 +170,18 @@ export default {
     try {
       const db = env.DB;
       await init(db);
-      if (req.method === 'GET' && p === '/') return out(req, { ok: true, service: 'couples-sync', v: V, group: true });
+      if (req.method === 'GET' && p === '/') return out(req, { ok: true, service: 'couples-sync', v: V, group: true, survey: true });
       let b = {};
       if (req.method === 'POST') { try { b = await req.json(); } catch (e) { return out(req, { ok: false, err: 'json' }, 400); } }
+
+      if (req.method === 'POST' && p === '/survey') {
+        // 匿名前後測：不含暱稱，也不與夫妻或小家資料相連
+        if (await limited(req, db, now)) return out(req, { ok: false, err: 'slow' }, 429);
+        const aid = str(b.aid, 40), t = str(b.t, 4), a = Array.isArray(b.a) ? b.a.slice(0, 10).map(x => Math.max(1, Math.min(5, Number(x) || 0))) : [];
+        if (!/^[0-9a-z]{8,40}$/.test(aid) || ['pre', 'post', 'fu'].indexOf(t) < 0 || a.length !== 10) return out(req, { ok: false, err: 'bad' }, 400);
+        await db.prepare('INSERT INTO survey (aid, t, a, ts) VALUES (?,?,?,?) ON CONFLICT(aid, t) DO UPDATE SET a = excluded.a, ts = excluded.ts').bind(aid, t, JSON.stringify(a), now).run();
+        return out(req, { ok: true });
+      }
 
       if (req.method === 'POST' && p.indexOf('/g/') === 0) return await group(req, db, p, b, now);
 
