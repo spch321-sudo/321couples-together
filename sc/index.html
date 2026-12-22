@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>321夫妻同行</title>
+<meta name="theme-color" content="#C8553D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="夫妻同行">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+html{font-size:18px;-webkit-text-size-adjust:100%}html.fs1{font-size:20px}html.fs2{font-size:23px}
+*{box-sizing:border-box}
+body{margin:0;background:#FBF5EC;color:#3B2A22;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;padding-top:calc(.5rem + env(safe-area-inset-top));background:#FBF5EC;border-bottom:1px solid #EADBC8}
+.brand{font-weight:700;color:#C8553D}
+span.who{display:inline-flex;align-items:center}
+.who{border:1px solid #C8553D;background:#fff;color:#C8553D;border-radius:2rem;padding:.35rem .8rem;font-size:.85rem;min-height:2.4rem}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 7rem}
+h1{font-size:1.55rem;line-height:1.35;margin:.3rem 0 .4rem}h2{font-size:1.25rem;line-height:1.4;margin:.2rem 0 .5rem}h3{font-size:1.05rem;margin:1.4rem 0 .5rem;color:#8A6A55}
+p{margin:.4rem 0}.sub{color:#8A6A55;margin-bottom:1rem}.hint{color:#A08672;font-size:.85rem}
+.wk{color:#C8553D;font-weight:700;font-size:.9rem;letter-spacing:.05em}.th{margin-top:0}
+.card{background:#fff;border-radius:1rem;padding:1rem 1.1rem;margin:.7rem 0;box-shadow:0 1px 3px rgba(90,50,20,.08)}
+.card.main{border-left:.35rem solid #C8553D}.card.soft{background:#F4E8D8;box-shadow:none}.card.ok{background:#E4F1DF;color:#2F6B35;font-weight:700;text-align:center}
+.card.warn{background:#FCE9D6;border:1px solid #E7A260}.card.grad{text-align:center}.ctr{text-align:center}
+.card.row{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.card.row p{color:#8A6A55;font-size:.9rem;margin:0}
+.arr{color:#C8553D;font-size:1.6rem;padding-left:.6rem}
+.tag{display:inline-block;background:#F7DDD3;color:#C8553D;font-size:.8rem;font-weight:700;border-radius:.5rem;padding:.1rem .6rem;margin-bottom:.3rem}
+.act{font-size:1.1rem;font-weight:600}
+.btn{display:block;width:100%;min-height:3.2rem;margin:1rem 0 .4rem;border:0;border-radius:1rem;background:#C8553D;color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;line-height:3.2rem;padding:0 1rem;cursor:pointer}
+.btn.ghost{background:#fff;color:#C8553D;border:2px solid #C8553D;line-height:3rem}.btn.danger{background:#fff;color:#A33;border:1px solid #D9B5B5;font-weight:400;font-size:.95rem}
+.back{border:0;background:none;color:#C8553D;font-size:1rem;padding:.4rem 0;min-height:2.6rem;font-family:inherit}
+label{display:block;font-weight:700;margin:.6rem 0 .3rem}
+input,textarea{width:100%;font:inherit;color:inherit;border:1.5px solid #DCC9B4;border-radius:.7rem;padding:.65rem .8rem;background:#FFFDF9}
+input:focus,textarea:focus{outline:none;border-color:#C8553D}
+.read p{font-size:1.05rem;margin:.9rem 0}
+.verse{background:#F4E8D8;border-radius:1rem;padding:.8rem 1.1rem;margin:.7rem 0}.verse summary{font-weight:700;color:#8A6A55;cursor:pointer;min-height:2rem}
+.vt{font-size:1.05rem;font-weight:600}.vr{color:#8A6A55;font-size:.85rem}.vn{color:#5E4636}
+.chips{display:flex;gap:.5rem;margin:.6rem 0}.chip{background:#EFE3D2;color:#8A6A55;border-radius:2rem;padding:.25rem .9rem;font-size:.9rem}.chip.ok{background:#E4F1DF;color:#2F6B35;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.tool{position:relative;background:#fff;border-radius:1rem;padding:1rem;text-align:center;box-shadow:0 1px 3px rgba(90,50,20,.08);cursor:pointer}
+.tool p{color:#8A6A55;font-size:.85rem;margin:0}.ti{font-size:2.2rem;line-height:1.3}.now{position:absolute;top:.5rem;right:.5rem;background:#C8553D;color:#fff;font-size:.7rem;border-radius:.5rem;padding:0 .4rem}
+.dep .from,.card .from{display:block;color:#A08672;font-size:.8rem}
+.talk{text-align:center}.spk{color:#8A6A55;font-size:1.1rem}.spn{font-size:2.8rem;font-weight:800;color:#C8553D;line-height:1.3}
+.tm{font-size:2rem;font-weight:700;color:#8A6A55;margin:.6rem 0;font-variant-numeric:tabular-nums}.tm.big{font-size:3.6rem;color:#C8553D}
+.talk .card{text-align:left}
+.rp{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:.7rem 1rem;margin:.45rem 0}.star{font-size:1.5rem;color:#CDB9A5;padding-left:.6rem}.star.on{color:#E0A021}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.pill{border:1.5px solid #DCC9B4;background:#fff;color:#8A6A55;border-radius:2rem;padding:.3rem .9rem;font:inherit;font-size:.9rem;min-height:2.4rem}a.pill,span.pill{display:inline-flex;align-items:center;text-decoration:none}
+.pill.on{background:#C8553D;border-color:#C8553D;color:#fff;font-weight:700}
+.qc{display:flex;gap:.7rem;font-size:1.05rem}.qn{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:#F7DDD3;color:#C8553D;text-align:center;line-height:1.8rem;font-weight:700;font-size:.9rem}
+ul{margin:.2rem 0;padding-left:1.2rem}li{margin:.3rem 0}
+.wkc{padding:0;overflow:hidden}.wkh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;cursor:pointer}.wkh p{margin:0;color:#8A6A55;font-size:.9rem}.wn{display:block;color:#C8553D;font-size:.8rem;font-weight:700}
+.wkc.lock{opacity:.6}.wkc.lock .wkh{cursor:default}
+.days{border-top:1px solid #F0E4D4}.dayr{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid #F7EEE2;cursor:pointer}
+.dk{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EFE3D2;color:#8A6A55;text-align:center;line-height:1.9rem;font-size:.9rem;font-weight:700}.dk.ok{background:#4E9A57;color:#fff}
+.hero{text-align:center;padding:1.5rem 0 .5rem}.logo{font-size:3.4rem;line-height:1.2}
+.vimg{display:block;width:100%;border-radius:.8rem;margin-top:1rem;box-shadow:0 2px 8px rgba(90,50,20,.15)}
+.helpl{display:block;margin:2rem auto 0;border:0;background:none;color:#A08672;text-decoration:underline;font:inherit;font-size:.9rem;min-height:2.6rem}
+.sign{text-align:center;color:#B9A594;font-size:.8rem;margin-top:1.5rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #EADBC8;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:#A08672;font:inherit;font-size:.72rem;padding:.4rem 0 .5rem;min-height:3.4rem}nav button span{display:block;font-size:1.35rem;line-height:1.3}nav button.on{color:#C8553D;font-weight:700}
+.msg{background:#fff;border-radius:1rem 1rem 1rem .3rem;padding:.6rem .9rem;margin:.45rem 3rem .45rem 0;box-shadow:0 1px 3px rgba(90,50,20,.08);word-break:break-word}.msg.me{background:#F7DDD3;border-radius:1rem 1rem .3rem 1rem;margin:.45rem 0 .45rem 3rem}
+.from{display:block;color:#A08672;font-size:.78rem}.from a,.board a{color:#C8553D;text-decoration:underline;cursor:pointer}
+.board{width:100%;border-collapse:collapse;font-size:.95rem}.board th{color:#8A6A55;font-size:.8rem;text-align:left;padding:.3rem .2rem;border-bottom:1px solid #EADBC8}.board td{padding:.55rem .2rem;border-bottom:1px solid #F4E8D8;vertical-align:top}
+nav button span{position:relative}.badge{display:none;position:absolute;top:0;right:-.5rem;width:.6rem;height:.6rem;border-radius:50%;background:#D7263D}.badge.on{display:block}
+main.wide{max-width:60rem;font-size:1.25rem}main.wide .tm.big{font-size:6rem}.tm.last{color:#D7263D}.act.big{font-size:1.5rem}.bigl li{font-size:1.3rem;font-weight:600;margin:.8rem 0}
+.pill.num{min-width:3rem;min-height:3rem;font-size:1.1rem}
+.vid{position:relative;padding-top:56.25%}.vid iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;border-radius:.8rem}
+#toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:#3B2A22;color:#fff;border-radius:2rem;padding:.6rem 1.2rem;font-size:.95rem;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}#toast.on{opacity:.95}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+var W = [
+{t:'爱的存款', tool:'deposit', tn:'每天一句具体的感谢',
+ intro:'感情像一本存折。一句感谢、一个拥抱、一次专心听，都是存款；一句挖苦、一个白眼，都是提款。研究婚姻的学者发现，稳定的夫妻存款远多于提款，大约五比一。\n\n这一周只练一件事：每天存一笔。',
+ v1:['哥林多前书 13:4','爱是恒久忍耐，又有恩慈。','爱不是一时的感觉，而是每天一点一点的耐心和善意。'],
+ d:[
+  {t:'谢谢你记得', r:'志明每天出门前，水壶总是满的。结婚十二年，他从来没想过是谁装的。直到妻子出差一周，他连续五天带着空水壶上班，才发现原来有一个人，每天早上比他早起五分钟。\n\n我们最容易忽略的，往往是对方每天都在做的事。因为每天都有，就以为理所当然。感谢不需要等到大事，一壶水、一句「路上小心」、一件折好的衣服，都值得说一声谢谢。\n\n具体的感谢是最好的存款。不是说「你辛苦了」，而是说「谢谢你今天帮我装水，这让我觉得有人惦记我」。', a:'传一则讯息，谢谢对方今天做的一件小事。', v:['箴言 16:24','良言如同蜂房，使心觉甘甜，使骨得医治。','一句好话，能让听的人从心里甜到骨子里。']},
+  {t:'放下手边的事', r:'淑芬下班回家，兴冲冲地说今天被主管称赞。先生盯着手机回了一句「喔，不错啊」。她没有再说下去。\n\n对方每一次开口，其实都是在敲门：「你在吗？」放下手机、转过身、看着他，就是开门。这个动作只要三秒，却是感情帐户里很大的一笔存款。', a:'今天对方开口时，放下手机，看着他听完。', v:['箴言 18:13','未曾听完先回答的，便是他的愚昧和羞辱。','先听完，再回答。这是对人最基本的尊重。']},
+  {t:'我欣赏你的一点', r:'我们很会指出对方哪里没做好，却很少说出对方哪里好。不是没看见，是觉得「他应该知道」。其实他不知道。\n\n欣赏要说出口才算数，而且越具体越好。不是「你人很好」，而是「你对我妈说话很有耐心，我很感动」。', a:'当面说出一个我欣赏对方的特质，并举一个例子。', v:['以弗所书 4:29','只要随事说造就人的好话，叫听见的人得益处。','话可以拆毁人，也可以建造人。选建造的那一种。']},
+  {t:'不用开口的帮忙', r:'建国发现太太每晚睡前都会把隔天的早餐备好。有一天他提早起床，把早餐做了。太太什么都没说，只是那天出门前多抱了他一下。\n\n爱不只是感觉，也是行动。不等对方开口就伸手，是在说：「你的辛苦，我看见了。」', a:'不等对方开口，主动做一件平常他做的事。', v:['加拉太书 5:13','总要用爱心互相服事。','爱最实在的样子，就是为对方动手做一件事。']}
+ ],
+ date:{t:'重温第一次约会', cards:['我们第一次约会，你印象最深的是什么？','当时我的哪一点吸引你？','这些年，你觉得我们哪里变得更好了？','这一周我做的哪一件小事，你有感觉到？','下次约会，你想去哪里？'], ideas:['回到一个有回忆的地方','在家重现当年那一餐','翻出旧照片，一边看一边聊']},
+ v7:['帖撒罗尼迦前书 5:18','凡事谢恩；因为这是神在基督耶稣里向你们所定的旨意。','感谢是一种可以练出来的眼光：先看见已经有的。']},
+
+{t:'听懂你的心', tool:'talk', tn:'发言卡、手机篮',
+ intro:'夫妻吵架，多半不是因为事情本身，而是因为语气，还有「你根本没在听」。听懂不等于同意，但人要先被听懂，才听得进去。\n\n这一周练发言卡：拿卡的人说，另一个人只复述，不反驳、不解释、不给建议。',
+ v1:['箴言 25:11','一句话说得合宜，就如金苹果在银网子里。','说得对，还要说得是时候、说得让人听得下去。'],
+ d:[
+  {t:'先听完再说', r:'对方话说到一半，我们心里已经在准备反驳。于是两个人都在说，没有人在听。\n\n今天试一件事：对方说话时，心里只做一件事，就是听懂他。等他说完，先说「你的意思是……对吗？」再说自己的想法。你会发现，很多架根本不用吵。', a:'今天对方说话时，先复述一次：「你的意思是……对吗？」', v:['雅各书 1:19','你们各人要快快地听，慢慢地说，慢慢地动怒。','听要快，说要慢，生气更要慢。']},
+  {t:'手机放进篮子', r:'一家人坐在同一张沙发上，各自看着自己的萤幕，是现代家庭最常见的画面。人在，心不在。\n\n今晚吃完饭，把两支手机一起放进篮子二十分钟。不用谈大事，聊聊今天就好。二十分钟的专心，胜过两小时的心不在焉。', a:'晚餐后 20 分钟，两支手机一起放进篮子。', v:['箴言 15:23','口善应对，自觉喜乐；话合其时，何等美好。','在对的时候好好说上几句话，是很美的事。']},
+  {t:'不急着给建议', r:'太太说：「今天好累。」先生说：「那你早点睡啊。」太太更累了。她要的不是办法，是有人懂。\n\n下次对方诉苦时，先别急着解决，试着说：「听起来你今天真的很不容易。」被懂的人，自己就有力气了。', a:'对方诉苦时不给建议，只说一句听懂他感受的话。', v:['罗马书 12:15','与喜乐的人要同乐；与哀哭的人要同哭。','先陪他站在同一个心情里，再谈别的。']},
+  {t:'问一个好问题', r:'结婚越久，越容易以为自己已经完全了解对方。其实人一直在变。他现在最担心什么？最期待什么？你知道吗？\n\n好奇是爱的一种。今天问对方一个你不知道答案的问题，然后好好听。', a:'问对方：「最近有什么事，是你很希望我多问一句的？」', v:['箴言 20:5','人心怀藏谋略，好像深水，惟明哲人才能汲引出来。','人的心像深井，要有耐心的人才打得出水来。']}
+ ],
+ date:{t:'用发言卡聊一个梦想', cards:['如果不用考虑钱和时间，你最想做什么？','你小时候的梦想是什么？现在还想吗？','这几年，你放下了哪一个心愿？','我可以怎样支持你想做的事？','我们可以一起完成的一个小梦想是什么？'], ideas:['找一家安静的咖啡店','晚饭后散步，边走边聊','孩子睡了以后，在客厅泡一壶茶']},
+ v7:['歌罗西书 4:6','你们的言语要常常带着和气，好像用盐调和，就可知道该怎样回答各人。','和气的话像调味的盐，让人听得进去。']},
+
+{t:'好好吵架', tool:'pause', tn:'暂停与修复',
+ intro:'冲突本身不伤婚姻，伤婚姻的是四种方式：批评、轻视、防卫、冷战。每一种都有解药：温和开场、多说欣赏、承担自己的一份、喊暂停再回来。\n\n这一周约定全家的暂停手势，并且背一句修复语句。',
+ v1:['以弗所书 4:26','生气却不要犯罪；不可含怒到日落。','可以生气，但不要让气过夜。'],
+ d:[
+  {t:'换一个开场', r:'「你每次都这样！」这句话一出口，后面的对话就已经输了，因为对方只听见攻击。\n\n同一件事换个说法：「我觉得有点累，因为碗堆了两天，我需要你帮忙。」说感受、说原因、说需要，不说「你总是」。开场柔和，结局就不一样。', a:'今天有不满时，用「我觉得……因为……我需要……」开场。', v:['箴言 15:1','回答柔和，使怒消退；言语暴戾，触动怒气。','同一件事，柔和地说和凶着说，结果完全不同。']},
+  {t:'喊暂停不是逃跑', r:'人在气头上，心跳加快，脑子里只剩下战斗或逃跑。这时候说的话，没有一句是有用的。\n\n喊暂停不是逃避，是保护我们的关系。规则只有两条：喊暂停的人要说出几点回来；时间到了，一定回来。', a:'和对方再确认一次：我们家的暂停手势，和回来的时间。', v:['箴言 17:14','纷争的起头如水放开，所以，在争闹之先必当止息争竞。','吵架像堤防开了口，越早停下来越好。']},
+  {t:'我的那一份', r:'吵架时我们都是律师，专门替自己辩护。「还不是因为你……」这句话会让战火再烧一轮。\n\n其实每一次冲突，几乎都有自己的一份，哪怕只有一成。先认那一成：「这一点是我不对。」先道歉的人不是输，是先得胜。', a:'想一次最近的争执，对对方说：「我可以负责的那一份是……」', v:['马太福音 7:3','为甚么看见你弟兄眼中有刺，却不想自己眼中有梁木呢？','先看自己的问题，再看别人的。']},
+  {t:'一句修复的话', r:'幸福的夫妻不是不吵架，而是吵到一半，有人会伸出手。一句「我刚才说得太重了」、一个笨拙的笑话、轻轻碰一下对方的手，都是在说：「我们比这件事重要。」\n\n修复的话不必漂亮，只要说得出口。', a:'到工具箱的修复语句卡，挑一句我说得出口的，今天用一次。', v:['箴言 19:11','人有见识就不轻易发怒；宽恕人的过失便是自己的荣耀。','不轻易发火、肯放过别人的错，是一个人的光彩。']}
+ ],
+ date:{t:'散步约会', cards:['我们的暂停手势好不好用？要不要改？','吵架时，我做什么会让你更难受？','吵架时，我做什么会让你比较容易冷静？','哪一句修复的话，你最希望听到我说？','上一次和好，是谁先伸手的？谢谢他。'], ideas:['到附近公园走三十分钟','沿着河边或海边走一段','买两杯饮料，边走边喝']},
+ v7:['罗马书 12:18','若是能行，总要尽力与众人和睦。','和睦要尽力去求，从最亲近的人开始。']},
+
+{t:'饶恕与重新开始', tool:'sorry', tn:'完整的道歉',
+ intro:'没有饶恕的伤，会变成夫妻之间的一面墙。饶恕不是说对方没错，而是决定不再拿这件事当武器。\n\n道歉也有方法。完整的道歉有四句：我做了什么、这让你怎样、对不起请你原谅我、以后我会怎么做。\n\n外遇、暴力、成瘾这类重大的伤害，不是靠这些练习处理的，请按页面下方的「我需要帮助」。',
+ v1:['歌罗西书 3:13','倘若这人与那人有嫌隙，总要彼此包容，彼此饶恕；主怎样饶恕了你们，你们也要怎样饶恕人。','我们能饶恕人，是因为自己先被饶恕了。'],
+ d:[
+  {t:'把话说完整', r:'「好啦，对不起啦。」这种道歉常常让对方更生气，因为听起来只想赶快结束。\n\n完整的道歉要说出我做了什么，也要说出这带给对方什么感受。当对方听见「这让你觉得不被尊重」，他才知道你真的懂了。', a:'为一件小事，用工具箱「完整的道歉」说出四句话。', v:['雅各书 5:16','所以你们要彼此认罪，互相代求，使你们可以得医治。','肯向对方承认自己的错，关系才会得医治。']},
+  {t:'不再翻旧帐', r:'「你上次也是这样！」「三年前你还……」翻旧帐是吵架最有力的武器，也是最伤人的。\n\n饶恕就是把这本帐阖起来。不是忘记，而是决定不再拿出来用。今天想一件你常翻出来的旧事，在心里对自己说：这一笔，我不再提了。', a:'选一件常翻的旧帐，决定从今天起不再提。', v:['哥林多前书 13:5','不做害羞的事，不求自己的益处，不轻易发怒，不计算人的恶。','爱不记帐，不把对方的错一笔一笔存起来。']},
+  {t:'饶恕是一个决定', r:'很多人以为要等到不痛了才能饶恕。其实次序相反：先决定饶恕，感觉才慢慢跟上来。\n\n饶恕也不是一次完成的，同一件事可能要饶恕很多次。每一次想起来又难受时，就再说一次：我选择放下。', a:'想一件还放不下的小事，对自己说：「我选择放下。」如果是重大的伤害，请找陪伴员或专业辅导谈。', v:['以弗所书 4:32','并要以恩慈相待，存怜悯的心，彼此饶恕，正如神在基督里饶恕了你们一样。','用被饶恕过的心，去饶恕身边的人。']},
+  {t:'谢谢你包容我', r:'我们常记得自己包容了对方多少，却很少想到对方也一直在包容我们。我的坏脾气、我的健忘、我的固执，他都看在眼里，还是选择留在我身边。\n\n今天换个方向想：他包容了我什么？然后说一声谢谢。', a:'对对方说：「谢谢你包容我的……」', v:['彼得前书 4:8','最要紧的是彼此切实相爱，因为爱能遮掩许多的罪。','真实的爱，盖得过许多的亏欠。']}
+ ],
+ date:{t:'安静的晚餐', cards:['这些年，你包容我最多的是什么？','有哪一次我的道歉，让你觉得真的被懂了？','哪一件事你已经原谅我了，但我还没好好谢谢你？','我们之间有没有一件小事，今天可以一起放下？','重新开始的我们，你最期待什么？'], ideas:['在家煮一顿简单的晚餐，点一盏小灯','找一家安静的小餐馆','饭后一起洗碗，慢慢聊']},
+ v7:['马太福音 6:12','免我们的债，如同我们免了人的债。','这是耶稣教人祷告的一句话：求饶恕的人，也要饶恕人。']},
+
+{t:'钱的对话', tool:'meet', tn:'家庭会议（金钱）',
+ intro:'钱是夫妻压力的第一名。吵的往往不是数字，而是钱背后的东西：安全感、自由、被尊重。\n\n这一周开第一次家庭会议，先谈钱：这周的收支，还有「超过多少钱要先商量」的金额。固定时间谈，就不必在出事的时候谈。',
+ v1:['箴言 21:5','殷勤筹划的，足致丰裕；行事急躁的，都必缺乏。','钱的事要坐下来好好计划，不要临时、冲动。'],
+ d:[
+  {t:'钱背后的故事', r:'他舍不得花，可能因为小时候家里常为钱发愁；她喜欢买东西给家人，可能因为那是她家表达爱的方式。\n\n每个人用钱的习惯，背后都有一段故事。不了解故事，就只看见「小气」或「浪费」。今天先不评论，只听故事。', a:'问对方：「你小时候，家里是怎么看待钱的？」', v:['马太福音 6:21','因为你的财宝在哪里，你的心也在那里。','钱怎么用，看得出一个人心里最在乎什么。']},
+  {t:'记一笔，不评论', r:'很多夫妻不敢谈钱，是因为一谈就变成审问：「你买这个干嘛？」\n\n今天做一个小练习：各自记下今天的一笔花费，晚上互相说一声，谁都不评论。目的不是查帐，而是练习在钱的事上彼此透明、彼此安心。', a:'记下今天的一笔花费，告诉对方，彼此不评论。', v:['路加福音 16:10','人在最小的事上忠心，在大事上也忠心。','小钱上诚实的人，大事上也靠得住。']},
+  {t:'多少钱要先商量', r:'他觉得三千块的东西自己决定就好，她觉得超过一千就该说一声。没有谁对谁错，只是没有约定。\n\n订一个两人都同意的金额：超过这个数字，先商量再买。这条线不是限制，是尊重。我们的钱，我们一起决定。', a:'和对方订出「超过多少钱要先商量」的金额。', v:['箴言 15:22','不先商议，所谋无效；谋士众多，所谋乃成。','重要的事先商量，才做得成。']},
+  {t:'够用就是富足', r:'我们常以为再多赚一点，就不会为钱吵架了。其实收入增加，想要的也跟着增加。\n\n知足不是不努力，而是看见已经有的：有地方住、有饭吃、有一个人一起过日子。两个人一起数算已经有的，比一起烦恼还没有的，更能让家安稳。', a:'和对方一起说出三样「我们已经有、值得感谢的东西」。', v:['提摩太前书 6:6','然而，敬虔加上知足的心便是大利了。','心里知足，本身就是很大的财富。']}
+ ],
+ date:{t:'咖啡约会', cards:['你第一次自己赚到钱是什么时候？','钱最能带给你的是什么：安全、自由，还是别的？','在钱的事上，我做什么会让你比较安心？','如果有一笔意外的钱，你想怎么用？','五年后，我们希望家里的财务是什么样子？'], ideas:['找一家喜欢的咖啡店，一人一杯','在家冲两杯咖啡，坐在阳台','逛市场，定一个小预算一起买菜']},
+ v7:['希伯来书 13:5','你们存心不可贪爱钱财，要以自己所有的为足。','不被钱牵着走，为已经有的感到满足。']},
+
+{t:'家务、孩子与双方父母', tool:'meet', tn:'家庭会议（分工）',
+ intro:'家务、孩子、双方父母，是夫妻最常卡住的三件实事。卡住的原因多半不是不愿意，而是没说清楚：谁做什么、谁累了、谁去跟自己的爸妈说。\n\n这一周的家庭会议谈分工。记得，我们是一队，对手是问题，不是对方。',
+ v1:['传道书 4:9','两个人总比一个人好，因为二人劳碌同得美好的果效。','两个人一起扛，比一个人硬撑好得多。'],
+ d:[
+  {t:'看不见的家务', r:'洗碗、倒垃圾看得见；记得缴费、想明天吃什么、注意卫生纸快用完，这些看不见的事同样累人。\n\n常常一个人以为自己做了一半，另一个人却觉得什么都是自己在扛。今天各自写下自己平常做的事，交换看一看，先不争辩，只说「原来你做了这些」。', a:'各写五件自己平常在做的家事，交换看，说一声谢谢。', v:['加拉太书 6:2','你们各人的重担要互相担当，如此，就完全了基督的律法。','看见对方肩上的担子，伸手帮他扛。']},
+  {t:'主动接手一件事', r:'「你需要帮忙可以叫我啊。」这句话听起来体贴，其实是把「发现」和「分配」的责任都留给了对方。\n\n真正的分担是自己看见、自己动手，而且把一件事从头到尾接过来。今天选一件平常是对方做的事，不用他开口，你来。', a:'主动接手一件平常对方做的家务，从头做到尾。', v:['腓立比书 2:4','各人不要单顾自己的事，也要顾别人的事。','不只看自己手上的事，也留意对方的需要。']},
+  {t:'在孩子面前同一队', r:'爸爸说不行，妈妈说好吧，孩子很快就学会找谁比较有用。教养上最重要的不是谁的方法对，而是两个人口径一致。\n\n有不同意见，等孩子不在场再谈；在孩子面前，我们同一队。还没有孩子的夫妻，今天可以谈谈彼此对将来的想法。', a:'约定一件这周在教养上要口径一致的事。没有孩子的，谈一个对未来家庭的期待。', v:['箴言 22:6','教养孩童，使他走当行的道，就是到老他也不偏离。','孩子小时候学到的路，会跟着他一辈子。']},
+  {t:'各自的父母各自说', r:'婆媳、翁婿之间的难题，最好的解法往往是：自己的父母自己去沟通。由儿子对妈妈说，比媳妇开口容易得多。\n\n孝敬父母和保护配偶并不冲突。结了婚，夫妻就是最优先的一队，两个人一起孝敬两边的父母。', a:'谈一件与双方父母有关的事，约定由谁向自己的父母说。', v:['创世记 2:24','因此，人要离开父母，与妻子连合，二人成为一体。','结婚是成立一个新的家，夫妻要先站在一起。']}
+ ],
+ date:{t:'一起做一顿饭', cards:['你最喜欢我做的哪一道菜，或买回来的哪一样东西？','家里哪一件事，你其实很希望我接手？','你觉得我们家最像一个「队」的时刻是什么时候？','在孩子或长辈的事上，我可以怎样更支持你？','如果家务可以交换一周，你想换哪一件？'], ideas:['一起上市场买菜，回家一人负责一道','挑战一道两人都没做过的菜','简单煮个面，重点是一起在厨房']},
+ v7:['歌罗西书 3:14','在这一切之外，要存着爱心，爱心就是联络全德的。','把所有好事串在一起的那条线，是爱。']},
+
+{t:'亲密与约会', tool:'hug', tn:'拥抱的习惯',
+ intro:'亲密不是从卧室开始的，而是从早上出门前的那个拥抱、白天的一则讯息、晚上的一句「今天还好吗」开始。小小的连结每天累积，两个人才会靠近。\n\n这一周养成一个习惯：出门和回家，各一个拥抱。',
+ v1:['雅歌 8:7','爱情，众水不能熄灭，大水也不能淹没。','真实的爱，再大的风浪也冲不走。'],
+ d:[
+  {t:'六秒的拥抱', r:'匆匆拍一下肩膀不算拥抱。停下来，抱着对方，心里慢慢数到六。\n\n六秒足够让身体放松下来，也足够让对方知道：此刻你比任何事都重要。刚开始也许有点别扭，没关系，别扭几天就习惯了。', a:'出门和回家，各给对方一个数到六的拥抱。', v:['雅歌 2:16','良人属我，我也属他。','夫妻彼此相属，这是一句很安心的话。']},
+  {t:'白天的一则讯息', r:'热恋的时候，我们会没事传一句「在干嘛」。结婚以后，讯息只剩下「记得买酱油」「几点回来」。\n\n今天在白天传一则和家务无关的讯息：一句想念、一张看到会想到他的照片、一句「辛苦了」。让对方知道，你不只是需要他，你也想着他。', a:'白天传一则与家务无关的讯息给对方。', v:['箴言 5:18','要使你的泉源蒙福；要喜悦你幼年所娶的妻。','一直喜欢身边这个人，是蒙福的事。']},
+  {t:'说出我的需要', r:'我们常希望对方「应该知道」我要什么。他不知道，我们就失望。但对方不会读心，在亲密的事上尤其如此，不说，就只能猜。\n\n今天温柔地告诉对方一件事：「当你……的时候，我最感到被爱。」说出来不是要求，是给对方一张地图。', a:'告诉对方：「当你……的时候，我最感到被爱。」', v:['约翰一书 4:18','爱里没有惧怕；爱既完全，就把惧怕除去。','在真实的爱里，可以放心说出自己的需要。']},
+  {t:'把约会排进行事历', r:'「等有空再说」的事，永远不会发生。工作会排行程，孩子的才艺会排行程，夫妻的约会也要排。\n\n每周一次，不必花钱，不必很久，重点是固定、专心、只有两个人。今天把接下来四周的约会时间，一次排进行事历。', a:'把接下来四周的约会夜，排进两人的行事历。', v:['传道书 9:9','当同你所爱的妻，快活度日。','和所爱的人好好过日子，是值得珍惜的福分。']}
+ ],
+ date:{t:'惊喜约会', cards:['我做的哪一件小事，最让你觉得被照顾？','你最怀念我们刚在一起时的哪一个习惯？','什么时候你觉得我们最靠近？','有什么事是你一直想和我一起做的？','下一次的惊喜约会换你策划，你会带我去哪里？'], ideas:['由一方保密安排，另一方只要准时出现','去一个两人都没去过的地方','重现求婚或婚礼当天的一个片段']},
+ v7:['哥林多前书 13:7','凡事包容，凡事相信，凡事盼望，凡事忍耐。','爱是愿意一直包容、一直相信、一直盼望。']},
+
+{t:'我们的方向', tool:'vow', tn:'婚姻宣言',
+ intro:'好的婚姻不只是面对面，也是肩并肩，望向同一个方向。\n\n这一周把同乐会那天写的婚姻宣言拿出来，定稿、裱起来。八周不是结束，是你们家新习惯的开始。',
+ v1:['诗篇 127:1','若不是耶和华建造房屋，建造的人就枉然劳力。','一个家要盖得稳，需要比人更大的力量。'],
+ d:[
+  {t:'我们家最看重什么', r:'每个家都有自己最看重的东西，只是很少说出来。是诚实？是彼此陪伴？是待人宽厚？\n\n没说出来的时候，日子一忙，最重要的事反而最先被牺牲。今天两个人各说三样，看看哪些是一样的。那些一样的，就是你们家的根基。', a:'各说出三样「我们家最看重的事」，找出共同的。', v:['阿摩司书 3:3','二人若不同心，岂能同行呢？','方向一致，两个人才走得远。']},
+  {t:'为对方祝福一句话', r:'我们每天对配偶说很多话：交代事情、提醒事情、抱怨事情，却很少祝福。\n\n祝福是说出你盼望他得到的好：「愿你今天工作顺利」「愿你今晚睡得安稳」。信主的夫妻可以为对方祷告；还没信主的，说一句真心的祝福，同样有力量。', a:'今天对对方说一句祝福的话。', v:['民数记 6:24','愿耶和华赐福给你，保护你。','这是圣经里很古老的一句祝福，可以拿来祝福家人。']},
+  {t:'把根基立稳', r:'耶稣说过一个比喻：两个人盖房子，一个盖在沙土上，一个盖在磐石上。风雨来的时候，才看得出差别。\n\n婚姻也会遇到风雨：疾病、失业、孩子的难题。这八周练的习惯，就是在天晴的时候把根基打深。很多夫妻发现，最稳的那块磐石，是神自己。', a:'谈一谈：过去遇到风雨时，是什么让我们撑过来的？', v:['马太福音 7:24','所以，凡听见我这话就去行的，好比一个聪明人，把房子盖在磐石上。','听了而且去做，根基才立得住。']},
+  {t:'把习惯留下来', r:'八周走到这里，哪一个习惯对你们最有帮助？每天一句感谢？手机篮？暂停手势？每周的约会？\n\n不必全部留下，选两三样最合适的，约定继续做下去。也想一想：身边有没有哪一对夫妻，也需要这样的陪伴？你们走过的路，可以成为别人的帮助。', a:'一起选出三个要留下来的习惯。', v:['传道书 4:12','有人攻胜孤身一人，若有二人便能敌挡他；三股合成的绳子不容易折断。','两个人加上神，像三股拧成的绳子，不容易断。']}
+ ],
+ date:{t:'把婚姻宣言定稿', cards:['这八周，你觉得我们最大的改变是什么？','哪一个工具对你最有帮助？','你想谢谢我的一件事是什么？','未来一年，我们要一起完成的一件事是什么？','十年后的某个早晨，你希望我们在做什么？'], ideas:['把宣言写好、印出来、裱框，挂在家里','重拍一张合照，和第一天的对照','去吃一顿好的，庆祝结业']},
+ v7:['约书亚记 24:15','至于我和我家，我们必定事奉耶和华。','这是约书亚为自己的家作的选择。每个家都要决定，让谁来作主。']}
+];
+
+var REVQ = ['这一周，我做到了哪一件「我要先做的事」？','这一周，对方做的哪一件事让我觉得被爱？','哪一天的小行动对我最难？为什么？','下一周，我想调整的一件事是什么？','我想为对方感谢或祝福的一句话。'];
+
+var REPAIR = ['我刚才说得太重了，对不起。','可以让我重说一次吗？','我需要冷静一下，二十分钟后回来。','这一点是我不对。','我知道你不是那个意思。','我们先停一下，好吗？','我想听懂你，你再说一次。','你说的有道理。','我刚才没有好好听，对不起。','我们是同一队的。','这件事没有我们的关系重要。','我可以抱你一下吗？','谢谢你愿意跟我谈。','我有点太激动了。','我不想跟你吵，我想解决问题。','我在乎你的感受。','我的那一份，我愿意负责。','我们各退一步好吗？','你现在最需要我做什么？','我刚才的语气不好，对不起。','我懂你为什么生气。','让我想一想再回答你。','我爱你，即使我们现在意见不同。','我们换个方式说说看。','我不该翻旧帐，对不起。','你的意思是……我说得对吗？','我也有错。','谢谢你提醒我。','我们休息一下，喝口水。','可以原谅我吗？'];
+
+var AGENDA = [['感谢','各说一件这周谢谢对方的事。'],['钱','这周的收支；超过约定金额的花费先商量。'],['家务','分工表有没有人太累，需要换手？'],['孩子','这周在教养上要口径一致的一件事。'],['双方父母','探望、奉养、界线；各自向自己的父母沟通。'],['下周行程','把约会夜排进去。']];
+
+
+var GUIDE = [
+ {o:'这一周，对方做的哪一件小事让你想说谢谢？', s:['每天说一句具体的感谢，对我来说容易还是难？为什么？','这一周我学到什么？'], tip:'先分享自己忘记说谢谢的经验，让大家放松。'},
+ {o:'这一周有哪一次，你觉得自己真的「被听见」了？', s:['复述对方的话时，我心里最想做的是什么：反驳、解释，还是给建议？','手机放进篮子的二十分钟，我们聊了什么？'], tip:'提醒大家只说自己，不说配偶。有人开始抱怨对方时，温和地带回「那你学到什么」。'},
+ {o:'你们家的暂停手势是什么？', s:['这一周我有没有用到「温和开场」或修复语句？结果如何？','承认「我的那一份」，对我来说难在哪里？'], tip:'这一周容易谈到具体的争吵，不追问细节。若听到暴力或害怕回家，聚会后私下关心并转介。'},
+ {o:'说一件你很感谢对方包容你的事。', s:['完整的四句道歉，哪一句对我最难说出口？','「不再翻旧帐」这个决定，我做得到吗？'], tip:'饶恕不能勉强。有重大伤害的夫妻不在小家里处理，聚会后私下陪他们找专业协助。'},
+ {o:'你小时候，家里是怎么看待钱的？', s:['第一次家庭会议开得如何？哪一项最难谈？','我们订了「超过多少钱要先商量」吗？'], tip:'不问任何人的收入与金额，只谈习惯与感受。'},
+ {o:'家里哪一件家务，你最希望有人接手？', s:['写下「看不见的家务」之后，我发现了什么？','在孩子或长辈的事上，我们这周约定了什么？'], tip:'各家情况差很多，有没有孩子、是否与长辈同住都不同。不比较，不给标准答案。'},
+ {o:'这一周的约会，最开心的一刻是什么？', s:['每天拥抱的习惯，我们做到了几天？有什么不一样？','我希望对方知道，什么时候我最感到被爱？'], tip:'亲密的话题只谈到情感的层面，身体的亲密留在夫妻之间。'},
+ {o:'八周以来，你们家最大的改变是什么？', s:['我们选了哪三个习惯要留下来？','愿意的话，念出你们的婚姻宣言。'], tip:'这是结业聚会。为每一家祝福；邀请愿意的夫妻成为下一梯的陪伴员，不勉强。'}
+];
+
+var LESSON = [
+ {t:'重新看见你', s:'友谊与爱的存款', talk:['互问「爱的地图」：你最近最大的压力是什么？你现在最期待的一件事是什么？','各说三件我欣赏对方的事。'], play:'把一句感谢写在便利贴上，贴在对方的手册封面。'},
+ {t:'听懂你的心', s:'倾听与表达', talk:['用发言卡谈一件小事，不谈家里最大的冲突。','每人各当一次说的人和听的人。听的人只复述：「你的意思是……对吗？」'], play:'背对背画图：一人描述图形，一人照着画。'},
+ {t:'吵架也能更靠近', s:'冲突、暂停与修复', talk:['约定我们家的暂停手势。','各说一句：「上次吵架，我可以负责的那一份是……」'], play:'从修复语句卡挑出三句「我说得出口的」，交换给对方看。'},
+ {t:'我们是一队', s:'金钱、家务、孩子、双方父母', talk:['定出「超过多少钱要先商量」的金额。','在家务清单上各勾一项「我愿意接手的事」。'], play:'单手合作：夫妻各只用一只手，一起绑好一个蝴蝶结。'},
+ {t:'亲密再升温', s:'饶恕、情感与身体的亲密', talk:['各自写下一件想向对方道歉的事，用完整的四句说出来。','谈一谈：什么时候我最感到被你爱？'], play:'本堂不安排团体活动，全程保持安静。'},
+ {t:'一起走向哪里', s:'共同方向与婚姻宣言', talk:['一起写婚姻宣言的三句话。','各自写一封情书，当场交给对方，回家再读。'], play:'安静书写，不安排活动。'}
+];
+var SEG = [['看',18,'播放课程影片'],['练',20,'夫妻两人私下对话'],['乐',7,'小活动'],['定',5,'各自在手册写下「我要先做的一件事」']];
+var SCHED = [
+ ['09:00','报到迎宾',30,-1,'领名牌与夫妻手册，拍一张「今天的我们」迎宾合照。'],
+ ['09:30','开场与破冰',30,-1,'欢迎大家。三个原则：夫妻的事只在夫妻之间谈；改变从我开始；人比事重要。接着玩「默契大考验」：夫妻背对背，同时举牌回答十题。'],
+ ['10:00','第 1 堂',50,0,''],['10:50','茶点',15,-1,'自由交流。'],['11:05','第 2 堂',50,1,''],
+ ['11:55','午餐约会',80,-2,'两人一桌，用约会题卡聊天。不谈孩子的功课，不谈工作。'],
+ ['13:15','同乐时间',30,-1,'夫妻猜歌、比手画脚、两人三脚接力。夫妻永远同一队；不设惩罚；可以不参加；每个活动不超过十分钟。'],
+ ['13:45','第 3 堂',50,2,''],['14:35','第 4 堂',50,3,''],['15:25','下午茶',15,-1,'自由交流。'],['15:40','第 5 堂',50,4,''],['16:30','第 6 堂',50,5,''],
+ ['17:20','祝福礼与启动',25,-1,'夫妻面对面牵手，彼此祝福；可以一起，也可以安静坐着。安装 App、两人配对、加入小家，最后拍大合照。']
+];
+var LUNCH = ['我们第一次约会，你印象最深的是什么？','这一年你最开心的一天是哪一天？','如果下个月多出三天假，你想怎么过？','你小时候最喜欢的一道菜是谁做的？','最近有什么事，你很希望我多问你一句？','你觉得我哪一点和刚认识时最不一样？','有什么事是你一直想学、还没开始的？','我做的哪一件小事，让你觉得被照顾？','十年后的某个早晨，你希望我们在做什么？','今天到现在，你最想记住的一刻是什么？'];
+var VIDEO = ['', '', '', '', '', ''];
+var SVQ = ['我们每天至少有一次好好说话的时间。','我常对另一半说出具体的感谢。','另一半说话时，我能专心听完。','意见不同时，我们能平静地谈。','吵架之后，我们知道怎么和好。','做错事时，我能向另一半好好道歉。','钱的事，我们能坦白商量。','家务与照顾家人的分工，我觉得公平。','我们有固定的两人时间。','我对我们的婚姻整体感到满意。'];
+
+var TP = {
+ pairok:'配对成功！已和 {0} 连上', pairedwith:'已和 {0} 的手机配对', pairedsync:'已和 {0} 的手机配对，自动同步中。',
+ wk:'第 {0} 周', wd:'第 {0} 周 · 第 {1} 天', guide:'第 {0} 周聚会带领指引（45 分钟）', gfocus:'回顾本周主题「{0}」，先分享自己的经历。', gnext:'下周主题「{0}」。',
+ svintro:'{0}的测验，{1} 作答。十句话，凭直觉选：1 是很不符合，5 是非常符合。你的分数另一半看不到。', svavg:'{0} 的平均分数', svfromto:'开始前 → {0}', svmiss:'第 {0} 题还没选',
+ min:'{0} 分钟', countdown:'开始倒数 {0} 分钟', minshort:'{0} 分', playvid:'请播放第 {0} 堂课程影片。',
+ ndates:'约会 {0} 次', ndeps:'爱的存款 {0} 笔', nmeets:'家庭会议 {0} 次', donen:'{0} 完成 {1} 项', sep:'，', sep2:'；', colon:'：',
+ startson:'八周将在 {0} 开始', prestart:'还有 {0} 天。在这之前，工具箱里的六个工具都可以先用。', datein:'距离本周约会夜还有 {0} 天',
+ dep1:'谢谢你今天{0}。', dep2:'谢谢你今天{0}，这让我{1}。', mydeps:'我已经存了 {0} 笔爱的存款', ledger:'存款簿　{0} 已存 {1} 笔',
+ hug:'{0}：出门和回家，各一个数到六的拥抱。', opens:'{0} 开启', dateintro:'每周一次，只有两个人。不谈孩子的功课，不谈工作。已经约会 {0} 次。',
+ revof:'{0} 的回顾。', revwait:'{0} 已送出。等 {1} 也写好，就能一起看。', revswitch:'请在画面上方切换成 {0}，把手机交给他。',
+ left:'还有 {0}', vowline0:'我们家最看重{0}', vowline2:'未来一年，我们要一起{0}', nowis:'现在是 {0}', dated:'太好了！已经约会 {0} 次',
+ gcreated:'小家建立好了，把代码 {0} 给大家', greet:'{0}，这周还好吗？记得把约会夜排进去喔 💞', greet0:'这周还好吗？记得把约会夜排进去喔 💞',
+ vlabel:'（和合本）', lang:'语言'
+};
+function fmtMD(m, d) { return m + ' 月 ' + d + ' 日'; }
+var LANGS = [['繁體中文', '../'], ['简体中文', ''], ['English', '../en/']];
+
+var KEY = 'cf321v1';
+var API = 'https://couples-sync.spch321.workers.dev';
+var SYNCING = 0, SYNCT = 0, PAIR = {};
+var GP = 0, GT = 0, GDRAFT = '';
+var HOST = {u: -1, seg: -1, end: 0, card: 0}, SV = {t: '', a: []}, WL = null;
+var S = null;
+var V = {n: 'today'};
+var TK = {who: 0, t0: 0};
+var TOOLS = [['deposit','爱的存款','每天一句具体的感谢','💛'],['talk','发言卡','一个说，一个听','🗣'],['pause','暂停与修复','二十分钟后回来谈','⏸'],['sorry','完整的道歉','四句话说完整','🙏'],['meet','家庭会议','每周三十分钟','📋'],['vow','婚姻宣言','我们家的方向','🏠']];
+
+function $(id) { return document.getElementById(id); }
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.names) { return s; } } catch (e) {}
+  return null;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function para(s) { var a = String(s).split('\n\n'), o = '', i; for (i = 0; i < a.length; i++) { o += '<p>' + esc(a[i]) + '</p>'; } return o; }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function today0() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseD(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function showD(d) { return fmtMD(d.getMonth() + 1, d.getDate()); }
+function T(k) { var t = TP[k], i; for (i = 1; i < arguments.length; i++) { t = t.split('{' + (i - 1) + '}').join(arguments[i]); } return t; }
+function depT(a, b) { return b ? T('dep2', a, b) : T('dep1', a); }
+function dayIdx() { return Math.round((today0().getTime() - parseD(S.start).getTime()) / 86400000); }
+function pos() {
+  var di = dayIdx(), w;
+  if (di < 0) { return {pre: -di}; }
+  w = Math.floor(di / 7) + 1;
+  if (w > 8) { return {grad: 1}; }
+  return {w: w, d: di % 7 + 1};
+}
+function unlocked(w) { return dayIdx() >= (w - 1) * 7; }
+function unlockDate(w) { var d = parseD(S.start); d.setDate(d.getDate() + (w - 1) * 7); return d; }
+function paired() { return !!(S && S.sync); }
+function solo() { return !S.sync && !S.names[1]; }
+function nm(i) { return S.names[i] || (i === 0 ? '我' : '另一半'); }
+function other() { return S.who === 0 ? 1 : 0; }
+function isDone(w, d, who) {
+  if (d === 6) { return !!S.dates[w]; }
+  if (d === 7) { return !!(S.revDone[w] && S.revDone[w][who]); }
+  var k = w + '-' + d; return !!(S.done[k] && S.done[k][who]);
+}
+function bothDone(w, d) { return isDone(w, d, 0) && (solo() || isDone(w, d, 1)); }
+function markDone(w, d) { var k = w + '-' + d; if (!S.done[k]) { S.done[k] = [0, 0]; } S.done[k][S.who] = new Date().getTime(); save(); q('done:' + k, S.done[k][S.who]); }
+function dayTitle(w, d) {
+  var x = W[w - 1];
+  if (d === 1) { return '本周主题：' + x.t; }
+  if (d === 6) { return '约会夜：' + x.date.t; }
+  if (d === 7) { return '这一周的我们'; }
+  return x.d[d - 2].t;
+}
+function countDone(who) { var n = 0, w, d; for (w = 1; w <= 8; w++) { for (d = 1; d <= 7; d++) { if (isDone(w, d, who)) { n++; } } } return n; }
+function go(n, a, b) { V = {n: n, a: a, b: b}; render(); window.scrollTo(0, 0); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.className = 'on'; setTimeout(function () { e.className = ''; }, 2200); }
+function share(text) {
+  if (navigator.share) { try { navigator.share({text: text})['catch'](function () {}); return; } catch (e) {} }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast('已复制，可以贴到讯息里'); }, function () { toast('无法复制'); }); return; }
+  toast('请长按文字自行复制');
+}
+function verseCard(v) {
+  return '<details class="verse"' + (S.set.bible ? ' open' : '') + '><summary>圣经怎么说</summary><p class="vt">「' + esc(v[1]) + '」</p><p class="vr">' + esc(v[0]) + T('vlabel') + '</p><p class="vn">' + esc(v[2]) + '</p></details>';
+}
+function btn(a, label, p, cls) { return '<button class="btn ' + (cls || '') + '" data-a="' + a + '"' + (p != null ? ' data-p="' + esc(p) + '"' : '') + '>' + label + '</button>'; }
+function back(label, a, p) { return '<button class="back" data-a="' + a + '"' + (p != null ? ' data-p="' + esc(p) + '"' : '') + '>‹ ' + label + '</button>'; }
+
+function uidn() { return new Date().getTime().toString(36) + Math.floor(Math.random() * 1679616).toString(36); }
+function q(k, v) {
+  var o, i;
+  if (S && S.grp) { clearTimeout(GT); GT = setTimeout(gpoll, 2500); }
+  if (!S || !S.sync) { return; }
+  o = S.sync.out;
+  for (i = o.length - 1; i >= 0; i--) { if (o[i].k === k) { o.splice(i, 1); } }
+  o.push({k: k, v: String(v)});
+  save();
+  clearTimeout(SYNCT); SYNCT = setTimeout(sync, 1200);
+}
+function pushAll() {
+  var me = S.sync.me, k, w, i, e;
+  for (k in S.done) { if (S.done.hasOwnProperty(k) && S.done[k][me]) { q('done:' + k, S.done[k][me]); } }
+  for (w = 1; w <= 8; w++) {
+    if (S.dates[w]) { q('date:' + w, S.dates[w]); }
+    if (S.revDone[w] && S.revDone[w][me]) { q('rev:' + w, JSON.stringify((S.rev[w] && S.rev[w][me]) || [])); }
+  }
+  for (i = 0; i < S.dep.length; i++) { e = S.dep[i]; if (!e.id) { e.id = uidn(); } if (e.w === me) { q('dep:' + e.id, JSON.stringify({a: e.a, b: e.b, ts: e.ts})); } }
+  for (i = 0; i < S.meet.length; i++) { e = S.meet[i]; q('meet:' + e.ts, JSON.stringify({c: e.c, next: e.next || ''})); }
+  if (S.vow.length) { q('vow', JSON.stringify(S.vow)); }
+}
+function swapIdx() {
+  var k, w, i;
+  function sw(a) { var t; if (a) { t = a[0]; a[0] = a[1]; a[1] = t; } }
+  for (k in S.done) { if (S.done.hasOwnProperty(k)) { sw(S.done[k]); } }
+  for (k in S.notes) { if (S.notes.hasOwnProperty(k)) { sw(S.notes[k]); } }
+  for (w = 1; w <= 8; w++) { sw(S.first[w]); sw(S.rev[w]); sw(S.revDone[w]); }
+  for (i = 0; i < S.dep.length; i++) { S.dep[i].w = S.dep[i].w === 0 ? 1 : 0; }
+}
+function applyItems(items) {
+  var ch = 0, i, it, m, k, who, v, j, hit, o;
+  for (i = 0; i < items.length; i++) {
+    it = items[i]; k = String(it.k); who = +it.who; v = it.v;
+    try {
+      if ((m = /^done:(\d-\d)$/.exec(k)) && (who === 0 || who === 1)) {
+        if (!S.done[m[1]]) { S.done[m[1]] = [0, 0]; }
+        if (!S.done[m[1]][who]) { S.done[m[1]][who] = +v || 1; ch = 1; }
+      } else if ((m = /^date:(\d)$/.exec(k))) {
+        if (!S.dates[+m[1]]) { S.dates[+m[1]] = +v || 1; ch = 1; }
+      } else if ((m = /^rev:(\d)$/.exec(k)) && (who === 0 || who === 1)) {
+        if (!S.revDone[+m[1]]) { S.revDone[+m[1]] = [0, 0]; }
+        if (!S.rev[+m[1]]) { S.rev[+m[1]] = [[], []]; }
+        if (who !== S.sync.me || !S.revDone[+m[1]][who]) { S.rev[+m[1]][who] = JSON.parse(v) || []; if (!S.revDone[+m[1]][who]) { S.revDone[+m[1]][who] = 1; ch = 1; } }
+      } else if ((m = /^dep:(.+)$/.exec(k)) && (who === 0 || who === 1)) {
+        hit = 0; for (j = 0; j < S.dep.length; j++) { if (S.dep[j].id === m[1]) { hit = 1; } }
+        if (!hit) { o = JSON.parse(v); S.dep.push({id: m[1], w: who, a: String(o.a || ''), b: String(o.b || ''), ts: +o.ts || 0}); ch = 1; }
+      } else if ((m = /^meet:(\d+)$/.exec(k))) {
+        hit = 0; for (j = 0; j < S.meet.length; j++) { if (S.meet[j].ts === +m[1]) { hit = 1; } }
+        if (!hit) { o = JSON.parse(v); S.meet.push({ts: +m[1], c: o.c || [], next: o.next || ''}); ch = 1; }
+      } else if (k === 'vow') {
+        if (V.n !== 'vow' && v !== JSON.stringify(S.vow)) { S.vow = JSON.parse(v) || []; ch = 1; }
+      }
+    } catch (e) {}
+  }
+  if (ch) {
+    S.dep.sort(function (a, b) { return a.ts - b.ts; });
+    S.meet.sort(function (a, b) { return b.ts - a.ts; });
+  }
+  return ch;
+}
+function api(path, method, body, cb) {
+  var h = {'Content-Type': 'application/json'};
+  if (S && S.sync) { h.Authorization = 'Bearer ' + S.sync.tok; }
+  try {
+    fetch(API + path, {method: method, headers: h, body: body ? JSON.stringify(body) : undefined}).then(function (r) { return r.json().then(function (j) { cb(j || {}, r.status); }); })['catch'](function () { cb({ok: false, err: 'net'}, 0); });
+  } catch (e) { cb({ok: false, err: 'net'}, 0); }
+}
+function sync(cb) {
+  var sent, i, me;
+  if (!S || !S.sync || SYNCING) { if (typeof cb === 'function') { cb(); } return; }
+  SYNCING = 1; me = S.sync.me;
+  sent = S.sync.out.slice(0, 200);
+  for (i = 0; i < sent.length; i++) { sent[i].s = 1; }
+  api('/sync', 'POST', {since: S.sync.since || 0, items: sent, name: S.names[me], start: me === 0 ? S.start : undefined}, function (j, status) {
+    var ch = 0, o, n, ae, was;
+    SYNCING = 0;
+    if (!S || !S.sync) { if (typeof cb === 'function') { cb(); } return; }
+    if (status === 401) { S.sync = null; save(); render(); toast('配对已解除，资料仍保留在这支手机'); if (typeof cb === 'function') { cb(); } return; }
+    if (j.ok) {
+      o = []; for (i = 0; i < S.sync.out.length; i++) { if (!S.sync.out[i].s) { o.push(S.sync.out[i]); } }
+      S.sync.out = o; S.sync.since = j.now; if (j.cid) { S.sync.cid = j.cid; }
+      ch = applyItems(j.items || []);
+      n = (j.names && j.names[1 - me]) || '';
+      if (n && S.names[1 - me] !== n) { S.names[1 - me] = n; ch = 1; }
+      was = S.sync.paired;
+      if (j.paired && !was) { S.sync.paired = 1; ch = 1; toast(T('pairok', n || nm(1 - me))); if (V.n === 'pair') { V = {n: 'today'}; } }
+      if (me === 1 && j.start && /^\d{4}-\d{2}-\d{2}$/.test(j.start) && j.start !== S.start) { S.start = j.start; ch = 1; }
+      save();
+      if (ch) { ae = document.activeElement; if (!(ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT'))) { render(); } }
+    } else { for (i = 0; i < S.sync.out.length; i++) { delete S.sync.out[i].s; } }
+    if (typeof cb === 'function') { cb(); }
+  });
+}
+function newDeps() { var a = [], i, e, o = 1 - S.sync.me; for (i = 0; i < S.dep.length; i++) { e = S.dep[i]; if (e.w === o && e.ts > (S.depSeen || 0)) { a.push(e); } } return a; }
+function vPair() {
+  var h = back('我的', 'nav', 'me') + '<h1>和另一半配对</h1>';
+  if (S.sync && !S.sync.paired) {
+    h += '<div class="card main ctr"><div class="tag">我的配对码</div><div class="tm big">' + esc(PAIR.code || '------') + '</div><p>请另一半在他的手机打开这个 App，到「我的 → 和另一半的手机配对」，输入这六个数字。</p><p class="hint">配对码 10 分钟内有效。对方输入后，这个画面会自动跳转。</p>' + btn('pcode', '重新产生配对码', null, 'ghost') + '</div>' + btn('unpair', '取消配对', null, 'danger');
+    return h;
+  }
+  if (S.sync) { return h + '<div class="card ok">' + T('pairedwith', esc(nm(1 - S.sync.me))) + '</div>'; }
+  h += '<p class="sub">配对后，两支手机会同步：每天是否完成、爱的存款、约会夜、送出的回顾、家庭会议结论、婚姻宣言。</p><div class="card soft"><b>不会同步的</b><p>你的笔记、「我要先做的一件事」、道歉草稿，只留在自己的手机。</p></div>';
+  h += '<div class="card"><h3>我先开始</h3><p>产生一组六位数配对码，给另一半输入。</p>' + btn('pnew', '产生配对码') + '</div>';
+  h += '<div class="card"><h3>另一半已经有配对码</h3><label>输入六位数配对码</label><input id="pc" inputmode="numeric" maxlength="6" placeholder="000000">' + btn('puse', '配对', null, 'ghost') + '<p class="hint">配对后，八周起始日会以对方的为准。</p></div>';
+  return h;
+}
+
+function gFam() { if (S.sync && S.sync.cid) { return S.sync.cid; } if (!S.fam) { S.fam = 'f' + uidn(); save(); } return S.fam; }
+function gName() { var a = S.names[0], b = S.names[1]; return a && b ? a + '＆' + b : (a || b || ''); }
+function gSum() {
+  var p = pos(), w = p.w || (p.grad ? 8 : 0), o = {w: p.grad ? 9 : w, n: (S.sync || S.names[1]) ? 2 : 1, prac: [0, 0], date: 0, rev: [0, 0]}, d, i;
+  if (!w) { return o; }
+  for (i = 0; i < 2; i++) { for (d = 1; d <= 5; d++) { if (isDone(w, d, i)) { o.prac[i]++; } } o.rev[i] = isDone(w, 7, i) ? 1 : 0; }
+  o.date = S.dates[w] ? 1 : 0;
+  return o;
+}
+function gapi(path, body, cb) {
+  var h = {'Content-Type': 'application/json'};
+  if (S && S.grp) { h.Authorization = 'Bearer ' + S.grp.tok; }
+  try {
+    fetch(API + path, {method: 'POST', headers: h, body: JSON.stringify(body || {})}).then(function (r) { return r.json().then(function (j) { cb(j || {}, r.status); }); })['catch'](function () { cb({ok: false, err: 'net'}, 0); });
+  } catch (e) { cb({ok: false, err: 'net'}, 0); }
+}
+function gpoll(cb) {
+  var g;
+  if (!S || !S.grp || GP) { if (typeof cb === 'function') { cb(); } return; }
+  GP = 1; g = S.grp;
+  gapi('/g/poll', {name: gName(), fam: gFam(), sum: gSum(), after: g.last || 0}, function (j, status) {
+    var i, ae, e;
+    GP = 0;
+    if (!S || !S.grp) { if (typeof cb === 'function') { cb(); } return; }
+    if (status === 401) { S.grp = null; save(); render(); toast('已经不在这个小家里了'); if (typeof cb === 'function') { cb(); } return; }
+    if (j.ok) {
+      g.role = j.role; g.code = j.g.code; g.name = j.g.name; g.at = j.g.at; g.link = j.g.link; g.fams = j.fams || [];
+      if (!g.msgs) { g.msgs = []; }
+      for (i = 0; i < (j.msgs || []).length; i++) { g.msgs.push(j.msgs[i]); if (j.msgs[i].id > (g.last || 0)) { g.last = j.msgs[i].id; } }
+      if (g.msgs.length > 120) { g.msgs = g.msgs.slice(g.msgs.length - 120); }
+      if (V.n === 'group') { g.read = g.last || 0; }
+      save();
+      ae = document.activeElement;
+      if (V.n === 'group') {
+        if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) { e = $('gmsgs'); if (e) { e.innerHTML = gMsgsHtml(); } e = $('gfams'); if (e) { e.innerHTML = gFamsHtml(); } }
+        else { e = $('gm'); if (e) { GDRAFT = e.value; } render(); }
+      } else if (g.last > (g.read || 0)) { e = $('gbadge'); if (e) { e.className = 'badge on'; } }
+    }
+    if (typeof cb === 'function') { cb(); }
+  });
+}
+function hm(ts) { var d = new Date(ts); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function gMsgsHtml() {
+  var g = S.grp, m = g.msgs || [], h = '', i, mine, f = gFam();
+  if (!m.length) { return '<p class="hint">还没有讯息。先打声招呼吧。</p>'; }
+  for (i = 0; i < m.length; i++) {
+    mine = m[i].fam === f;
+    h += '<div class="msg ' + (mine ? 'me' : '') + '"><span class="from">' + esc(m[i].name || '家人') + '　' + hm(m[i].ts) + ((mine || g.role === 'L') ? '　<a data-a="gdel" data-p="' + m[i].id + '">删除</a>' : '') + '</span>' + esc(m[i].text).replace(/\n/g, '<br>') + '</div>';
+  }
+  return h;
+}
+function gFamsHtml() {
+  var g = S.grp, f = g.fams || [], h = '', i, s, a, n = 0;
+  if (g.role === 'L') {
+    h += '<table class="board"><tr><th>家庭</th><th>操练</th><th>约会</th><th>回顾</th><th></th></tr>';
+    for (i = 0; i < f.length; i++) {
+      s = f[i].sum;
+      h += '<tr><td>' + esc(f[i].name || '（未填）') + (f[i].lead ? '<span class="from">陪伴员</span>' : '') + (s && s.w >= 1 && s.w <= 8 ? '<span class="from">' + T('wk', s.w) + '</span>' : (s && s.w === 9 ? '<span class="from">已结业</span>' : '<span class="from">尚未开始</span>')) + '</td>';
+      if (s && s.w >= 1 && s.w <= 8) {
+        h += '<td>' + s.prac[0] + (s.n === 2 ? '・' + s.prac[1] : '') + '<span class="from">／5 天</span></td><td>' + (s.date ? '✓' : '－') + '</td><td>' + (s.rev[0] ? '✓' : '－') + (s.n === 2 ? (s.rev[1] ? '✓' : '－') : '') + '</td>';
+      } else { h += '<td>－</td><td>－</td><td>－</td>'; }
+      h += '<td>' + (f[i].fam === gFam() ? '' : '<a data-a="ggreet" data-p="' + esc(f[i].name || '') + '">问候</a>') + '</td></tr>';
+    }
+    return h + '</table><p class="hint">只看得到各家「有没有做」，看不到任何人写的内容。操练栏是本周前五天两人各完成几天。</p>';
+  }
+  a = [];
+  for (i = 0; i < f.length; i++) { if (f[i].date) { a.push(esc(f[i].name || '一家人')); n++; } }
+  return n ? '<p>💞 ' + a.join('、') + '</p>' : '<p class="hint">这周还没有人约会。当第一对吧！</p>';
+}
+function vGroup() {
+  var g = S.grp, h, p = pos(), w = p.w || (p.grad ? 8 : 1), x;
+  if (!g) {
+    return '<h1>小家</h1><p class="sub">三、四对夫妻加上一对陪伴员，八周里每周聚一次，彼此打气。</p>' +
+      '<div class="card"><h3>加入小家</h3><label>小家代码</label><input id="gc" maxlength="6" autocapitalize="characters" placeholder="陪伴员给你的六码">' + btn('gjoin', '加入') + '</div>' +
+      '<div class="card"><h3>我是陪伴员</h3><label>小家名称</label><input id="gn" maxlength="20" placeholder="例如：新埔一家"><label>聚会时间</label><input id="ga" maxlength="40" placeholder="例如：每周日晚上 8 点"><label>视讯连结（可留空）</label><input id="gl" maxlength="300" placeholder="https://">' + btn('gnew', '建立小家', null, 'ghost') + '</div>' +
+      '<div class="card soft"><p>小家里只看得到各家的暱称、这周有没有约会，和大家在聊天室说的话。你写的笔记、回顾、道歉，没有人看得到。</p></div>';
+  }
+  h = '<h1>' + esc(g.name || '小家') + '</h1><p class="sub">小家代码 <b>' + esc(g.code || '') + '</b>' + (g.role === 'L' ? '　你是陪伴员' : '') + '</p>';
+  h += '<div class="card main"><div class="tag">每周聚会</div><p class="act">' + esc(g.at || '时间未定') + '</p>' + (g.link ? '<a class="btn" href="' + esc(g.link) + '" target="_blank" rel="noopener">加入聚会</a>' : '') + '</div>';
+  if (g.role === 'L') {
+    x = GUIDE[w - 1];
+    h += '<h3>各家本周进度</h3><div class="card" id="gfams">' + gFamsHtml() + '</div>';
+    h += '<details class="verse"><summary>' + T('guide', w) + '</summary><p><b>欢迎 5 分钟</b>　每家说一件这周开心的事。</p><p><b>重点 8 分钟</b>　' + T('gfocus', esc(W[w - 1].t)) + '</p><p><b>分享 20 分钟</b>　只说自己，不说配偶。</p><ul><li>' + esc(x.o) + '</li><li>' + esc(x.s[0]) + '</li><li>' + esc(x.s[1]) + '</li></ul><p><b>预告与祝福 12 分钟</b>　' + (w < 8 ? T('gnext', esc(W[w].t)) : '') + '愿意的人彼此代祷，为各家祝福。</p><p class="vn">陪伴员提醒：' + esc(x.tip) + '</p></details>';
+    h += '<details class="verse"><summary>修改小家资料</summary><label>小家名称</label><input id="gn" maxlength="20" value="' + esc(g.name || '') + '"><label>聚会时间</label><input id="ga" maxlength="40" value="' + esc(g.at || '') + '"><label>视讯连结</label><input id="gl" maxlength="300" value="' + esc(g.link || '') + '">' + btn('gset', '储存', null, 'ghost') + '</details>';
+  } else {
+    h += '<h3>本周已经约会的家庭</h3><div class="card" id="gfams">' + gFamsHtml() + '</div>';
+  }
+  h += '<h3>聊天室</h3><div id="gmsgs">' + gMsgsHtml() + '</div><div class="card"><textarea id="gm" rows="2" maxlength="600" placeholder="说点什么……">' + esc(GDRAFT) + '</textarea>' + btn('gsend', '送出') + '</div>';
+  h += btn('gleave', '离开这个小家', null, 'danger');
+  return h;
+}
+
+function svWhich() {
+  var sv = S.sv || {}, me = S.who, p = pos();
+  if (!(sv.pre && sv.pre[me])) { return 'pre'; }
+  if ((p.grad || p.w === 8) && !(sv.post && sv.post[me])) { return 'post'; }
+  if (dayIdx() >= 180 && !(sv.fu && sv.fu[me])) { return 'fu'; }
+  return '';
+}
+function svAvg(a) { var n = 0, i; if (!a) { return 0; } for (i = 0; i < a.length; i++) { n += a[i]; } return Math.round(n / a.length * 10) / 10; }
+function vSurvey() {
+  var t = SV.t || svWhich(), me = S.who, sv = S.sv || {}, h = back('我的', 'nav', 'me') + '<h1>我们的小测验</h1>', i, j, nmT = {pre: '开始前', post: '第 8 周', fu: '半年后'}, a, b;
+  if (t) {
+    SV.t = t;
+    h += '<p class="sub">' + T('svintro', nmT[t], esc(nm(me))) + '</p>';
+    for (i = 0; i < SVQ.length; i++) {
+      h += '<div class="card"><label>' + (i + 1) + '. ' + SVQ[i] + '</label><div class="pills">';
+      for (j = 1; j <= 5; j++) { h += '<button class="pill num ' + (SV.a[i] === j ? 'on' : '') + '" data-a="svp" data-p="' + i + '-' + j + '">' + j + '</button>'; }
+      h += '</div></div>';
+    }
+    return h + btn('svsend', '送出') + '<p class="hint">分数会以匿名方式送出，只用来统计课程整体的帮助有多大，不含暱称，也不会和你们的其他资料连在一起。</p>';
+  }
+  a = sv.pre && sv.pre[me]; b = (sv.fu && sv.fu[me]) || (sv.post && sv.post[me]);
+  h += '<div class="card main ctr"><div class="tag">' + T('svavg', esc(nm(me))) + '</div><div class="tm big">' + svAvg(a) + (b ? ' → ' + svAvg(b) : '') + '</div><p>' + (b ? T('svfromto', (sv.fu && sv.fu[me]) ? nmT.fu : nmT.post) : '第 8 周时再做一次，就能看见改变。') + '</p></div>';
+  h += '<table class="board"><tr><th>题目</th><th>开始前</th>' + (b ? '<th>之后</th>' : '') + '</tr>';
+  for (i = 0; i < SVQ.length; i++) { h += '<tr><td>' + SVQ[i] + '</td><td>' + (a ? a[i] : '－') + '</td>' + (b ? '<td>' + b[i] + (b[i] > a[i] ? ' ↑' : '') + '</td>' : '') + '</tr>'; }
+  return h + '</table><p class="hint">分数没有好坏，它只是让你看见自己走到哪里。</p>';
+}
+function wake(on) {
+  try {
+    if (on && navigator.wakeLock && !WL) { navigator.wakeLock.request('screen').then(function (l) { WL = l; })['catch'](function () {}); }
+    if (!on && WL) { WL.release(); WL = null; }
+  } catch (e) {}
+}
+function vHost() {
+  var h, i, u, L, sg, x;
+  if (HOST.u < 0) {
+    h = back('我的', 'nav', 'me') + '<h1>同乐会主持页</h1><p class="sub">接上大萤幕后，照顺序点每个单元。课程内容都在影片里，主持人只需要照页面按键。</p>';
+    for (i = 0; i < SCHED.length; i++) {
+      u = SCHED[i];
+      h += '<div class="card row" data-a="hunit" data-p="' + i + '"><div><span class="wn">' + u[0] + '　' + T('min', u[2]) + '</span><b>' + u[1] + (u[3] >= 0 ? '　' + LESSON[u[3]].t : '') + '</b>' + (u[3] >= 0 ? '<p>' + LESSON[u[3]].s + '</p>' : '') + '</div><span class="arr">›</span></div>';
+    }
+    return h;
+  }
+  u = SCHED[HOST.u];
+  h = back('流程表', 'hunit', '-1') + '<div class="wk">' + u[0] + '　' + T('min', u[2]) + '</div>';
+  if (u[3] < 0) {
+    h += '<h1>' + u[1] + '</h1><div class="read"><p>' + u[4] + '</p></div>';
+    if (u[3] === -2) { h += '<div class="card main ctr"><div class="tag">约会题卡 ' + (HOST.card + 1) + ' / ' + LUNCH.length + '</div><p class="act big">' + LUNCH[HOST.card] + '</p>' + btn('hcard', '下一题', null, 'ghost') + '</div>'; }
+    h += '<div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : u[2] + ':00') + '</div>' + (HOST.end ? btn('hstop', '停止计时', null, 'ghost') : btn('hgo', T('countdown', u[2]), u[2])) + '</div>';
+  } else {
+    L = LESSON[u[3]];
+    h += '<h1>' + u[1] + '　' + L.t + '</h1><p class="sub">' + L.s + '</p><div class="pills">';
+    for (i = 0; i < SEG.length; i++) { h += '<button class="pill ' + (HOST.seg === i ? 'on' : '') + '" data-a="hseg" data-p="' + i + '">' + SEG[i][0] + '　' + T('minshort', SEG[i][1]) + '</button>'; }
+    h += '</div>';
+    if (HOST.seg < 0) { h += '<div class="card soft"><p>每堂四段：看影片 18 分钟，夫妻对话 20 分钟，小活动 7 分钟，写下行动 5 分钟。点上面的段落开始。</p></div>'; }
+    else {
+      sg = SEG[HOST.seg];
+      h += '<div class="card main"><div class="tag">' + sg[0] + '　' + sg[2] + '</div>';
+      if (HOST.seg === 0) { x = VIDEO[u[3]]; h += x ? '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(x) + '" allowfullscreen></iframe></div>' : '<p class="act">' + T('playvid', u[3] + 1) + '</p><p class="hint">影片上架后，会直接显示在这里。</p>'; }
+      else if (HOST.seg === 1) { h += '<ul class="bigl"><li>' + L.talk[0] + '</li><li>' + L.talk[1] + '</li></ul><p class="hint">两人私下对话，其他人听不到。请播放轻音乐。</p>'; }
+      else if (HOST.seg === 2) { h += '<p class="act big">' + L.play + '</p>'; }
+      else { h += '<p class="act big">我要先做的一件事</p><p>只写我自己可以做的，不写对方该做的。</p>'; }
+      h += '</div><div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : sg[1] + ':00') + '</div>' + (HOST.end ? btn('hstop', '停止计时', null, 'ghost') : btn('hgo', T('countdown', sg[1]), sg[1])) + '</div>';
+    }
+  }
+  if (HOST.u < SCHED.length - 1) { h += btn('hunit', '下一个单元：' + SCHED[HOST.u + 1][1], HOST.u + 1, 'ghost'); }
+  return h;
+}
+function gradImage() {
+  var c = document.createElement('canvas'), ctx, y, f = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif', url, d0 = parseD(S.start), d1 = parseD(S.start), i;
+  d1.setDate(d1.getDate() + 55);
+  c.width = 1080; c.height = 1350; ctx = c.getContext('2d');
+  if (!ctx) { toast('这个浏览器无法产生图片'); return; }
+  ctx.fillStyle = '#FBF5EC'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = '#E9C9A8'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, 964, 1234);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#A88B76'; ctx.font = '36px ' + f; ctx.fillText('321夫妻同行 · 八周结业', 540, 190);
+  ctx.fillStyle = '#C8553D'; ctx.font = 'bold 84px ' + f; ctx.fillText(nm(0) + (S.names[1] ? ' ♥ ' + S.names[1] : ''), 540, 330);
+  ctx.fillStyle = '#8A6A55'; ctx.font = '34px ' + f; ctx.fillText(ymd(d0) + ' ～ ' + ymd(d1), 540, 400);
+  ctx.fillStyle = '#3B2A22'; ctx.font = 'bold 54px ' + f;
+  ctx.fillText(T('ndates', dateCount()), 540, 540);
+  ctx.fillText(T('ndeps', S.dep.length), 540, 630);
+  ctx.fillText(T('nmeets', S.meet.length), 540, 720);
+  y = 860;
+  if (S.vow[0] || S.vow[2]) {
+    ctx.fillStyle = '#A88B76'; ctx.font = '32px ' + f; ctx.fillText('我们的婚姻宣言', 540, y); y += 60;
+    ctx.fillStyle = '#3B2A22'; ctx.font = '40px ' + f;
+    if (S.vow[0]) { y = wrapText(ctx, T('vowline0', S.vow[0]), 540, y, 840, 58); }
+    if (S.vow[2]) { y = wrapText(ctx, T('vowline2', S.vow[2]), 540, y, 840, 58); }
+  }
+  ctx.fillStyle = '#8A6A55'; ctx.font = '30px ' + f; ctx.fillText('三股合成的绳子不容易折断。　传道书 4:12', 540, 1210);
+  ctx.fillStyle = '#B9A594'; ctx.font = '24px ' + f; ctx.fillText('贵格会新埔教会 · 国度321空中团契', 540, 1258);
+  try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { toast('无法产生图片'); return; }
+  $('gout').innerHTML = '<img class="vimg" alt="结业卡" src="' + url + '"><a class="btn ghost" download="结业卡.jpg" href="' + url + '">下载图片</a><p class="hint">也可以长按图片储存。</p>';
+}
+
+function vOnboard() {
+  return '<div class="hero"><div class="logo">💞</div><h1>321夫妻同行</h1><p>同乐会之后的八周：每天 5 分钟，每周一次约会。</p></div>' +
+    '<div class="card"><label>我的暱称</label><input id="n0" maxlength="12" placeholder="例如：志明">' +
+    '<label>另一半的暱称</label><input id="n1" maxlength="12" placeholder="例如：春娇（可先留空）">' +
+    '<p class="hint">两个人共用这支手机时，画面上方可以切换「现在是谁」。各用各的手机也可以，另一半的暱称留空就好。</p>' +
+    '<label>八周从哪一天开始</label><input id="sd" type="date" value="' + ymd(today0()) + '">' +
+    '<p class="hint">通常是同乐会的隔天。每满七天，自动开启下一周的内容。</p></div>' +
+    '<div class="card soft"><b>你写的内容只存在这支手机里。</b><p>笔记、回顾、道歉草稿都不会上传，别人看不到。清除浏览器资料时，这些内容也会一起删除。</p></div>' +
+    btn('start', '开始八周');
+}
+
+function vToday() {
+  var p = pos(), h = '', x, done, t, dn, nd, i;
+  if (S.pause) { h += '<div class="card warn" data-a="tool" data-p="pause"><b>暂停中</b>　<span id="pz"></span>　点这里查看</div>'; }
+  if (p.pre) {
+    h += '<div class="card"><h2>' + T('startson', showD(parseD(S.start))) + '</h2><p>' + T('prestart', p.pre) + '</p></div>';
+  } else if (p.grad) {
+    h += '<div class="card grad"><div class="logo">🎉</div><h2>八周走完了</h2><p>' + esc(nm(0)) + (solo() ? '' : ' 和 ' + esc(nm(1))) + '，谢谢你们一起走到这里。</p><p>八周不是结束，是你们家新习惯的开始。每个月至少一次约会夜，工具箱随时可以用。</p>' + btn('gcard', '做一张结业卡') + '<div id="gout"></div>' + btn('tab', '看看我们的婚姻宣言', 'vow', 'ghost') + '</div>';
+    h += '<div class="card"><h3>我们的八周</h3><p>' + T('donen', esc(nm(0)), countDone(0)) + (solo() ? '' : T('sep') + T('donen', esc(nm(1)), countDone(1))) + T('sep2') + T('ndates', dateCount()) + '</p>' + btn('nav', '回看八周内容', 'weeks', 'ghost') + '</div>';
+  } else {
+    x = W[p.w - 1];
+    done = isDone(p.w, p.d, S.who);
+    h += '<div class="wk">' + T('wd', p.w, p.d) + '</div><h1 class="th">' + esc(x.t) + '</h1><p class="sub">本周工具：' + esc(x.tn) + '</p>';
+    h += '<div class="card main"><div class="tag">今日操练</div><h2>' + esc(dayTitle(p.w, p.d)) + '</h2>';
+    if (p.d >= 2 && p.d <= 5) { h += '<p class="act">' + esc(x.d[p.d - 2].a) + '</p>'; }
+    h += btn('day', done ? '再看一次' : '开始今天的操练', p.w + '-' + p.d, done ? 'ghost' : '') + '</div>';
+    h += '<div class="chips"><span class="chip ' + (isDone(p.w, p.d, 0) ? 'ok' : '') + '">' + (isDone(p.w, p.d, 0) ? '✓ ' : '') + esc(nm(0)) + '</span>';
+    if (!solo()) { h += '<span class="chip ' + (isDone(p.w, p.d, 1) ? 'ok' : '') + '">' + (isDone(p.w, p.d, 1) ? '✓ ' : '') + esc(nm(1)) + '</span>'; }
+    h += '</div>';
+    if (bothDone(p.w, p.d)) { h += '<div class="card ok">' + (solo() ? '今天做到了，很好！' : '今天我们都做到了！') + '</div>'; }
+    dn = S.dates[p.w];
+    if (dn) { t = '本周已经约会了 💞'; } else if (p.d < 6) { t = T('datein', 6 - p.d); } else if (p.d === 6) { t = '今天是约会夜'; } else { t = '本周还没约会，今天补上也很好'; }
+    h += '<div class="card row" data-a="date" data-p="' + p.w + '"><div><b>约会夜</b><p>' + t + '</p></div><span class="arr">›</span></div>';
+  }
+  if (S.sync) { nd = newDeps(); for (i = 0; i < nd.length && i < 3; i++) { h = '<div class="card ok" data-a="tool" data-p="deposit">💛 ' + esc(nm(nd[i].w)) + T('colon') + depT(esc(nd[i].a), esc(nd[i].b)) + '</div>' + h; } }
+  if (svWhich() && !p.pre) { h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 ' + (svWhich() === 'pre' ? '开始前，先做个一分钟小测验' : (svWhich() === 'post' ? '八周了，再做一次小测验' : '半年了，再做一次小测验')) + '</b><p>十句话，看见自己走到哪里</p></div><span class="arr">›</span></div>'; }
+  h += '<div class="card row" data-a="nav" data-p="weeks"><div><b>📅 八周进度</b><p>回看或补做每一天</p></div><span class="arr">›</span></div>';
+  if (!S.sync && !S.names[1]) { h += '<div class="card row" data-a="nav" data-p="pair"><div><b>📱 和另一半的手机配对</b><p>配对后可以看到彼此今天是否完成</p></div><span class="arr">›</span></div>'; }
+  h += '<div class="card row" data-a="tool" data-p="deposit"><div><b>💛 送一句感谢</b><p>' + T('mydeps', depCount(S.who)) + '</p></div><span class="arr">›</span></div>';
+  return h;
+}
+function depCount(who) { var n = 0, i; for (i = 0; i < S.dep.length; i++) { if (S.dep[i].w === who) { n++; } } return n; }
+function dateCount() { var n = 0, w; for (w = 1; w <= 8; w++) { if (S.dates[w]) { n++; } } return n; }
+
+function vDay(w, d) {
+  var x = W[w - 1], k = w + '-' + d, h, it, done = isDone(w, d, S.who), val;
+  h = back('今日', 'nav', 'today') + '<div class="wk">' + T('wd', w, d) + '</div>';
+  if (d === 1) {
+    val = (S.first[w] && S.first[w][S.who]) || '';
+    h += '<h1>' + esc(x.t) + '</h1><div class="read">' + para(x.intro) + '</div>' + verseCard(x.v1) +
+      '<div class="card"><label>这一周，我要先做的一件事</label><textarea data-bind="first:' + w + '" rows="3" placeholder="只写我自己可以做的，不写对方该做的。">' + esc(val) + '</textarea></div>' +
+      (x.tool === 'hug' ? '<div class="card"><b>本周习惯</b><p>' + T('hug', esc(x.tn)) + '</p></div>' : '<div class="card row" data-a="tool" data-p="' + x.tool + '"><div><b>本周工具</b><p>' + esc(x.tn) + '</p></div><span class="arr">›</span></div>');
+  } else {
+    it = x.d[d - 2];
+    val = (S.notes[k] && S.notes[k][S.who]) || '';
+    h += '<h1>' + esc(it.t) + '</h1><div class="read">' + para(it.r) + '</div>' +
+      '<div class="card main"><div class="tag">今天的小行动</div><p class="act">' + esc(it.a) + '</p></div>' + verseCard(it.v) +
+      '<div class="card"><label>我的笔记（只有我看得到）</label><textarea data-bind="note:' + k + '" rows="3">' + esc(val) + '</textarea></div>';
+  }
+  h += done ? '<div class="card ok">✓ ' + esc(nm(S.who)) + ' 已完成</div>' : btn('done', d === 1 ? '我写好了' : '我做到了', k);
+  return h;
+}
+
+function vWeeks() {
+  var h = back('今日', 'nav', 'today') + '<h1>八周</h1><p class="sub">每满七天，自动开启下一周。错过的可以补做，也可以跳过。</p>', w, d, x, open, p = pos(), cur = p.w || (p.grad ? 8 : 0);
+  for (w = 1; w <= 8; w++) {
+    x = W[w - 1]; open = unlocked(w);
+    h += '<div class="card wkc ' + (open ? '' : 'lock') + '"><div class="wkh"' + (open ? ' data-a="wtog" data-p="' + w + '"' : '') + '><div><span class="wn">' + T('wk', w) + '</span><b>' + esc(x.t) + '</b><p>' + (open ? esc(x.tn) : '🔒 ' + T('opens', showD(unlockDate(w)))) + '</p></div>' + (open ? '<span class="arr">' + (V.a === w || (V.a == null && w === cur) ? '⌄' : '›') + '</span>' : '') + '</div>';
+    if (open && (V.a === w || (V.a == null && w === cur))) {
+      h += '<div class="days">';
+      for (d = 1; d <= 7; d++) {
+        h += '<div class="dayr" data-a="day" data-p="' + w + '-' + d + '"><span class="dk ' + (isDone(w, d, S.who) ? 'ok' : '') + '">' + (isDone(w, d, S.who) ? '✓' : d) + '</span><span>' + esc(dayTitle(w, d)) + '</span></div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+function vTools() {
+  var p = pos(), cur = p.w ? W[p.w - 1].tool : '', h = '<h1>工具箱</h1><p class="sub">同乐会学的六个工具，随时可以用。</p><div class="grid">', i, t;
+  for (i = 0; i < TOOLS.length; i++) {
+    t = TOOLS[i];
+    h += '<div class="tool" data-a="tool" data-p="' + t[0] + '">' + (cur === t[0] ? '<span class="now">本周</span>' : '') + '<div class="ti">' + t[3] + '</div><b>' + t[1] + '</b><p>' + t[2] + '</p></div>';
+  }
+  return h + '</div>';
+}
+
+function vDeposit() {
+  if (S.sync) { S.depSeen = new Date().getTime(); save(); }
+  var h = back('工具箱', 'nav', 'tools') + '<h1>爱的存款</h1><p class="sub">每天一句具体的感谢。只记自己存的，不记对方欠的。</p>', i, e, n = 0;
+  h += '<div class="card"><label>谢谢你今天……</label><input id="da" maxlength="60" placeholder="帮我装了水"><label>这让我……</label><input id="db" maxlength="60" placeholder="觉得有人惦记我">' + (S.sync ? btn('dep', '存一笔，送给对方') + '<p class="hint">对方打开 App 就会看到。</p></div>' : btn('dep', '存一笔，并传给对方') + '<p class="hint">会打开手机的分享选单，用你们平常的通讯软体传给对方。</p></div>');
+  h += '<h3>' + T('ledger', esc(nm(S.who)), depCount(S.who)) + '</h3>';
+  for (i = S.dep.length - 1; i >= 0 && n < 30; i--, n++) {
+    e = S.dep[i];
+    h += '<div class="card dep"><span class="from">' + esc(nm(e.w)) + '　' + showD(new Date(e.ts)) + '</span>' + depT(esc(e.a), esc(e.b)) + '</div>';
+  }
+  if (!S.dep.length) { h += '<p class="hint">还没有存款。今天就存第一笔吧。</p>'; }
+  return h;
+}
+
+function vTalk() {
+  var who = TK.who;
+  return back('工具箱', 'nav', 'tools') + '<div class="talk"><p class="sub">发言卡</p><div class="spk">现在由</div><div class="spn">' + esc(solo() ? (who === 0 ? nm(0) : '另一半') : nm(who)) + '</div><div class="spk">说</div><div id="tkt" class="tm">0:00</div>' +
+    '<div class="card soft"><b>说的人</b><p>每次两三句，只说「我」的感受。</p><b>听的人</b><p>只复述：「你的意思是……对吗？」不反驳、不解释、不给建议。</p></div>' + btn('swap', '说完了，换你') + '</div>';
+}
+
+function vPause() {
+  var h = back('工具箱', 'nav', 'tools') + '<h1>暂停与修复</h1>', i, f;
+  if (S.pause) {
+    h += '<div class="card main ctr"><div class="tag">暂停中</div><div id="pzb" class="tm big">--:--</div><p>离开现场，喝口水，深呼吸。不要在心里继续吵。</p>' + btn('pstop', '我回来了', null, 'ghost') + '</div>';
+  } else {
+    h += '<p class="sub">气头上说的话没有一句有用。喊暂停的人，负责在时间到的时候回来。</p>' + btn('pstart', '我们需要暂停 20 分钟');
+  }
+  h += '<h3>修复语句卡</h3><p class="hint">点星号收藏「我说得出口的」。回来的第一句，就用其中一句。</p>';
+  for (i = 0; i < REPAIR.length; i++) {
+    f = S.fav.indexOf(i) >= 0;
+    if (f) { h += '<div class="card rp" data-a="fav" data-p="' + i + '"><span>' + REPAIR[i] + '</span><span class="star on">★</span></div>'; }
+  }
+  for (i = 0; i < REPAIR.length; i++) {
+    f = S.fav.indexOf(i) >= 0;
+    if (!f) { h += '<div class="card rp" data-a="fav" data-p="' + i + '"><span>' + REPAIR[i] + '</span><span class="star">☆</span></div>'; }
+  }
+  return h;
+}
+
+function vSorry() {
+  var q = ['我做了……', '这让你……', '对不起，请你原谅我。', '以后我会……'], h = back('工具箱', 'nav', 'tools') + '<h1>完整的道歉</h1><p class="sub">写好以后，放下手机，看着对方念出来。这里写的内容不会被储存。</p>', i;
+  for (i = 0; i < 4; i++) {
+    h += '<div class="card"><label>' + (i + 1) + '. ' + q[i] + '</label>' + (i === 2 ? '<p class="hint">这一句照着说就好。说完，等对方回应，不催。</p>' : '<textarea class="sr" rows="2"></textarea>') + '</div>';
+  }
+  return h + btn('sclear', '清除', null, 'ghost') + '<div class="card soft"><p>如果是外遇、暴力、成瘾这类重大的伤害，请不要只靠这个工具。请按页面下方的「我需要帮助」。</p></div>';
+}
+
+function vMeet() {
+  var h = back('工具箱', 'nav', 'tools') + '<h1>家庭会议</h1><p class="sub">每周一次，三十分钟。固定时间谈，就不必在出事的时候谈。</p>', i, m, dft = S.meetDraft || [];
+  for (i = 0; i < AGENDA.length; i++) {
+    h += '<div class="card"><label>' + (i + 1) + '. ' + AGENDA[i][0] + '</label><p class="hint">' + AGENDA[i][1] + '</p><textarea data-bind="meet:' + i + '" rows="2" placeholder="我们的结论">' + esc(dft[i] || '') + '</textarea></div>';
+  }
+  h += '<div class="card"><label>下次会议日期</label><input type="date" data-bind="meetnext" value="' + esc(S.meetNext || '') + '"></div>' + btn('msave', '会议结束，存下结论');
+  if (S.meet.length) {
+    h += '<h3>上次的结论</h3>';
+    m = S.meet[0];
+    h += '<div class="card"><span class="from">' + showD(new Date(m.ts)) + '</span>';
+    for (i = 0; i < AGENDA.length; i++) { if (m.c[i]) { h += '<p><b>' + AGENDA[i][0] + '</b>　' + esc(m.c[i]) + '</p>'; } }
+    h += '</div>';
+  }
+  return h;
+}
+
+function vVow() {
+  var q = ['我们家最看重', '我们要成为……的夫妻', '未来一年，我们要一起'], h = back('工具箱', 'nav', 'tools') + '<h1>婚姻宣言</h1><p class="sub">两个人一起写。写好可以做成一张图，印出来挂在家里。</p>', i;
+  for (i = 0; i < 3; i++) { h += '<div class="card"><label>' + q[i] + '</label><textarea data-bind="vow:' + i + '" rows="2">' + esc(S.vow[i] || '') + '</textarea></div>'; }
+  return h + btn('vimg', '做成一张图') + '<div id="vout"></div>';
+}
+
+function vDate(w) {
+  var p = pos(), h, x, i, opts = '';
+  if (!w) { w = p.w || (p.grad ? 8 : 1); }
+  x = W[w - 1];
+  h = '<h1>约会夜</h1><p class="sub">' + T('dateintro', dateCount()) + '</p>';
+  for (i = 1; i <= 8; i++) { if (unlocked(i) || i === 1) { opts += '<button class="pill ' + (i === w ? 'on' : '') + '" data-a="date" data-p="' + i + '">' + T('wk', i) + '</button>'; } }
+  h += '<div class="pills">' + opts + '</div><div class="card main"><div class="tag">' + T('wk', w) + '</div><h2>' + esc(x.date.t) + '</h2></div><h3>约会点子</h3><div class="card"><ul>';
+  for (i = 0; i < x.date.ideas.length; i++) { h += '<li>' + esc(x.date.ideas[i]) + '</li>'; }
+  h += '</ul></div><h3>聊天题卡</h3>';
+  for (i = 0; i < x.date.cards.length; i++) { h += '<div class="card qc"><span class="qn">' + (i + 1) + '</span>' + esc(x.date.cards[i]) + '</div>'; }
+  h += S.dates[w] ? '<div class="card ok">✓ ' + showD(new Date(S.dates[w])) + ' 我们约会了 💞</div>' : btn('dated', '我们约会了', w);
+  return h;
+}
+
+function vReview(w) {
+  var h = back('今日', 'nav', 'today') + '<div class="wk">' + T('wd', w, 7) + '</div><h1>这一周的我们</h1>', me = S.who, r = S.rev[w] || [[], []], dn = S.revDone[w] || [0, 0], i, show = dn[me] && (solo() || dn[other()]);
+  h += verseCard(W[w - 1].v7);
+  if (!dn[me]) {
+    h += '<p class="sub">' + T('revof', esc(nm(me))) + (solo() ? '' : '两个人都送出后，才会一起显示。') + '</p>';
+    for (i = 0; i < REVQ.length; i++) { h += '<div class="card"><label>' + (i + 1) + '. ' + REVQ[i] + '</label><textarea data-bind="rev:' + w + ':' + i + '" rows="2">' + esc((r[me] && r[me][i]) || '') + '</textarea></div>'; }
+    h += btn('rsend', '送出我的回顾', w);
+  } else if (!show) {
+    h += '<div class="card ok">✓ ' + T('revwait', esc(nm(me)), esc(nm(other()))) + '</div>' + (S.sync ? '' : '<p class="hint">' + T('revswitch', esc(nm(other()))) + '</p>');
+  } else {
+    for (i = 0; i < REVQ.length; i++) {
+      h += '<div class="card"><label>' + (i + 1) + '. ' + REVQ[i] + '</label><p><b>' + esc(nm(0)) + '</b>　' + esc((r[0] && r[0][i]) || '（没写）') + '</p>' + (solo() ? '' : '<p><b>' + esc(nm(1)) + '</b>　' + esc((r[1] && r[1][i]) || '（没写）') + '</p>') + '</div>';
+    }
+    h += '<div class="card soft"><p>一起看完以后，对彼此说一声谢谢。不评论对方写的内容。</p></div>';
+  }
+  return h;
+}
+
+function vMe() {
+  var h = '<h1>我的</h1>';
+  h += '<div class="card"><label>我的暱称</label><input data-bind="' + (S.sync && S.sync.me === 1 ? 'n1' : 'n0') + '" maxlength="12" value="' + esc(S.names[S.sync ? S.sync.me : 0]) + '">' +
+    (S.sync ? '<label>另一半</label><p>' + esc(nm(1 - S.sync.me)) + (S.sync.paired ? '（已配对）' : '（等待对方输入配对码）') + '</p>' : '<label>另一半的暱称</label><input data-bind="n1" maxlength="12" value="' + esc(S.names[1]) + '" placeholder="留空表示各用各的手机">') +
+    (S.sync && S.sync.me === 1 ? '<label>八周起始日</label><p>' + esc(S.start) + '（以对方设定的为准）</p>' : '<label>八周起始日</label><input type="date" data-bind="start" value="' + esc(S.start) + '"><p class="hint">改了起始日，每周的开启日期会跟着改。</p>') + '</div>';
+  h += S.sync ? '<div class="card"><h3>两支手机配对</h3><p>' + (S.sync.paired ? T('pairedsync', esc(nm(1 - S.sync.me))) : '配对码已产生，等待对方输入。') + '</p>' + (S.sync.paired ? '' : btn('nav', '查看配对码', 'pair', 'ghost')) + btn('unpair', '解除配对', null, 'danger') + '</div>' : '<div class="card row" data-a="nav" data-p="pair"><div><b>📱 和另一半的手机配对</b><p>各用各的手机，自动同步</p></div><span class="arr">›</span></div>';
+  h += '<div class="card"><label>字体大小</label><div class="pills">' + '<button class="pill ' + (S.set.fs === 0 ? 'on' : '') + '" data-a="fs" data-p="0">标准</button><button class="pill ' + (S.set.fs === 1 ? 'on' : '') + '" data-a="fs" data-p="1">大</button><button class="pill ' + (S.set.fs === 2 ? 'on' : '') + '" data-a="fs" data-p="2">特大</button></div>';
+  h += '<label>「圣经怎么说」</label><div class="pills"><button class="pill ' + (!S.set.bible ? 'on' : '') + '" data-a="bible" data-p="0">点开才显示</button><button class="pill ' + (S.set.bible ? 'on' : '') + '" data-a="bible" data-p="1">直接显示</button></div></div>';
+  h += '<div class="card"><h3>我们的纪录</h3><p>' + T('donen', esc(nm(0)), countDone(0)) + (solo() ? '' : T('sep') + T('donen', esc(nm(1)), countDone(1))) + '</p><p>' + T('ndates', dateCount()) + T('sep2') + T('ndeps', S.dep.length) + T('sep2') + T('nmeets', S.meet.length) + '</p></div>';
+  h += '<div class="card"><label>' + T('lang') + '</label><div class="pills">' + (function () { var o = '', i; for (i = 0; i < LANGS.length; i++) { o += LANGS[i][1] ? '<a class="pill" href="' + LANGS[i][1] + '">' + LANGS[i][0] + '</a>' : '<span class="pill on">' + LANGS[i][0] + '</span>'; } return o; })() + '</div></div>';
+  h += '<div class="card soft"><b>关于你的资料</b><p>没有配对时，所有内容只存在这支手机里，不会上传。配对后，只同步完成状态、爱的存款、约会夜、送出的回顾、家庭会议结论与婚姻宣言；笔记和草稿仍然只在你的手机。加入小家后，小家的人只看得到你们的暱称、这周有没有约会，和聊天室的讯息；陪伴员另外看得到每周各项「有没有做」。</p></div>';
+  h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 我们的小测验</b><p>开始前、第 8 周、半年后各一次</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 同乐会主持页</b><p>当天接大萤幕，照流程播放与计时</p></div><span class="arr">›</span></div>';
+  h += btn('nav', '我需要帮助', 'help', 'ghost') + btn('reset', '删除我的全部资料', null, 'danger');
+  h += '<p class="sign">贵格会新埔教会 · 国度321空中团契<br>试用版 0.5</p>';
+  return h;
+}
+
+function vHelp() {
+  var h = back('返回', 'nav', 'today') + '<h1>我需要帮助</h1><div class="card warn"><b>如果你或孩子现在有危险，请立刻拨打当地的紧急电话。</b></div>', i;
+  h += '<div class="card"><h3>这些情况，请先找专业的人</h3><ul><li>肢体暴力、威胁，或长期活在害怕中</li><li>被限制行动、金钱、与人来往</li><li>酗酒、赌博、药物等成瘾问题</li><li>正在进行中的外遇</li><li>严重忧郁，或有伤害自己的念头</li></ul><p>这个 App 里的工具，是给双方都安全、平等的夫妻用的。在不安全的关系里，你不需要先道歉，也不需要先承担。那不是你的错。</p></div>';
+  h += '<div class="card soft"><p>也可以私下联络你的陪伴员，或同乐会的关怀同工。你说的事会被保密。</p><p>这一页的点选不会留下任何纪录。</p></div>';
+  return h;
+}
+
+function render() {
+  var h, n = V.n, top = '', tabs = [['today', '今日', '☀'], ['tools', '工具箱', '🧰'], ['dates', '约会夜', '💞'], ['group', '小家', '🏡'], ['me', '我的', '👤']], i, nav = '', cur;
+  document.documentElement.className = 'fs' + ((S && S.set.fs) || 0);
+  if (!S) { $('app').innerHTML = '<main>' + vOnboard() + '</main>'; return; }
+  if (n === 'today') { h = vToday(); }
+  else if (n === 'day') { h = (V.b === 6) ? vDate(V.a) : (V.b === 7 ? vReview(V.a) : vDay(V.a, V.b)); }
+  else if (n === 'weeks') { h = vWeeks(); }
+  else if (n === 'tools') { h = vTools(); }
+  else if (n === 'deposit') { h = vDeposit(); }
+  else if (n === 'talk') { h = vTalk(); }
+  else if (n === 'pause') { h = vPause(); }
+  else if (n === 'sorry') { h = vSorry(); }
+  else if (n === 'meet') { h = vMeet(); }
+  else if (n === 'vow') { h = vVow(); }
+  else if (n === 'dates') { h = vDate(V.a); }
+  else if (n === 'me') { h = vMe(); }
+  else if (n === 'help') { h = vHelp(); }
+  else if (n === 'pair') { h = vPair(); }
+  else if (n === 'group') { h = vGroup(); }
+  else if (n === 'host') { h = vHost(); }
+  else if (n === 'survey') { h = vSurvey(); }
+  else { h = vToday(); }
+  top = '<header><span class="brand">321夫妻同行</span>' + (S.sync ? (S.sync.paired ? '<span class="who">🔗 ' + esc(nm(S.sync.me)) + '</span>' : '') : (solo() ? '' : '<button class="who" data-a="who">现在是：<b>' + esc(nm(S.who)) + '</b> ⇄</button>')) + '</header>';
+  cur = (n === 'day') ? (V.b === 6 ? 'dates' : 'today') : ((n === 'deposit' || n === 'talk' || n === 'pause' || n === 'sorry' || n === 'meet' || n === 'vow') ? 'tools' : (n === 'help' || n === 'pair' || n === 'host' || n === 'survey' ? 'me' : (n === 'weeks' ? 'today' : n)));
+  for (i = 0; i < tabs.length; i++) { nav += '<button class="' + (cur === tabs[i][0] ? 'on' : '') + '" data-a="nav" data-p="' + tabs[i][0] + '"><span>' + tabs[i][2] + (tabs[i][0] === 'group' ? '<i id="gbadge" class="badge' + (S.grp && n !== 'group' && (S.grp.last || 0) > (S.grp.read || 0) ? ' on' : '') + '"></i>' : '') + '</span>' + tabs[i][1] + '</button>'; }
+  $('app').innerHTML = top + '<main' + (n === 'host' ? ' class="wide"' : '') + '>' + h + '<button class="helpl" data-a="nav" data-p="help">我需要帮助</button></main><nav>' + nav + '</nav>';
+  tick();
+}
+
+function mmss(sec) { if (sec < 0) { sec = 0; } return Math.floor(sec / 60) + ':' + pad(sec % 60); }
+function tick() {
+  var now = new Date().getTime(), e, left;
+  if (!S) { return; }
+  e = $('tkt'); if (e) { e.textContent = mmss(Math.floor((now - TK.t0) / 1000)); }
+  if (HOST.end) { left = Math.ceil((HOST.end - now) / 1000); e = $('htm'); if (e) { e.textContent = left > 0 ? mmss(left) : '时间到'; e.className = 'tm big' + (left <= 60 ? ' last' : ''); } if (left <= 0 && !HOST.rang) { HOST.rang = 1; if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400]); } catch (x2) {} } } }
+  if (S.pause) {
+    left = Math.ceil((S.pause - now) / 1000);
+    e = $('pz'); if (e) { e.textContent = left > 0 ? T('left', mmss(left)) : '时间到了，回来谈吧'; }
+    e = $('pzb'); if (e) { e.textContent = left > 0 ? mmss(left) : '时间到了'; }
+    if (left <= 0 && !S.pauseRang) { S.pauseRang = 1; save(); if (navigator.vibrate) { try { navigator.vibrate([300, 200, 300]); } catch (x) {} } if (V.n === 'pause') { toast('时间到了。回来的第一句，用一句修复的话。'); } }
+  }
+}
+
+function bind(k, v) {
+  var p = k.split(':'), w, me = S.who;
+  if (p[0] === 'first') { w = +p[1]; if (!S.first[w]) { S.first[w] = ['', '']; } S.first[w][me] = v; }
+  else if (p[0] === 'note') { if (!S.notes[p[1]]) { S.notes[p[1]] = ['', '']; } S.notes[p[1]][me] = v; }
+  else if (p[0] === 'rev') { w = +p[1]; if (!S.rev[w]) { S.rev[w] = [[], []]; } S.rev[w][me][+p[2]] = v; }
+  else if (p[0] === 'vow') { S.vow[+p[1]] = v; }
+  else if (p[0] === 'meet') { if (!S.meetDraft) { S.meetDraft = []; } S.meetDraft[+p[1]] = v; }
+  else if (p[0] === 'meetnext') { S.meetNext = v; }
+  else if (p[0] === 'n0') { S.names[0] = v; }
+  else if (p[0] === 'n1') { S.names[1] = v; if (!v && !S.sync) { S.who = 0; } }
+  else if (p[0] === 'start') { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { S.start = v; } }
+  save();
+}
+
+function wrapText(ctx, text, x, y, maxW, lh) {
+  var line = '', i, ch;
+  for (i = 0; i < text.length; i++) {
+    ch = text.charAt(i);
+    if (ch === '\n' || ctx.measureText(line + ch).width > maxW) { ctx.fillText(line, x, y); y += lh; line = (ch === '\n') ? '' : ch; }
+    else { line += ch; }
+  }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+function vowImage() {
+  var c = document.createElement('canvas'), ctx, y, q = ['我们家最看重', '我们要成为', '未来一年，我们要一起'], tail = ['', '的夫妻', ''], i, url, f = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  c.width = 1080; c.height = 1350; ctx = c.getContext('2d');
+  if (!ctx) { toast('这个浏览器无法产生图片'); return; }
+  ctx.fillStyle = '#FBF5EC'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = '#E9C9A8'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, 964, 1234);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#C8553D'; ctx.font = 'bold 76px ' + f; ctx.fillText('我们的婚姻宣言', 540, 210);
+  ctx.fillStyle = '#8A6A55'; ctx.font = '34px ' + f; ctx.fillText(nm(0) + (S.names[1] ? '  ♥  ' + S.names[1] : ''), 540, 280);
+  y = 400;
+  for (i = 0; i < 3; i++) {
+    ctx.fillStyle = '#A88B76'; ctx.font = '34px ' + f; ctx.fillText(q[i], 540, y); y += 64;
+    ctx.fillStyle = '#3B2A22'; ctx.font = 'bold 50px ' + f; y = wrapText(ctx, (S.vow[i] || '＿＿＿＿') + tail[i], 540, y, 840, 70); y += 60;
+  }
+  ctx.fillStyle = '#8A6A55'; ctx.font = '30px ' + f; ctx.fillText('三股合成的绳子不容易折断。　传道书 4:12', 540, 1200);
+  ctx.fillStyle = '#B9A594'; ctx.font = '26px ' + f; ctx.fillText(ymd(today0()), 540, 1250);
+  try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { toast('无法产生图片'); return; }
+  $('vout').innerHTML = '<img class="vimg" alt="婚姻宣言" src="' + url + '"><a class="btn ghost" download="婚姻宣言.jpg" href="' + url + '">下载图片</a><p class="hint">也可以长按图片储存。</p>';
+}
+
+function act(a, p, el) {
+  var w, d, k, x, y, i, ta, s;
+  if (a === 'start') {
+    x = $('n0').value.replace(/^\s+|\s+$/g, ''); y = $('n1').value.replace(/^\s+|\s+$/g, ''); s = $('sd').value;
+    if (!x) { toast('请先输入你的暱称'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) { s = ymd(today0()); }
+    S = {names: [x, y], who: 0, start: s, done: {}, first: {}, notes: {}, dep: [], dates: {}, rev: {}, revDone: {}, meet: [], vow: [], fav: [], set: {fs: 0, bible: 0}, pause: 0};
+    save(); go('today'); return;
+  }
+  if (a === 'nav') { if (V.n === 'group' && $('gm')) { GDRAFT = $('gm').value; } if (p === 'group' && S.grp) { S.grp.read = S.grp.last || 0; save(); } go(p); if (p === 'group') { gpoll(); } return; }
+  if (a === 'tab') { go(p); return; }
+  if (a === 'who') { if (S.sync) { return; } S.who = other(); SV = {t: '', a: []}; save(); render(); toast(T('nowis', nm(S.who))); return; }
+  if (a === 'day') { k = p.split('-'); w = +k[0]; d = +k[1]; if (!unlocked(w)) { toast('这一周还没开启'); return; } go('day', w, d); return; }
+  if (a === 'done') { k = p.split('-'); w = +k[0]; d = +k[1]; if (d === 1 && !(S.first[w] && S.first[w][S.who])) { toast('先写下这周你要先做的一件事'); return; } markDone(w, d); render(); toast(bothDone(w, d) && !solo() ? '今天我们都做到了！' : '做到了，很好！'); return; }
+  if (a === 'wtog') { w = +p; go('weeks', V.a === w ? 0 : w); return; }
+  if (a === 'tool') { if (p === 'talk') { TK.who = S.who; TK.t0 = new Date().getTime(); } go(p); return; }
+  if (a === 'date') { w = +p; if (w > 1 && !unlocked(w)) { return; } go('dates', w); return; }
+  if (a === 'dated') { S.dates[+p] = new Date().getTime(); save(); q('date:' + (+p), S.dates[+p]); render(); toast(T('dated', dateCount())); return; }
+  if (a === 'dep') {
+    x = $('da').value.replace(/^\s+|\s+$/g, ''); y = $('db').value.replace(/^\s+|\s+$/g, '');
+    if (!x) { toast('先写下你想谢谢对方的事'); return; }
+    k = {id: uidn(), w: S.who, a: x, b: y, ts: new Date().getTime()}; S.dep.push(k); save(); q('dep:' + k.id, JSON.stringify({a: x, b: y, ts: k.ts})); render();
+    if (S.sync) { toast('已存一笔，对方打开 App 就会看到'); return; }
+    share(depT(x, y) + '💛'); return;
+  }
+  if (a === 'swap') { TK.who = TK.who === 0 ? 1 : 0; TK.t0 = new Date().getTime(); render(); return; }
+  if (a === 'pstart') { S.pause = new Date().getTime() + 20 * 60000; S.pauseRang = 0; save(); render(); return; }
+  if (a === 'pstop') { S.pause = 0; S.pauseRang = 0; save(); render(); toast('欢迎回来。先说一句修复的话。'); return; }
+  if (a === 'fav') { i = S.fav.indexOf(+p); if (i >= 0) { S.fav.splice(i, 1); } else { S.fav.push(+p); } save(); render(); return; }
+  if (a === 'sclear') { ta = document.querySelectorAll('.sr'); for (i = 0; i < ta.length; i++) { ta[i].value = ''; } toast('已清除'); return; }
+  if (a === 'msave') {
+    x = S.meetDraft || []; y = 0; for (i = 0; i < 6; i++) { if (x[i]) { y = 1; } }
+    if (!y) { toast('至少写下一项结论'); return; }
+    k = {ts: new Date().getTime(), c: x.slice(0, 6), next: S.meetNext || ''}; S.meet.unshift(k); S.meetDraft = []; save(); q('meet:' + k.ts, JSON.stringify({c: k.c, next: k.next})); render(); toast('已存下这次会议的结论'); return;
+  }
+  if (a === 'vimg') { save(); q('vow', JSON.stringify(S.vow)); vowImage(); return; }
+  if (a === 'rsend') { w = +p; x = (S.rev[w] && S.rev[w][S.who]) || []; y = 0; for (i = 0; i < 5; i++) { if (x[i]) { y = 1; } } if (!y) { toast('至少回答一题'); return; } if (!S.revDone[w]) { S.revDone[w] = [0, 0]; } S.revDone[w][S.who] = new Date().getTime(); save(); q('rev:' + w, JSON.stringify(x)); render(); return; }
+  if (a === 'pnew') {
+    if (PAIR.busy) { return; } PAIR.busy = 1; toast('连线中…');
+    api('/pair/new', 'POST', {name: S.names[0], start: S.start}, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? '连不上网路，请稍后再试' : '暂时无法产生配对码'); return; }
+      S.sync = {tok: j.tok, me: 0, since: 0, out: [], paired: 0, cid: j.cid || ''}; S.who = 0; PAIR.code = j.code; save(); pushAll(); go('pair');
+    }); return;
+  }
+  if (a === 'pcode') {
+    if (PAIR.busy) { return; } PAIR.busy = 1;
+    api('/pair/code', 'POST', {}, function (j) { PAIR.busy = 0; if (j.ok) { PAIR.code = j.code; render(); } else if (j.err === 'full') { sync(); } else { toast('暂时无法产生配对码'); } }); return;
+  }
+  if (a === 'puse') {
+    x = $('pc').value.replace(/\D/g, '');
+    if (x.length !== 6) { toast('请输入六位数配对码'); return; }
+    if (PAIR.busy) { return; } PAIR.busy = 1; toast('连线中…');
+    api('/pair/use', 'POST', {code: x, name: S.names[0]}, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? '连不上网路，请稍后再试' : (j.err === 'full' ? '这组配对码已经被用过了' : (j.err === 'slow' ? '尝试太多次，请十分钟后再试' : '配对码不对，或已经过期'))); return; }
+      y = S.names[0]; swapIdx(); S.names = [j.partner || '', y]; S.who = 1;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(j.start || '')) { S.start = j.start; }
+      S.sync = {tok: j.tok, me: 1, since: 0, out: [], paired: 1, cid: j.cid || ''}; save(); pushAll(); go('today'); toast(T('pairok', j.partner || nm(0))); sync();
+    }); return;
+  }
+  if (a === 'unpair') {
+    if (!window.confirm('确定要解除配对吗？你同步到云端的内容会删除，这支手机上的内容会保留。')) { return; }
+    api('/me', 'DELETE', null, function () {});
+    S.sync = null; PAIR = {}; save(); go('me'); toast('已解除配对'); return;
+  }
+  if (a === 'gnew' || a === 'gjoin') {
+    if (PAIR.busy) { return; }
+    if (a === 'gnew') { x = $('gn').value.replace(/^\s+|\s+$/g, ''); if (!x) { toast('请输入小家名称'); return; } y = {gname: x, at: $('ga').value, link: $('gl').value.replace(/^\s+|\s+$/g, ''), name: gName(), fam: gFam()}; if (y.link && !/^https:\/\//.test(y.link)) { toast('视讯连结要以 https:// 开头'); return; } }
+    else { x = $('gc').value.replace(/\s/g, '').toUpperCase(); if (x.length !== 6) { toast('请输入六码小家代码'); return; } y = {code: x, name: gName(), fam: gFam()}; }
+    PAIR.busy = 1; toast('连线中…');
+    gapi(a === 'gnew' ? '/g/new' : '/g/join', y, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? '连不上网路，请稍后再试' : (j.err === 'code' ? '找不到这个小家代码' : (j.err === 'slow' ? '尝试太多次，请十分钟后再试' : (j.err === 'full' ? '这个小家已经满了' : '暂时无法完成，请稍后再试')))); return; }
+      S.grp = {tok: j.gtok, role: j.role, code: j.code, name: a === 'gnew' ? y.gname : '', at: '', link: '', fams: [], msgs: [], last: 0, read: 0}; save(); go('group'); gpoll(); toast(a === 'gnew' ? T('gcreated', j.code) : '加入小家了');
+    }); return;
+  }
+  if (a === 'gsend') {
+    x = $('gm').value.replace(/^\s+|\s+$/g, ''); if (!x) { return; }
+    $('gm').value = ''; GDRAFT = '';
+    gapi('/g/send', {text: x, name: gName()}, function (j) { if (!j.ok) { GDRAFT = x; toast(j.err === 'net' ? '没有送出，请检查网路' : '没有送出，请稍后再试'); if (V.n === 'group') { render(); } return; } if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } gpoll(); }); return;
+  }
+  if (a === 'gdel') { if (!window.confirm('删除这则讯息？')) { return; } y = +p; gapi('/g/del', {id: y}, function (j) { if (j.ok) { x = []; for (i = 0; i < S.grp.msgs.length; i++) { if (S.grp.msgs[i].id !== y) { x.push(S.grp.msgs[i]); } } S.grp.msgs = x; save(); if (V.n === 'group') { GDRAFT = $('gm') ? $('gm').value : GDRAFT; render(); } } else { toast('无法删除'); } }); return; }
+  if (a === 'ggreet') { GDRAFT = p ? T('greet', p) : T('greet0'); render(); if ($('gm')) { $('gm').focus(); } return; }
+  if (a === 'gset') { y = {gname: $('gn').value, at: $('ga').value, link: $('gl').value.replace(/^\s+|\s+$/g, '')}; if (y.link && !/^https:\/\//.test(y.link)) { toast('视讯连结要以 https:// 开头'); return; } gapi('/g/set', y, function (j) { if (j.ok) { toast('已储存'); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } gpoll(); } else { toast('无法储存'); } }); return; }
+  if (a === 'gleave') { if (!window.confirm('确定要离开这个小家吗？')) { return; } gapi('/g/leave', {}, function () {}); S.grp = null; GDRAFT = ''; save(); go('group'); toast('已离开小家'); return; }
+  if (a === 'hunit') { HOST.u = +p; HOST.seg = -1; HOST.end = 0; HOST.rang = 0; HOST.card = 0; wake(HOST.u >= 0); render(); window.scrollTo(0, 0); return; }
+  if (a === 'hseg') { HOST.seg = +p; HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hgo') { HOST.end = new Date().getTime() + (+p) * 60000; HOST.rang = 0; wake(1); render(); return; }
+  if (a === 'hstop') { HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hcard') { HOST.card = (HOST.card + 1) % LUNCH.length; render(); return; }
+  if (a === 'gcard') { gradImage(); return; }
+  if (a === 'svp') { k = p.split('-'); SV.a[+k[0]] = +k[1]; x = el.parentNode.querySelectorAll('.pill'); for (i = 0; i < x.length; i++) { x[i].className = 'pill num' + (i + 1 === +k[1] ? ' on' : ''); } return; }
+  if (a === 'svsend') {
+    for (i = 0; i < SVQ.length; i++) { if (!SV.a[i]) { toast(T('svmiss', i + 1)); return; } }
+    if (!S.sv) { S.sv = {}; } if (!S.sv[SV.t]) { S.sv[SV.t] = [null, null]; }
+    S.sv[SV.t][S.who] = SV.a.slice(0, 10);
+    if (!S.aid) { S.aid = [uidn(), uidn()]; }
+    x = {aid: S.aid[S.who], t: SV.t, a: SV.a.slice(0, 10)};
+    try { fetch(API + '/survey', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(x)})['catch'](function () {}); } catch (e) {}
+    SV = {t: '', a: []}; save(); render(); window.scrollTo(0, 0); toast('谢谢你，已经记下来了'); return;
+  }
+  if (a === 'fs') { S.set.fs = +p; save(); render(); return; }
+  if (a === 'bible') { S.set.bible = +p; save(); render(); return; }
+  if (a === 'reset') { if (window.confirm('确定要删除这支手机上的全部资料吗？删除后无法复原。')) { if (S.sync) { api('/me', 'DELETE', null, function () {}); } if (S.grp) { gapi('/g/leave', {}, function () {}); } try { localStorage.removeItem(KEY); } catch (e) {} S = null; V = {n: 'today'}; render(); } return; }
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== document) {
+    if (t.getAttribute && t.getAttribute('data-a')) { act(t.getAttribute('data-a'), t.getAttribute('data-p'), t); return; }
+    t = t.parentNode;
+  }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target, k = t && t.getAttribute && t.getAttribute('data-bind');
+  if (k && S) { bind(k, t.value); }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target, k = t && t.getAttribute && t.getAttribute('data-bind');
+  if (k && S) { bind(k, t.value); if (k.indexOf('vow:') === 0) { q('vow', JSON.stringify(S.vow)); } if (k === 'n0' || k === 'n1' || k === 'start') { render(); if (S.sync) { clearTimeout(SYNCT); SYNCT = setTimeout(sync, 800); } } }
+});
+S = load();
+if (S) { if (!S.set) { S.set = {fs: 0, bible: 0}; } if (!S.revDone) { S.revDone = {}; } if (!S.fav) { S.fav = []; } if (S.sync) { S.who = S.sync.me; } }
+render();
+setInterval(tick, 1000);
+setInterval(function () { if (S && S.sync && document.visibilityState !== 'hidden') { sync(); } }, 10000);
+setInterval(function () { if (S && S.grp && V.n === 'group' && document.visibilityState !== 'hidden') { gpoll(); } }, 10000);
+setInterval(function () { if (S && S.grp && V.n !== 'group' && document.visibilityState !== 'hidden') { gpoll(); } }, 120000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { sync(); gpoll(); } });
+if (S && S.sync) { sync(); }
+if (S && S.grp) { gpoll(); }
+if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js')['catch'](function () {}); }); }
+
+</script>
+</body>
+</html>

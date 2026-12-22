@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>321 Couples Together</title>
+<meta name="theme-color" content="#C8553D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Couples Together">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+html{font-size:18px;-webkit-text-size-adjust:100%}html.fs1{font-size:20px}html.fs2{font-size:23px}
+*{box-sizing:border-box}
+body{margin:0;background:#FBF5EC;color:#3B2A22;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;padding-top:calc(.5rem + env(safe-area-inset-top));background:#FBF5EC;border-bottom:1px solid #EADBC8}
+.brand{font-weight:700;color:#C8553D}
+span.who{display:inline-flex;align-items:center}
+.who{border:1px solid #C8553D;background:#fff;color:#C8553D;border-radius:2rem;padding:.35rem .8rem;font-size:.85rem;min-height:2.4rem}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 7rem}
+h1{font-size:1.55rem;line-height:1.35;margin:.3rem 0 .4rem}h2{font-size:1.25rem;line-height:1.4;margin:.2rem 0 .5rem}h3{font-size:1.05rem;margin:1.4rem 0 .5rem;color:#8A6A55}
+p{margin:.4rem 0}.sub{color:#8A6A55;margin-bottom:1rem}.hint{color:#A08672;font-size:.85rem}
+.wk{color:#C8553D;font-weight:700;font-size:.9rem;letter-spacing:.05em}.th{margin-top:0}
+.card{background:#fff;border-radius:1rem;padding:1rem 1.1rem;margin:.7rem 0;box-shadow:0 1px 3px rgba(90,50,20,.08)}
+.card.main{border-left:.35rem solid #C8553D}.card.soft{background:#F4E8D8;box-shadow:none}.card.ok{background:#E4F1DF;color:#2F6B35;font-weight:700;text-align:center}
+.card.warn{background:#FCE9D6;border:1px solid #E7A260}.card.grad{text-align:center}.ctr{text-align:center}
+.card.row{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.card.row p{color:#8A6A55;font-size:.9rem;margin:0}
+.arr{color:#C8553D;font-size:1.6rem;padding-left:.6rem}
+.tag{display:inline-block;background:#F7DDD3;color:#C8553D;font-size:.8rem;font-weight:700;border-radius:.5rem;padding:.1rem .6rem;margin-bottom:.3rem}
+.act{font-size:1.1rem;font-weight:600}
+.btn{display:block;width:100%;min-height:3.2rem;margin:1rem 0 .4rem;border:0;border-radius:1rem;background:#C8553D;color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;line-height:3.2rem;padding:0 1rem;cursor:pointer}
+.btn.ghost{background:#fff;color:#C8553D;border:2px solid #C8553D;line-height:3rem}.btn.danger{background:#fff;color:#A33;border:1px solid #D9B5B5;font-weight:400;font-size:.95rem}
+.back{border:0;background:none;color:#C8553D;font-size:1rem;padding:.4rem 0;min-height:2.6rem;font-family:inherit}
+label{display:block;font-weight:700;margin:.6rem 0 .3rem}
+input,textarea{width:100%;font:inherit;color:inherit;border:1.5px solid #DCC9B4;border-radius:.7rem;padding:.65rem .8rem;background:#FFFDF9}
+input:focus,textarea:focus{outline:none;border-color:#C8553D}
+.read p{font-size:1.05rem;margin:.9rem 0}
+.verse{background:#F4E8D8;border-radius:1rem;padding:.8rem 1.1rem;margin:.7rem 0}.verse summary{font-weight:700;color:#8A6A55;cursor:pointer;min-height:2rem}
+.vt{font-size:1.05rem;font-weight:600}.vr{color:#8A6A55;font-size:.85rem}.vn{color:#5E4636}
+.chips{display:flex;gap:.5rem;margin:.6rem 0}.chip{background:#EFE3D2;color:#8A6A55;border-radius:2rem;padding:.25rem .9rem;font-size:.9rem}.chip.ok{background:#E4F1DF;color:#2F6B35;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.tool{position:relative;background:#fff;border-radius:1rem;padding:1rem;text-align:center;box-shadow:0 1px 3px rgba(90,50,20,.08);cursor:pointer}
+.tool p{color:#8A6A55;font-size:.85rem;margin:0}.ti{font-size:2.2rem;line-height:1.3}.now{position:absolute;top:.5rem;right:.5rem;background:#C8553D;color:#fff;font-size:.7rem;border-radius:.5rem;padding:0 .4rem}
+.dep .from,.card .from{display:block;color:#A08672;font-size:.8rem}
+.talk{text-align:center}.spk{color:#8A6A55;font-size:1.1rem}.spn{font-size:2.8rem;font-weight:800;color:#C8553D;line-height:1.3}
+.tm{font-size:2rem;font-weight:700;color:#8A6A55;margin:.6rem 0;font-variant-numeric:tabular-nums}.tm.big{font-size:3.6rem;color:#C8553D}
+.talk .card{text-align:left}
+.rp{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:.7rem 1rem;margin:.45rem 0}.star{font-size:1.5rem;color:#CDB9A5;padding-left:.6rem}.star.on{color:#E0A021}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.pill{border:1.5px solid #DCC9B4;background:#fff;color:#8A6A55;border-radius:2rem;padding:.3rem .9rem;font:inherit;font-size:.9rem;min-height:2.4rem}a.pill,span.pill{display:inline-flex;align-items:center;text-decoration:none}
+.pill.on{background:#C8553D;border-color:#C8553D;color:#fff;font-weight:700}
+.qc{display:flex;gap:.7rem;font-size:1.05rem}.qn{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:#F7DDD3;color:#C8553D;text-align:center;line-height:1.8rem;font-weight:700;font-size:.9rem}
+ul{margin:.2rem 0;padding-left:1.2rem}li{margin:.3rem 0}
+.wkc{padding:0;overflow:hidden}.wkh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;cursor:pointer}.wkh p{margin:0;color:#8A6A55;font-size:.9rem}.wn{display:block;color:#C8553D;font-size:.8rem;font-weight:700}
+.wkc.lock{opacity:.6}.wkc.lock .wkh{cursor:default}
+.days{border-top:1px solid #F0E4D4}.dayr{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid #F7EEE2;cursor:pointer}
+.dk{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EFE3D2;color:#8A6A55;text-align:center;line-height:1.9rem;font-size:.9rem;font-weight:700}.dk.ok{background:#4E9A57;color:#fff}
+.hero{text-align:center;padding:1.5rem 0 .5rem}.logo{font-size:3.4rem;line-height:1.2}
+.vimg{display:block;width:100%;border-radius:.8rem;margin-top:1rem;box-shadow:0 2px 8px rgba(90,50,20,.15)}
+.helpl{display:block;margin:2rem auto 0;border:0;background:none;color:#A08672;text-decoration:underline;font:inherit;font-size:.9rem;min-height:2.6rem}
+.sign{text-align:center;color:#B9A594;font-size:.8rem;margin-top:1.5rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #EADBC8;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:#A08672;font:inherit;font-size:.72rem;padding:.4rem 0 .5rem;min-height:3.4rem}nav button span{display:block;font-size:1.35rem;line-height:1.3}nav button.on{color:#C8553D;font-weight:700}
+.msg{background:#fff;border-radius:1rem 1rem 1rem .3rem;padding:.6rem .9rem;margin:.45rem 3rem .45rem 0;box-shadow:0 1px 3px rgba(90,50,20,.08);word-break:break-word}.msg.me{background:#F7DDD3;border-radius:1rem 1rem .3rem 1rem;margin:.45rem 0 .45rem 3rem}
+.from{display:block;color:#A08672;font-size:.78rem}.from a,.board a{color:#C8553D;text-decoration:underline;cursor:pointer}
+.board{width:100%;border-collapse:collapse;font-size:.95rem}.board th{color:#8A6A55;font-size:.8rem;text-align:left;padding:.3rem .2rem;border-bottom:1px solid #EADBC8}.board td{padding:.55rem .2rem;border-bottom:1px solid #F4E8D8;vertical-align:top}
+nav button span{position:relative}.badge{display:none;position:absolute;top:0;right:-.5rem;width:.6rem;height:.6rem;border-radius:50%;background:#D7263D}.badge.on{display:block}
+main.wide{max-width:60rem;font-size:1.25rem}main.wide .tm.big{font-size:6rem}.tm.last{color:#D7263D}.act.big{font-size:1.5rem}.bigl li{font-size:1.3rem;font-weight:600;margin:.8rem 0}
+.pill.num{min-width:3rem;min-height:3rem;font-size:1.1rem}
+.vid{position:relative;padding-top:56.25%}.vid iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;border-radius:.8rem}
+#toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:#3B2A22;color:#fff;border-radius:2rem;padding:.6rem 1.2rem;font-size:.95rem;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}#toast.on{opacity:.95}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+var W = [
+{t:'Love Deposits', tool:'deposit', tn:'One specific thank-you a day',
+ intro:'A relationship is like a bank account. A thank-you, a hug, a moment of real listening are deposits. A sarcastic remark or an eye-roll is a withdrawal. Researchers who study marriage have found that stable couples make far more deposits than withdrawals, about five to one.\n\nThis week we practice one thing only: make one deposit every day.',
+ v1:['1 Corinthians 13:4','Love is patient and is kind.','Love is less a passing feeling than a little patience and kindness, day after day.'],
+ d:[
+  {t:'Thank you for remembering', r:'Every morning when David left for work, his water bottle was full. In twelve years of marriage he had never wondered who filled it. Then his wife went away for a week. After five days of carrying an empty bottle to work, he realized someone had been getting up five minutes before him every single morning.\n\nThe things we overlook most are the things our spouse does every day. Because they happen every day, we take them for granted. Gratitude does not have to wait for something big. A bottle of water, a “drive safely”, a folded shirt are all worth a thank-you.\n\nA specific thank-you is the best deposit. Not “thanks for everything”, but “thank you for filling my water bottle today. It made me feel someone was thinking of me.”', a:'Send a message thanking your spouse for one small thing they did today.', v:['Proverbs 16:24','Pleasant words are a honeycomb, sweet to the soul, and health to the bones.','A kind word can be felt all the way down to the bones.']},
+  {t:'Put it down', r:'Susan came home excited: her manager had praised her work. Her husband, eyes on his phone, said, “Oh, nice.” She did not say anything more.\n\nEvery time your spouse speaks, they are knocking on a door: “Are you there?” Putting the phone down, turning around and looking at them is opening that door. It takes three seconds, and it is one of the largest deposits you can make.', a:'When your spouse speaks today, put your phone down and look at them until they finish.', v:['Proverbs 18:13','He who answers before he hears, that is folly and shame to him.','Listen all the way through before you answer. It is the most basic respect.']},
+  {t:'One thing I admire in you', r:'We are quick to point out what our spouse did not do well, and slow to say what they do well. It is not that we do not notice. We assume they already know. They do not.\n\nAdmiration only counts when it is spoken, and the more specific the better. Not “you are a good person”, but “you were so patient with my mother. That moved me.”', a:'Tell your spouse, face to face, one quality you admire in them, with an example.', v:['Ephesians 4:29','Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear.','Words can tear down or build up. Choose the ones that build.']},
+  {t:'Help without being asked', r:'James noticed that his wife prepared the next day’s breakfast every night before bed. One morning he got up early and made it himself. She did not say a word. She just held him a little longer before he left.\n\nLove is not only a feeling. It is also something you do. Reaching out before you are asked says, “I see how hard you work.”', a:'Without being asked, do one thing your spouse usually does.', v:['Galatians 5:13','through love be servants to one another.','The most practical shape of love is doing something for the other person.']}
+ ],
+ date:{t:'Revisit your first date', cards:['What do you remember most about our first date?','What was it about me that attracted you back then?','Where do you think we have grown over the years?','Which small thing I did this week did you notice?','Where would you like to go on our next date?'], ideas:['Go back to a place that holds a memory','Recreate that first meal at home','Pull out old photos and talk as you look through them']},
+ v7:['1 Thessalonians 5:18','In everything give thanks, for this is the will of God in Christ Jesus toward you.','Gratitude is a way of seeing that can be trained: notice first what you already have.']},
+
+{t:'Hearing Your Heart', tool:'talk', tn:'The speaker card and the phone basket',
+ intro:'Most arguments between couples are not about the issue itself. They are about tone, and about “you never listen”. Understanding is not the same as agreeing, but a person has to feel heard before they can hear.\n\nThis week we practice the speaker card: the one holding the card speaks; the other only repeats back, with no rebuttal, no explaining and no advice.',
+ v1:['Proverbs 25:11','A word fitly spoken is like apples of gold in settings of silver.','It matters not only that a word is true, but that it comes at the right time and in a way that can be received.'],
+ d:[
+  {t:'Listen first, then speak', r:'Our spouse is halfway through a sentence and we are already preparing our reply. So both of us are talking, and no one is listening.\n\nTry one thing today. While your spouse is speaking, do only one thing inside: understand them. When they finish, say, “So what you mean is… Is that right?” Only then share your own view. You will find that many arguments never needed to happen.', a:'When your spouse speaks today, first repeat back: “So what you mean is… Is that right?”', v:['James 1:19','let every man be swift to hear, slow to speak, and slow to anger','Quick to listen, slow to speak, slower still to get angry.']},
+  {t:'Phones in the basket', r:'A family on the same sofa, each looking at a separate screen: this is the most common picture of home today. Present in body, absent in mind.\n\nTonight after dinner, put both phones in a basket for twenty minutes. You do not need to discuss anything important. Just talk about the day. Twenty minutes of full attention is worth more than two hours of half attention.', a:'After dinner, both phones go in a basket for 20 minutes.', v:['Proverbs 15:23','How good is a word at the right time!','A few good words at the right moment are a beautiful thing.']},
+  {t:'Hold the advice', r:'She says, “I am so tired today.” He says, “Then go to bed early.” Now she is even more tired. She was not looking for a solution. She wanted to be understood.\n\nNext time your spouse shares something hard, do not rush to fix it. Try saying, “That sounds like a really hard day.” A person who feels understood finds their own strength.', a:'When your spouse shares a struggle, give no advice. Say one sentence that shows you heard how they feel.', v:['Romans 12:15','Rejoice with those who rejoice. Weep with those who weep.','Stand with them in what they are feeling first. Everything else can wait.']},
+  {t:'Ask a good question', r:'The longer we are married, the easier it is to assume we know our spouse completely. But people keep changing. What worries them most right now? What are they looking forward to? Do you know?\n\nCuriosity is a form of love. Today ask your spouse a question you do not know the answer to, and then really listen.', a:'Ask your spouse: “Is there something lately you wish I would ask you about?”', v:['Proverbs 20:5','Counsel in the heart of man is like deep water, but a man of understanding will draw it out.','A heart is like a deep well. It takes patience to draw the water up.']}
+ ],
+ date:{t:'Talk about a dream with the speaker card', cards:['If money and time were no object, what would you most like to do?','What did you dream of as a child? Do you still want it?','Which wish have you set aside in the last few years?','How can I support something you want to do?','What is one small dream we could fulfil together?'], ideas:['Find a quiet coffee shop','Take a walk after dinner and talk as you go','Once the children are asleep, make a pot of tea in the living room']},
+ v7:['Colossians 4:6','Let your speech always be with grace, seasoned with salt, that you may know how you ought to answer each one.','Gracious words are like salt in a meal. They make what you say easier to take in.']},
+
+{t:'Arguing Well', tool:'pause', tn:'Pause and repair',
+ intro:'Conflict itself does not hurt a marriage. Four ways of handling it do: criticism, contempt, defensiveness and stonewalling. Each has an antidote: a gentle start, spoken appreciation, owning your part, and calling a pause and coming back.\n\nThis week, agree on your family’s pause signal and learn one repair phrase by heart.',
+ v1:['Ephesians 4:26','“Be angry, and don’t sin.” Don’t let the sun go down on your wrath','You may be angry. Just do not carry it overnight.'],
+ d:[
+  {t:'Change the opening line', r:'“You always do this!” Once that sentence is out, the conversation is already lost, because all your spouse hears is an attack.\n\nSay the same thing another way: “I am feeling worn out, because the dishes have been sitting for two days, and I need your help.” Name the feeling, the reason and the need, and leave out “you always”. A gentle start leads to a different ending.', a:'When something bothers you today, begin with “I feel… because… I need…”', v:['Proverbs 15:1','A gentle answer turns away wrath, but a harsh word stirs up anger.','The same matter, said gently or said harshly, ends in two completely different places.']},
+  {t:'A pause is not running away', r:'When we are angry our heart races and our mind knows only fight or flight. Nothing said in that state is useful.\n\nCalling a pause is not avoidance. It protects the relationship. There are only two rules: the one who calls the pause says when they will be back, and when the time is up, they come back.', a:'Confirm with your spouse once more: our pause signal, and how long before we come back.', v:['Proverbs 17:14','The beginning of strife is like breaching a dam, therefore stop contention before quarreling breaks out.','A quarrel is like a crack in a dam. The sooner it is stopped, the better.']},
+  {t:'My part', r:'In an argument we are all lawyers, arguing our own case. “Well, that is only because you…” sets the fire burning again.\n\nIn almost every conflict there is a part that is ours, even if it is only ten percent. Own that ten percent first: “On this point, I was wrong.” The one who apologizes first has not lost. They have won first.', a:'Think of a recent disagreement and tell your spouse: “The part I can take responsibility for is…”', v:['Matthew 7:3','Why do you see the speck that is in your brother’s eye, but don’t consider the beam that is in your own eye?','Look at your own fault before you look at someone else’s.']},
+  {t:'One repair phrase', r:'Happy couples are not couples who never argue. They are couples where, in the middle of the argument, someone reaches out. “That came out too harshly”, a clumsy joke, a light touch on the hand all say, “We matter more than this issue.”\n\nA repair phrase does not have to be elegant. It only has to be something you can actually say.', a:'Open the repair phrases in the Toolbox, pick one you could really say, and use it once today.', v:['Proverbs 19:11','The discretion of a man makes him slow to anger. It is his glory to overlook an offense.','Being slow to anger and willing to let an offense go is something to be proud of.']}
+ ],
+ date:{t:'A walking date', cards:['Is our pause signal working? Should we change it?','When we argue, what do I do that makes it harder for you?','When we argue, what do I do that helps you calm down?','Which repair phrase would you most like to hear from me?','Last time we made up, who reached out first? Thank them.'], ideas:['Walk in a nearby park for thirty minutes','Walk a stretch along the river or the shore','Buy two drinks and sip as you walk']},
+ v7:['Romans 12:18','If it is possible, as much as it is up to you, be at peace with all men.','Peace is something to work for, beginning with the person closest to you.']},
+
+{t:'Forgiveness and a Fresh Start', tool:'sorry', tn:'The complete apology',
+ intro:'A hurt that is never forgiven becomes a wall between husband and wife. Forgiving does not mean the other person was right. It means deciding not to use this as a weapon any more.\n\nThere is also a way to apologize. A complete apology has four sentences: what I did, how it affected you, I am sorry, please forgive me, and what I will do from now on.\n\nSerious harm such as an affair, violence or addiction is not something these exercises can handle. Please tap “I need help” at the bottom of the page.',
+ v1:['Colossians 3:13','bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do.','We are able to forgive because we were forgiven first.'],
+ d:[
+  {t:'Say all of it', r:'“Fine, I am sorry, okay?” That kind of apology often makes things worse, because it sounds like you just want it over with.\n\nA complete apology names what I did and also names how it made my spouse feel. When they hear “that made you feel disrespected”, they know you truly understand.', a:'For one small thing, use “The complete apology” in the Toolbox and say all four sentences.', v:['James 5:16','Confess your offenses to one another, and pray for one another, that you may be healed.','A relationship heals when we are willing to admit our wrongs to each other.']},
+  {t:'Close the old ledger', r:'“You did the same thing last time!” “Three years ago you also…” Bringing up the past is the strongest weapon in an argument, and the one that wounds most.\n\nForgiveness is closing that ledger. It is not forgetting. It is deciding not to pull it out again. Today, think of one old matter you often bring up, and tell yourself: I will not mention this one again.', a:'Choose one old matter you often bring up, and decide that from today you will not raise it again.', v:['1 Corinthians 13:5','takes no account of evil','Love does not keep accounts. It does not store up the other person’s wrongs one by one.']},
+  {t:'Forgiveness is a decision', r:'Many people think they must wait until it no longer hurts before they can forgive. It works the other way round: decide to forgive first, and the feelings slowly follow.\n\nNor is forgiveness finished in one go. The same thing may need to be forgiven many times. Each time the memory stings again, say it once more: I choose to let this go.', a:'Think of one small thing you have not let go of, and tell yourself: “I choose to let this go.” If it is a serious hurt, please talk with your companion couple or a professional counsellor.', v:['Ephesians 4:32','And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.','Forgive the person beside you with the heart of someone who has been forgiven.']},
+  {t:'Thank you for putting up with me', r:'We remember how much we have put up with from our spouse, and rarely think about how much they have put up with from us. My temper, my forgetfulness, my stubbornness: they have seen all of it and still chosen to stay.\n\nToday, think in the other direction. What have they borne with in me? Then say thank you.', a:'Say to your spouse: “Thank you for putting up with my…”', v:['1 Peter 4:8','And above all things be earnest in your love among yourselves, for love covers a multitude of sins.','Real love is big enough to cover a great many failings.']}
+ ],
+ date:{t:'A quiet dinner', cards:['Over the years, what have you put up with most in me?','Was there a time my apology made you feel truly understood?','What have you already forgiven me for that I never properly thanked you for?','Is there one small thing between us we can both let go of today?','As we start fresh, what are you most looking forward to?'], ideas:['Cook a simple dinner at home with one small lamp on','Find a quiet little restaurant','Wash the dishes together afterwards and keep talking']},
+ v7:['Matthew 6:12','Forgive us our debts, as we also forgive our debtors.','This is a line from the prayer Jesus taught: those who ask for forgiveness also forgive.']},
+
+{t:'Talking About Money', tool:'meet', tn:'The family meeting (money)',
+ intro:'Money is the number one source of stress for couples. What we argue about is usually not the number but what lies behind it: security, freedom, respect.\n\nThis week, hold your first family meeting and start with money: this week’s income and spending, and the amount above which you will talk first before buying. When you talk at a set time, you do not have to talk in the middle of a crisis.',
+ v1:['Proverbs 21:5','The plans of the diligent surely lead to profit; and everyone who is hasty surely rushes to poverty.','Sit down and plan money matters. Do not decide on the spot or on impulse.'],
+ d:[
+  {t:'The story behind the money', r:'He finds it hard to spend, perhaps because his family often worried about money when he was young. She loves buying things for the family, perhaps because that was how love was shown in her home.\n\nBehind everyone’s money habits there is a story. Without the story, all we see is “stingy” or “wasteful”. Today, make no comment. Just listen to the story.', a:'Ask your spouse: “When you were a child, how did your family think about money?”', v:['Matthew 6:21','for where your treasure is, there your heart will be also.','How we use money shows what our heart cares about most.']},
+  {t:'Note one expense, no comment', r:'Many couples avoid talking about money because the talk turns into an interrogation: “Why did you buy that?”\n\nTry a small exercise today. Each of you notes one thing you spent money on, and tells the other tonight. Neither of you comments. The point is not to audit each other. It is to practice being open and at ease with each other about money.', a:'Note one thing you spent money on today and tell your spouse. No comments from either side.', v:['Luke 16:10','He who is faithful in a very little is faithful also in much.','Someone honest in small amounts can be trusted with larger things.']},
+  {t:'How much before we talk?', r:'He thinks he can decide on his own for anything up to three hundred. She thinks anything over a hundred deserves a mention. Neither is wrong. They simply never agreed.\n\nSet an amount you both accept: above this figure, we talk before we buy. This line is not a restriction. It is respect. It is our money, and we decide together.', a:'Agree with your spouse on the amount above which you will talk first.', v:['Proverbs 15:22','Where there is no counsel, plans fail; but in a multitude of counselors they are established.','Talk important things through first, and they are far more likely to work.']},
+  {t:'Enough is plenty', r:'We often think that if we earned a little more, we would stop arguing about money. In fact, when income rises, so do our wants.\n\nContentment is not a lack of effort. It is seeing what we already have: a place to live, food on the table, someone to share life with. Counting together what we have steadies a home far more than worrying together about what we lack.', a:'Together, name three things we already have that are worth being thankful for.', v:['1 Timothy 6:6','But godliness with contentment is great gain.','A contented heart is great wealth in itself.']}
+ ],
+ date:{t:'A coffee date', cards:['When did you first earn money of your own?','What does money give you most: security, freedom, or something else?','What could I do about money that would help you feel more at ease?','If some unexpected money came in, how would you like to use it?','Five years from now, what do we hope our finances will look like?'], ideas:['Find a coffee shop you both like, one cup each','Make two cups at home and sit on the balcony','Go to the market with a small budget and shop for a meal together']},
+ v7:['Hebrews 13:5','Be free from the love of money, content with such things as you have','Do not let money lead you. Be satisfied with what you already have.']},
+
+{t:'Chores, Children and Both Sets of Parents', tool:'meet', tn:'The family meeting (sharing the load)',
+ intro:'Housework, children and both sets of parents are the three practical matters couples get stuck on most. Usually the reason is not unwillingness but things left unsaid: who does what, who is worn out, who speaks to whose parents.\n\nThis week’s family meeting is about sharing the load. Remember: we are one team. The opponent is the problem, not each other.',
+ v1:['Ecclesiastes 4:9','Two are better than one, because they have a good reward for their labor.','Two carrying together is far better than one straining alone.'],
+ d:[
+  {t:'The housework no one sees', r:'Washing dishes and taking out the rubbish are visible. Remembering to pay the bills, deciding what to eat tomorrow, noticing the toilet paper is running low are not, and they are just as tiring.\n\nOften one person thinks they do half, while the other feels they carry everything. Today each of you writes down what you usually do, then swap lists. Do not argue. Simply say, “I did not realize you did all this.”', a:'Each write down five household things you usually do, swap lists, and say thank you.', v:['Galatians 6:2','Bear one another’s burdens, and so fulfill the law of Christ.','See the load on your spouse’s shoulders, and reach out to carry it with them.']},
+  {t:'Take one thing over', r:'“Just tell me if you need help.” It sounds considerate, but it leaves both the noticing and the assigning with your spouse.\n\nReal sharing is seeing it yourself, starting it yourself, and taking one thing over from beginning to end. Today pick something your spouse usually does. Do not wait to be asked. It is yours.', a:'Take over one chore your spouse usually does, from start to finish.', v:['Philippians 2:4','each of you not just looking to his own things, but each of you also to the things of others.','Do not only look at what is in your own hands. Notice what your spouse needs too.']},
+  {t:'One team in front of the children', r:'Dad says no, Mum says all right then, and a child learns very quickly whom to ask. In parenting, what matters most is not whose method is right, but that the two of you say the same thing.\n\nIf you disagree, talk when the children are not present. In front of them, we are one team. If you do not have children, talk today about your hopes for the future.', a:'Agree on one parenting matter this week where you will both say the same thing. If you have no children, share one hope for your future family.', v:['Proverbs 22:6','Train up a child in the way he should go, and when he is old he will not depart from it.','The path a child learns early stays with them for life.']},
+  {t:'Each speaks to their own parents', r:'With in-law difficulties, the best answer is often this: each of you speaks to your own parents. It is far easier for a son to say it to his mother than for a daughter-in-law.\n\nHonoring parents and protecting your spouse do not conflict. Once married, husband and wife are the first team, and together they honor both sets of parents.', a:'Discuss one matter involving your parents or in-laws, and agree who will speak to their own parents.', v:['Genesis 2:24','Therefore a man will leave his father and his mother, and will join with his wife, and they will be one flesh.','Marriage founds a new household. Husband and wife stand together first.']}
+ ],
+ date:{t:'Cook a meal together', cards:['Which dish that I make, or thing that I bring home, do you like best?','Which household task do you secretly wish I would take over?','When do you feel we are most like a team?','With the children or our parents, how could I support you better?','If we could swap chores for a week, which one would you swap?'], ideas:['Shop at the market together, then each cook one dish','Try a dish neither of you has made before','Just cook noodles. The point is being in the kitchen together']},
+ v7:['Colossians 3:14','Above all these things, walk in love, which is the bond of perfection.','Love is the thread that holds every other good thing together.']},
+
+{t:'Closeness and Dating', tool:'hug', tn:'The hug habit',
+ intro:'Closeness does not begin in the bedroom. It begins with the hug before leaving in the morning, a message during the day, and “how was today?” in the evening. Small connections add up day by day, and that is how two people draw near.\n\nThis week, build one habit: a hug when you leave and a hug when you come home.',
+ v1:['Song of Solomon 8:7','Many waters can’t quench love, neither can floods drown it.','Real love is not washed away, however rough the water.'],
+ d:[
+  {t:'The six-second hug', r:'A quick pat on the shoulder is not a hug. Stop, hold your spouse, and slowly count to six in your head.\n\nSix seconds is long enough for the body to relax, and long enough for your spouse to know that right now they matter more than anything else. It may feel awkward at first. That is fine. After a few awkward days it becomes natural.', a:'Give your spouse a count-to-six hug when you leave and when you come home.', v:['Song of Solomon 2:16','My beloved is mine, and I am his.','Husband and wife belong to each other. It is a deeply reassuring sentence.']},
+  {t:'A message in the daytime', r:'When we were falling in love we would send “what are you doing?” for no reason. After marriage the messages shrink to “remember the soy sauce” and “what time will you be back?”\n\nToday, during the day, send a message that has nothing to do with chores: a line that says you miss them, a photo that made you think of them, a simple “I know you are working hard.” Let them know you do not only need them. You think of them.', a:'During the day, send your spouse a message that has nothing to do with chores.', v:['Proverbs 5:18','Let your spring be blessed. Rejoice in the wife of your youth.','To go on delighting in the person beside you is a blessing.']},
+  {t:'Say what I need', r:'We often hope our spouse “should just know” what we want, and we are disappointed when they do not. But they cannot read minds. This is especially true of closeness. If it is not said, it can only be guessed.\n\nToday, gently tell your spouse one thing: “I feel most loved when you…” Saying it is not a demand. It is handing them a map.', a:'Tell your spouse: “I feel most loved when you…”', v:['1 John 4:18','There is no fear in love; but perfect love casts out fear','Where love is real, it is safe to say what you need.']},
+  {t:'Put the date in the calendar', r:'Things we will do “when we have time” never happen. Work goes in the calendar. The children’s lessons go in the calendar. A couple’s date needs to go in too.\n\nOnce a week. It need not cost money or take long. What matters is that it is regular, undistracted, and just the two of you. Today, put the next four weeks of dates into the calendar in one go.', a:'Put date night for the next four weeks into both your calendars.', v:['Ecclesiastes 9:9','Live joyfully with the wife whom you love','Enjoying life with the one you love is a gift worth treasuring.']}
+ ],
+ date:{t:'A surprise date', cards:['Which small thing I do makes you feel most cared for?','Which habit from when we first got together do you miss most?','When do you feel we are closest?','What have you always wanted to do with me?','Next surprise date is yours to plan. Where would you take me?'], ideas:['One of you plans it in secret; the other only has to turn up on time','Go somewhere neither of you has been','Recreate a moment from your proposal or wedding day']},
+ v7:['1 Corinthians 13:7','bears all things, believes all things, hopes all things, and endures all things.','Love keeps bearing, keeps believing, keeps hoping.']},
+
+{t:'Our Direction', tool:'vow', tn:'The marriage statement',
+ intro:'A good marriage is not only face to face. It is also side by side, looking in the same direction.\n\nThis week, take out the marriage statement you wrote on the Fun Day, finish it and frame it. Eight weeks is not the end. It is the start of your family’s new habits.',
+ v1:['Psalm 127:1','Unless Yahweh builds the house, they who build it labor in vain.','For a home to stand firm, it needs a strength greater than our own.'],
+ d:[
+  {t:'What our family values most', r:'Every family has things it values most, yet they are rarely said aloud. Honesty? Being there for each other? Generosity to others?\n\nWhen they go unsaid and life gets busy, the most important things are the first to be sacrificed. Today each of you names three, and see which ones match. Those that match are your family’s foundation.', a:'Each name three things “our family values most”, and find the ones you share.', v:['Amos 3:3','Do two walk together, unless they have agreed?','Two people go far only when they are heading the same way.']},
+  {t:'One sentence of blessing', r:'Every day we say many things to our spouse. We give instructions, reminders and complaints. We seldom bless.\n\nTo bless is to speak the good you hope they will receive: “May your work go well today.” “May you sleep soundly tonight.” Couples who believe can pray for each other. If you do not yet believe, a sincere blessing carries just as much weight.', a:'Speak one sentence of blessing to your spouse today.', v:['Numbers 6:24','Yahweh bless you, and keep you.','One of the oldest blessings in the Bible. You can use it to bless your family.']},
+  {t:'Set the foundation firm', r:'Jesus told a story about two people building houses, one on sand and one on rock. Only when the storm came could you see the difference.\n\nA marriage meets storms too: illness, losing a job, trouble with a child. The habits of these eight weeks are a way of digging the foundation deep while the weather is fair. Many couples have found that the firmest rock of all is God himself.', a:'Talk together: in past storms, what carried us through?', v:['Matthew 7:24','Everyone therefore who hears these words of mine, and does them, I will liken him to a wise man, who built his house on a rock.','It is hearing and then doing that makes a foundation hold.']},
+  {t:'Keep the habits', r:'Eight weeks on, which habit has helped you most? The daily thank-you? The phone basket? The pause signal? The weekly date?\n\nYou do not need to keep them all. Choose the two or three that fit you best and agree to carry on. And consider this: is there a couple near you who could use this kind of company? The road you have walked can become someone else’s help.', a:'Together, choose three habits to keep.', v:['Ecclesiastes 4:12','If a man prevails against one who is alone, two shall withstand him; and a threefold cord is not quickly broken.','Two people together with God are like a cord of three strands. It does not break easily.']}
+ ],
+ date:{t:'Finish your marriage statement', cards:['What is the biggest change in us over these eight weeks?','Which tool helped you most?','What is one thing you want to thank me for?','What is one thing we will do together in the coming year?','One morning ten years from now, what do you hope we are doing?'], ideas:['Write out the statement, print it, frame it and hang it at home','Take a new photo together and compare it with the one from day one','Go out for a good meal to celebrate finishing']},
+ v7:['Joshua 24:15','as for me and my house, we will serve Yahweh.','This was Joshua’s choice for his own household. Every home has to decide who will be in charge.']}
+];
+
+var REVQ = ['This week, which “one thing I will do first” did I actually do?','This week, what did my spouse do that made me feel loved?','Which day’s small action was hardest for me? Why?','What is one thing I want to adjust next week?','One sentence of thanks or blessing for my spouse.'];
+
+var REPAIR = ['That came out too harshly. I am sorry.','Can I say that again?','I need to calm down. I will be back in twenty minutes.','On this point, I was wrong.','I know that is not what you meant.','Can we stop for a moment?','I want to understand you. Please say it again.','You have a point.','I was not really listening just now. I am sorry.','We are on the same team.','This is not as important as we are.','May I give you a hug?','Thank you for being willing to talk with me.','I got a bit too worked up.','I do not want to fight you. I want to solve this.','I care how you feel.','I will own my part.','Can we each take a step back?','What do you need most from me right now?','My tone was wrong. I am sorry.','I understand why you are upset.','Let me think before I answer.','I love you, even though we disagree right now.','Let us try saying this another way.','I should not have brought up the past. I am sorry.','So what you mean is… Did I get that right?','I was wrong too.','Thank you for telling me.','Let us take a break and have some water.','Will you forgive me?'];
+
+var AGENDA = [['Thanks','Each say one thing you want to thank the other for this week.'],['Money','This week’s income and spending. Talk first about anything over the agreed amount.'],['Chores','Is anyone too tired under the current split? Does something need to change hands?'],['Children','One parenting matter this week where we will say the same thing.'],['Both sets of parents','Visits, support, boundaries. Each speaks to their own parents.'],['Next week','Put date night in the calendar.']];
+
+var GUIDE = [
+ {o:'This week, what small thing did your spouse do that you want to say thank you for?', s:['Is giving one specific thank-you a day easy or hard for me? Why?','What did I learn this week?'], tip:'Begin by sharing a time you forgot to say thank you. It helps everyone relax.'},
+ {o:'Was there a moment this week when you felt truly heard?', s:['When I repeat back what my spouse said, what do I most want to do instead: rebut, explain or advise?','What did we talk about in the twenty minutes with the phones in the basket?'], tip:'Remind everyone to speak about themselves, not their spouse. If someone begins to complain about their spouse, gently bring it back to “and what did you learn?”'},
+ {o:'What is your family’s pause signal?', s:['Did I use a gentle start or a repair phrase this week? What happened?','What makes it hard for me to admit “my part”?'], tip:'Specific arguments may come up this week. Do not press for details. If you hear of violence or of someone being afraid to go home, follow up privately after the meeting and refer them for help.'},
+ {o:'Share one thing you are grateful your spouse puts up with in you.', s:['Of the four sentences in a complete apology, which is hardest for me to say?','Can I really decide to “close the old ledger”?'], tip:'Forgiveness cannot be forced. Couples with serious hurts are not handled in the group. Afterwards, privately help them find professional support.'},
+ {o:'When you were a child, how did your family think about money?', s:['How did our first family meeting go? Which item was hardest to discuss?','Have we agreed the amount above which we talk first?'], tip:'Do not ask anyone about income or amounts. Talk only about habits and feelings.'},
+ {o:'Which household task do you most wish someone would take over?', s:['After writing down “the housework no one sees”, what did I discover?','What did we agree this week about the children or our parents?'], tip:'Families differ widely: with or without children, living with parents or not. Do not compare, and do not give a standard answer.'},
+ {o:'What was the happiest moment of this week’s date?', s:['How many days did we keep the daily hug? What was different?','What do I want my spouse to know about when I feel most loved?'], tip:'Keep talk of closeness at the level of feelings. Physical intimacy stays between husband and wife.'},
+ {o:'Over these eight weeks, what is the biggest change in your home?', s:['Which three habits have we chosen to keep?','If you are willing, read your marriage statement aloud.'], tip:'This is the graduation meeting. Bless every couple. Invite those who are willing to become companions for the next round, with no pressure.'}
+];
+
+var LESSON = [
+ {t:'Seeing You Again', s:'Friendship and love deposits', talk:['Ask each other the “love map” questions: What is your biggest pressure lately? What are you most looking forward to right now?','Each name three things you admire in the other.'], play:'Write one thank-you on a sticky note and put it on the cover of your spouse’s handbook.'},
+ {t:'Hearing Your Heart', s:'Listening and speaking', talk:['Use the speaker card to talk about something small, not the biggest conflict at home.','Each take one turn as speaker and one as listener. The listener only repeats back: “So what you mean is… Is that right?”'], play:'Back-to-back drawing: one describes a shape, the other draws it.'},
+ {t:'Arguing Can Bring Us Closer', s:'Conflict, pause and repair', talk:['Agree on your family’s pause signal.','Each say one sentence: “In our last argument, the part I can take responsibility for is…”'], play:'Pick three repair phrases “I could really say” from the cards and show them to your spouse.'},
+ {t:'We Are One Team', s:'Money, chores, children, both sets of parents', talk:['Set the amount above which you will talk first.','On the chore list, each tick one thing “I am willing to take over”.'], play:'One-handed teamwork: each using only one hand, tie a bow together.'},
+ {t:'Growing Closer', s:'Forgiveness, emotional and physical closeness', talk:['Each write down one thing you want to apologize for, and say it with the four complete sentences.','Talk about this: when do I feel most loved by you?'], play:'No group activity in this session. Keep the room quiet throughout.'},
+ {t:'Where Are We Going Together?', s:'Shared direction and the marriage statement', talk:['Write the three sentences of your marriage statement together.','Each write a love letter, hand it over now, and read it at home.'], play:'Quiet writing. No activity.'}
+];
+var SEG = [['Watch',18,'Play the lesson video'],['Practice',20,'Private conversation between husband and wife'],['Play',7,'Short activity'],['Decide',5,'Each write in your handbook “one thing I will do first”']];
+var SCHED = [
+ ['09:00','Arrival and welcome',30,-1,'Collect name tags and couple handbooks, and take a welcome photo: “us, today”.'],
+ ['09:30','Opening and icebreaker',30,-1,'Welcome everyone. Three principles: what is between a couple stays between the couple; change begins with me; people matter more than tasks. Then play “How well do we know each other?”: couples sit back to back and answer ten questions at the same time.'],
+ ['10:00','Session 1',50,0,''],['10:50','Tea break',15,-1,'Free time to mingle.'],['11:05','Session 2',50,1,''],
+ ['11:55','Lunch date',80,-2,'One table per couple. Use the date cards to talk. No children’s homework, no work.'],
+ ['13:15','Fun time',30,-1,'Guess the song, charades, three-legged relay. Couples are always on the same team; no forfeits; anyone may sit out; no game longer than ten minutes.'],
+ ['13:45','Session 3',50,2,''],['14:35','Session 4',50,3,''],['15:25','Afternoon tea',15,-1,'Free time to mingle.'],['15:40','Session 5',50,4,''],['16:30','Session 6',50,5,''],
+ ['17:20','Blessing and launch',25,-1,'Couples face each other, hold hands and bless one another. You may join in or simply sit quietly. Install the app, pair your phones, join your group, and finish with a group photo.']
+];
+var LUNCH = ['What do you remember most about our first date?','Which day this year were you happiest?','If you had three extra days off next month, how would you spend them?','Who made your favorite dish when you were a child?','Is there something lately you wish I would ask you about?','What is most different about me from when we first met?','What have you always wanted to learn but never started?','Which small thing I do makes you feel cared for?','One morning ten years from now, what do you hope we are doing?','Of everything today so far, which moment do you most want to remember?'];
+var VIDEO = ['', '', '', '', '', ''];
+var SVQ = ['We have at least one good conversation every day.','I often give my spouse a specific thank-you.','When my spouse speaks, I can listen attentively to the end.','When we disagree, we can talk calmly.','After an argument, we know how to make up.','When I am wrong, I can apologize properly to my spouse.','We can talk openly about money.','I feel the sharing of chores and care for the family is fair.','We have regular time for just the two of us.','Overall, I am satisfied with our marriage.'];
+
+var TP = {
+ pairok:'Paired! You are now connected with {0}', pairedwith:'Paired with {0}’s phone', pairedsync:'Paired with {0}’s phone. Syncing automatically.',
+ wk:'Week {0}', wd:'Week {0} · Day {1}', guide:'Week {0} meeting guide (45 minutes)', gfocus:'Review this week’s theme, “{0}”. Share your own experience first.', gnext:'Next week’s theme: “{0}”. ',
+ svintro:'{0} check-in, answered by {1}. Ten statements. Go with your first instinct: 1 is “not at all like us”, 5 is “very much like us”. Your spouse cannot see your scores.', svavg:'{0}’s average score', svfromto:'Before starting → {0}', svmiss:'Statement {0} has not been answered',
+ min:'{0} min', countdown:'Start {0}-minute countdown', minshort:'{0} min', playvid:'Please play the video for Session {0}.',
+ ndates:'Date nights: {0}', ndeps:'Love deposits: {0}', nmeets:'Family meetings: {0}', donen:'{0} completed {1}', sep:', ', sep2:'; ', colon:': ',
+ startson:'Your eight weeks begin on {0}', prestart:'{0} days to go. Until then, all six tools in the Toolbox are ready to use.', datein:'{0} days until this week’s date night',
+ dep1:'Thank you for {0} today.', dep2:'Thank you for {0} today. It made me feel {1}.', mydeps:'I have made {0} love deposits', ledger:'Deposit book: {0} has made {1}',
+ hug:'{0}: a count-to-six hug when you leave and when you come home.', opens:'Opens {0}', dateintro:'Once a week, just the two of you. No children’s homework, no work. Date nights so far: {0}.',
+ revof:'{0}’s review. ', revwait:'{0} has submitted. Once {1} has written theirs, you can read both together.', revswitch:'Switch to {0} at the top of the screen and hand over the phone.',
+ left:'{0} left', vowline0:'What our family values most: {0}', vowline2:'In the coming year, together we will {0}', nowis:'Now: {0}', dated:'Wonderful! Date nights so far: {0}',
+ gcreated:'Group created. Share the code {0} with everyone', greet:'{0}, how is this week going? Remember to put date night in the calendar 💞', greet0:'How is this week going? Remember to put date night in the calendar 💞',
+ vlabel:' (WEB)', lang:'Language'
+};
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtMD(m, d) { return MON[m - 1] + ' ' + d; }
+var LANGS = [['繁體中文', '../'], ['简体中文', '../sc/'], ['English', '']];
+
+var KEY = 'cf321v1';
+var API = 'https://couples-sync.spch321.workers.dev';
+var SYNCING = 0, SYNCT = 0, PAIR = {};
+var GP = 0, GT = 0, GDRAFT = '';
+var HOST = {u: -1, seg: -1, end: 0, card: 0}, SV = {t: '', a: []}, WL = null;
+var S = null;
+var V = {n: 'today'};
+var TK = {who: 0, t0: 0};
+var TOOLS = [['deposit','Love deposits','One specific thank-you a day','💛'],['talk','Speaker card','One speaks, one listens','🗣'],['pause','Pause and repair','Come back in twenty minutes','⏸'],['sorry','The complete apology','Four sentences, all said','🙏'],['meet','Family meeting','Thirty minutes a week','📋'],['vow','Marriage statement','Where our family is heading','🏠']];
+
+function $(id) { return document.getElementById(id); }
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.names) { return s; } } catch (e) {}
+  return null;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function para(s) { var a = String(s).split('\n\n'), o = '', i; for (i = 0; i < a.length; i++) { o += '<p>' + esc(a[i]) + '</p>'; } return o; }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function today0() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseD(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function showD(d) { return fmtMD(d.getMonth() + 1, d.getDate()); }
+function T(k) { var t = TP[k], i; for (i = 1; i < arguments.length; i++) { t = t.split('{' + (i - 1) + '}').join(arguments[i]); } return t; }
+function depT(a, b) { return b ? T('dep2', a, b) : T('dep1', a); }
+function dayIdx() { return Math.round((today0().getTime() - parseD(S.start).getTime()) / 86400000); }
+function pos() {
+  var di = dayIdx(), w;
+  if (di < 0) { return {pre: -di}; }
+  w = Math.floor(di / 7) + 1;
+  if (w > 8) { return {grad: 1}; }
+  return {w: w, d: di % 7 + 1};
+}
+function unlocked(w) { return dayIdx() >= (w - 1) * 7; }
+function unlockDate(w) { var d = parseD(S.start); d.setDate(d.getDate() + (w - 1) * 7); return d; }
+function paired() { return !!(S && S.sync); }
+function solo() { return !S.sync && !S.names[1]; }
+function nm(i) { return S.names[i] || (i === 0 ? 'Me' : 'My spouse'); }
+function other() { return S.who === 0 ? 1 : 0; }
+function isDone(w, d, who) {
+  if (d === 6) { return !!S.dates[w]; }
+  if (d === 7) { return !!(S.revDone[w] && S.revDone[w][who]); }
+  var k = w + '-' + d; return !!(S.done[k] && S.done[k][who]);
+}
+function bothDone(w, d) { return isDone(w, d, 0) && (solo() || isDone(w, d, 1)); }
+function markDone(w, d) { var k = w + '-' + d; if (!S.done[k]) { S.done[k] = [0, 0]; } S.done[k][S.who] = new Date().getTime(); save(); q('done:' + k, S.done[k][S.who]); }
+function dayTitle(w, d) {
+  var x = W[w - 1];
+  if (d === 1) { return 'This week’s theme: ' + x.t; }
+  if (d === 6) { return 'Date night: ' + x.date.t; }
+  if (d === 7) { return 'Our week'; }
+  return x.d[d - 2].t;
+}
+function countDone(who) { var n = 0, w, d; for (w = 1; w <= 8; w++) { for (d = 1; d <= 7; d++) { if (isDone(w, d, who)) { n++; } } } return n; }
+function go(n, a, b) { V = {n: n, a: a, b: b}; render(); window.scrollTo(0, 0); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.className = 'on'; setTimeout(function () { e.className = ''; }, 2200); }
+function share(text) {
+  if (navigator.share) { try { navigator.share({text: text})['catch'](function () {}); return; } catch (e) {} }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast('Copied. Paste it into a message'); }, function () { toast('Could not copy'); }); return; }
+  toast('Press and hold the text to copy it');
+}
+function verseCard(v) {
+  return '<details class="verse"' + (S.set.bible ? ' open' : '') + '><summary>What the Bible says</summary><p class="vt">“' + esc(v[1]) + '”</p><p class="vr">' + esc(v[0]) + T('vlabel') + '</p><p class="vn">' + esc(v[2]) + '</p></details>';
+}
+function btn(a, label, p, cls) { return '<button class="btn ' + (cls || '') + '" data-a="' + a + '"' + (p != null ? ' data-p="' + esc(p) + '"' : '') + '>' + label + '</button>'; }
+function back(label, a, p) { return '<button class="back" data-a="' + a + '"' + (p != null ? ' data-p="' + esc(p) + '"' : '') + '>‹ ' + label + '</button>'; }
+
+function uidn() { return new Date().getTime().toString(36) + Math.floor(Math.random() * 1679616).toString(36); }
+function q(k, v) {
+  var o, i;
+  if (S && S.grp) { clearTimeout(GT); GT = setTimeout(gpoll, 2500); }
+  if (!S || !S.sync) { return; }
+  o = S.sync.out;
+  for (i = o.length - 1; i >= 0; i--) { if (o[i].k === k) { o.splice(i, 1); } }
+  o.push({k: k, v: String(v)});
+  save();
+  clearTimeout(SYNCT); SYNCT = setTimeout(sync, 1200);
+}
+function pushAll() {
+  var me = S.sync.me, k, w, i, e;
+  for (k in S.done) { if (S.done.hasOwnProperty(k) && S.done[k][me]) { q('done:' + k, S.done[k][me]); } }
+  for (w = 1; w <= 8; w++) {
+    if (S.dates[w]) { q('date:' + w, S.dates[w]); }
+    if (S.revDone[w] && S.revDone[w][me]) { q('rev:' + w, JSON.stringify((S.rev[w] && S.rev[w][me]) || [])); }
+  }
+  for (i = 0; i < S.dep.length; i++) { e = S.dep[i]; if (!e.id) { e.id = uidn(); } if (e.w === me) { q('dep:' + e.id, JSON.stringify({a: e.a, b: e.b, ts: e.ts})); } }
+  for (i = 0; i < S.meet.length; i++) { e = S.meet[i]; q('meet:' + e.ts, JSON.stringify({c: e.c, next: e.next || ''})); }
+  if (S.vow.length) { q('vow', JSON.stringify(S.vow)); }
+}
+function swapIdx() {
+  var k, w, i;
+  function sw(a) { var t; if (a) { t = a[0]; a[0] = a[1]; a[1] = t; } }
+  for (k in S.done) { if (S.done.hasOwnProperty(k)) { sw(S.done[k]); } }
+  for (k in S.notes) { if (S.notes.hasOwnProperty(k)) { sw(S.notes[k]); } }
+  for (w = 1; w <= 8; w++) { sw(S.first[w]); sw(S.rev[w]); sw(S.revDone[w]); }
+  for (i = 0; i < S.dep.length; i++) { S.dep[i].w = S.dep[i].w === 0 ? 1 : 0; }
+}
+function applyItems(items) {
+  var ch = 0, i, it, m, k, who, v, j, hit, o;
+  for (i = 0; i < items.length; i++) {
+    it = items[i]; k = String(it.k); who = +it.who; v = it.v;
+    try {
+      if ((m = /^done:(\d-\d)$/.exec(k)) && (who === 0 || who === 1)) {
+        if (!S.done[m[1]]) { S.done[m[1]] = [0, 0]; }
+        if (!S.done[m[1]][who]) { S.done[m[1]][who] = +v || 1; ch = 1; }
+      } else if ((m = /^date:(\d)$/.exec(k))) {
+        if (!S.dates[+m[1]]) { S.dates[+m[1]] = +v || 1; ch = 1; }
+      } else if ((m = /^rev:(\d)$/.exec(k)) && (who === 0 || who === 1)) {
+        if (!S.revDone[+m[1]]) { S.revDone[+m[1]] = [0, 0]; }
+        if (!S.rev[+m[1]]) { S.rev[+m[1]] = [[], []]; }
+        if (who !== S.sync.me || !S.revDone[+m[1]][who]) { S.rev[+m[1]][who] = JSON.parse(v) || []; if (!S.revDone[+m[1]][who]) { S.revDone[+m[1]][who] = 1; ch = 1; } }
+      } else if ((m = /^dep:(.+)$/.exec(k)) && (who === 0 || who === 1)) {
+        hit = 0; for (j = 0; j < S.dep.length; j++) { if (S.dep[j].id === m[1]) { hit = 1; } }
+        if (!hit) { o = JSON.parse(v); S.dep.push({id: m[1], w: who, a: String(o.a || ''), b: String(o.b || ''), ts: +o.ts || 0}); ch = 1; }
+      } else if ((m = /^meet:(\d+)$/.exec(k))) {
+        hit = 0; for (j = 0; j < S.meet.length; j++) { if (S.meet[j].ts === +m[1]) { hit = 1; } }
+        if (!hit) { o = JSON.parse(v); S.meet.push({ts: +m[1], c: o.c || [], next: o.next || ''}); ch = 1; }
+      } else if (k === 'vow') {
+        if (V.n !== 'vow' && v !== JSON.stringify(S.vow)) { S.vow = JSON.parse(v) || []; ch = 1; }
+      }
+    } catch (e) {}
+  }
+  if (ch) {
+    S.dep.sort(function (a, b) { return a.ts - b.ts; });
+    S.meet.sort(function (a, b) { return b.ts - a.ts; });
+  }
+  return ch;
+}
+function api(path, method, body, cb) {
+  var h = {'Content-Type': 'application/json'};
+  if (S && S.sync) { h.Authorization = 'Bearer ' + S.sync.tok; }
+  try {
+    fetch(API + path, {method: method, headers: h, body: body ? JSON.stringify(body) : undefined}).then(function (r) { return r.json().then(function (j) { cb(j || {}, r.status); }); })['catch'](function () { cb({ok: false, err: 'net'}, 0); });
+  } catch (e) { cb({ok: false, err: 'net'}, 0); }
+}
+function sync(cb) {
+  var sent, i, me;
+  if (!S || !S.sync || SYNCING) { if (typeof cb === 'function') { cb(); } return; }
+  SYNCING = 1; me = S.sync.me;
+  sent = S.sync.out.slice(0, 200);
+  for (i = 0; i < sent.length; i++) { sent[i].s = 1; }
+  api('/sync', 'POST', {since: S.sync.since || 0, items: sent, name: S.names[me], start: me === 0 ? S.start : undefined}, function (j, status) {
+    var ch = 0, o, n, ae, was;
+    SYNCING = 0;
+    if (!S || !S.sync) { if (typeof cb === 'function') { cb(); } return; }
+    if (status === 401) { S.sync = null; save(); render(); toast('Pairing ended. Your data is still on this phone'); if (typeof cb === 'function') { cb(); } return; }
+    if (j.ok) {
+      o = []; for (i = 0; i < S.sync.out.length; i++) { if (!S.sync.out[i].s) { o.push(S.sync.out[i]); } }
+      S.sync.out = o; S.sync.since = j.now; if (j.cid) { S.sync.cid = j.cid; }
+      ch = applyItems(j.items || []);
+      n = (j.names && j.names[1 - me]) || '';
+      if (n && S.names[1 - me] !== n) { S.names[1 - me] = n; ch = 1; }
+      was = S.sync.paired;
+      if (j.paired && !was) { S.sync.paired = 1; ch = 1; toast(T('pairok', n || nm(1 - me))); if (V.n === 'pair') { V = {n: 'today'}; } }
+      if (me === 1 && j.start && /^\d{4}-\d{2}-\d{2}$/.test(j.start) && j.start !== S.start) { S.start = j.start; ch = 1; }
+      save();
+      if (ch) { ae = document.activeElement; if (!(ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT'))) { render(); } }
+    } else { for (i = 0; i < S.sync.out.length; i++) { delete S.sync.out[i].s; } }
+    if (typeof cb === 'function') { cb(); }
+  });
+}
+function newDeps() { var a = [], i, e, o = 1 - S.sync.me; for (i = 0; i < S.dep.length; i++) { e = S.dep[i]; if (e.w === o && e.ts > (S.depSeen || 0)) { a.push(e); } } return a; }
+function vPair() {
+  var h = back('Me', 'nav', 'me') + '<h1>Pair with your spouse</h1>';
+  if (S.sync && !S.sync.paired) {
+    h += '<div class="card main ctr"><div class="tag">My pairing code</div><div class="tm big">' + esc(PAIR.code || '------') + '</div><p>Ask your spouse to open this app on their phone, go to “Me → Pair with your spouse’s phone”, and enter these six digits.</p><p class="hint">The code is valid for 10 minutes. This screen moves on by itself once your spouse enters it.</p>' + btn('pcode', 'Get a new code', null, 'ghost') + '</div>' + btn('unpair', 'Cancel pairing', null, 'danger');
+    return h;
+  }
+  if (S.sync) { return h + '<div class="card ok">' + T('pairedwith', esc(nm(1 - S.sync.me))) + '</div>'; }
+  h += '<p class="sub">Once paired, the two phones sync: whether each day is done, love deposits, date nights, submitted reviews, family meeting conclusions and the marriage statement.</p><div class="card soft"><b>What does not sync</b><p>Your notes, your “one thing I will do first” and apology drafts stay on your own phone.</p></div>';
+  h += '<div class="card"><h3>I will start</h3><p>Create a six-digit code for your spouse to enter.</p>' + btn('pnew', 'Create a pairing code') + '</div>';
+  h += '<div class="card"><h3>My spouse already has a code</h3><label>Enter the six-digit code</label><input id="pc" inputmode="numeric" maxlength="6" placeholder="000000">' + btn('puse', 'Pair', null, 'ghost') + '<p class="hint">After pairing, the eight-week start date follows your spouse’s setting.</p></div>';
+  return h;
+}
+
+function gFam() { if (S.sync && S.sync.cid) { return S.sync.cid; } if (!S.fam) { S.fam = 'f' + uidn(); save(); } return S.fam; }
+function gName() { var a = S.names[0], b = S.names[1]; return a && b ? a + ' & ' + b : (a || b || ''); }
+function gSum() {
+  var p = pos(), w = p.w || (p.grad ? 8 : 0), o = {w: p.grad ? 9 : w, n: (S.sync || S.names[1]) ? 2 : 1, prac: [0, 0], date: 0, rev: [0, 0]}, d, i;
+  if (!w) { return o; }
+  for (i = 0; i < 2; i++) { for (d = 1; d <= 5; d++) { if (isDone(w, d, i)) { o.prac[i]++; } } o.rev[i] = isDone(w, 7, i) ? 1 : 0; }
+  o.date = S.dates[w] ? 1 : 0;
+  return o;
+}
+function gapi(path, body, cb) {
+  var h = {'Content-Type': 'application/json'};
+  if (S && S.grp) { h.Authorization = 'Bearer ' + S.grp.tok; }
+  try {
+    fetch(API + path, {method: 'POST', headers: h, body: JSON.stringify(body || {})}).then(function (r) { return r.json().then(function (j) { cb(j || {}, r.status); }); })['catch'](function () { cb({ok: false, err: 'net'}, 0); });
+  } catch (e) { cb({ok: false, err: 'net'}, 0); }
+}
+function gpoll(cb) {
+  var g;
+  if (!S || !S.grp || GP) { if (typeof cb === 'function') { cb(); } return; }
+  GP = 1; g = S.grp;
+  gapi('/g/poll', {name: gName(), fam: gFam(), sum: gSum(), after: g.last || 0}, function (j, status) {
+    var i, ae, e;
+    GP = 0;
+    if (!S || !S.grp) { if (typeof cb === 'function') { cb(); } return; }
+    if (status === 401) { S.grp = null; save(); render(); toast('You are no longer in this group'); if (typeof cb === 'function') { cb(); } return; }
+    if (j.ok) {
+      g.role = j.role; g.code = j.g.code; g.name = j.g.name; g.at = j.g.at; g.link = j.g.link; g.fams = j.fams || [];
+      if (!g.msgs) { g.msgs = []; }
+      for (i = 0; i < (j.msgs || []).length; i++) { g.msgs.push(j.msgs[i]); if (j.msgs[i].id > (g.last || 0)) { g.last = j.msgs[i].id; } }
+      if (g.msgs.length > 120) { g.msgs = g.msgs.slice(g.msgs.length - 120); }
+      if (V.n === 'group') { g.read = g.last || 0; }
+      save();
+      ae = document.activeElement;
+      if (V.n === 'group') {
+        if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) { e = $('gmsgs'); if (e) { e.innerHTML = gMsgsHtml(); } e = $('gfams'); if (e) { e.innerHTML = gFamsHtml(); } }
+        else { e = $('gm'); if (e) { GDRAFT = e.value; } render(); }
+      } else if (g.last > (g.read || 0)) { e = $('gbadge'); if (e) { e.className = 'badge on'; } }
+    }
+    if (typeof cb === 'function') { cb(); }
+  });
+}
+function hm(ts) { var d = new Date(ts); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function gMsgsHtml() {
+  var g = S.grp, m = g.msgs || [], h = '', i, mine, f = gFam();
+  if (!m.length) { return '<p class="hint">No messages yet. Say hello.</p>'; }
+  for (i = 0; i < m.length; i++) {
+    mine = m[i].fam === f;
+    h += '<div class="msg ' + (mine ? 'me' : '') + '"><span class="from">' + esc(m[i].name || 'Member') + ' ' + hm(m[i].ts) + ((mine || g.role === 'L') ? ' <a data-a="gdel" data-p="' + m[i].id + '">Delete</a>' : '') + '</span>' + esc(m[i].text).replace(/\n/g, '<br>') + '</div>';
+  }
+  return h;
+}
+function gFamsHtml() {
+  var g = S.grp, f = g.fams || [], h = '', i, s, a, n = 0;
+  if (g.role === 'L') {
+    h += '<table class="board"><tr><th>Couple</th><th>Practice</th><th>Date</th><th>Review</th><th></th></tr>';
+    for (i = 0; i < f.length; i++) {
+      s = f[i].sum;
+      h += '<tr><td>' + esc(f[i].name || '(no name)') + (f[i].lead ? '<span class="from">Companion</span>' : '') + (s && s.w >= 1 && s.w <= 8 ? '<span class="from">' + T('wk', s.w) + '</span>' : (s && s.w === 9 ? '<span class="from">Finished</span>' : '<span class="from">Not started</span>')) + '</td>';
+      if (s && s.w >= 1 && s.w <= 8) {
+        h += '<td>' + s.prac[0] + (s.n === 2 ? ' · ' + s.prac[1] : '') + '<span class="from">/5 days</span></td><td>' + (s.date ? '✓' : '–') + '</td><td>' + (s.rev[0] ? '✓' : '–') + (s.n === 2 ? (s.rev[1] ? '✓' : '–') : '') + '</td>';
+      } else { h += '<td>–</td><td>–</td><td>–</td>'; }
+      h += '<td>' + (f[i].fam === gFam() ? '' : '<a data-a="ggreet" data-p="' + esc(f[i].name || '') + '">Say hi</a>') + '</td></tr>';
+    }
+    return h + '</table><p class="hint">You can only see whether each couple has done things, never anything anyone wrote. “Practice” shows how many of this week’s first five days each person completed.</p>';
+  }
+  a = [];
+  for (i = 0; i < f.length; i++) { if (f[i].date) { a.push(esc(f[i].name || 'A couple')); n++; } }
+  return n ? '<p>💞 ' + a.join('、') + '</p>' : '<p class="hint">No one has had a date yet this week. Be the first!</p>';
+}
+function vGroup() {
+  var g = S.grp, h, p = pos(), w = p.w || (p.grad ? 8 : 1), x;
+  if (!g) {
+    return '<h1>Group</h1><p class="sub">Three or four couples and one companion couple, meeting once a week for eight weeks to cheer each other on.</p>' +
+      '<div class="card"><h3>Join a group</h3><label>Group code</label><input id="gc" maxlength="6" autocapitalize="characters" placeholder="The six characters from your companion">' + btn('gjoin', 'Join') + '</div>' +
+      '<div class="card"><h3>I am a companion</h3><label>Group name</label><input id="gn" maxlength="20" placeholder="e.g. The Riverside Group"><label>Meeting time</label><input id="ga" maxlength="40" placeholder="e.g. Sundays at 8 pm"><label>Video link (optional)</label><input id="gl" maxlength="300" placeholder="https://">' + btn('gnew', 'Create a group', null, 'ghost') + '</div>' +
+      '<div class="card soft"><p>In a group, others see only each couple’s names, whether they had a date this week, and what is said in the chat. No one can see your notes, reviews or apologies.</p></div>';
+  }
+  h = '<h1>' + esc(g.name || 'Group') + '</h1><p class="sub">Group code <b>' + esc(g.code || '') + '</b>' + (g.role === 'L' ? ' · You are the companion' : '') + '</p>';
+  h += '<div class="card main"><div class="tag">Weekly meeting</div><p class="act">' + esc(g.at || 'Time not set') + '</p>' + (g.link ? '<a class="btn" href="' + esc(g.link) + '" target="_blank" rel="noopener">Join the meeting</a>' : '') + '</div>';
+  if (g.role === 'L') {
+    x = GUIDE[w - 1];
+    h += '<h3>This week’s progress</h3><div class="card" id="gfams">' + gFamsHtml() + '</div>';
+    h += '<details class="verse"><summary>' + T('guide', w) + '</summary><p><b>Welcome, 5 min</b> Each couple shares one happy thing from this week.</p><p><b>Focus, 8 min</b> ' + T('gfocus', esc(W[w - 1].t)) + '</p><p><b>Sharing, 20 min</b> Speak about yourself, not your spouse.</p><ul><li>' + esc(x.o) + '</li><li>' + esc(x.s[0]) + '</li><li>' + esc(x.s[1]) + '</li></ul><p><b>Preview and blessing, 12 min. </b> ' + (w < 8 ? T('gnext', esc(W[w].t)) : '') + 'Those who wish pray for one another and bless each home.</p><p class="vn">Note for the companion: ' + esc(x.tip) + '</p></details>';
+    h += '<details class="verse"><summary>Edit group details</summary><label>Group name</label><input id="gn" maxlength="20" value="' + esc(g.name || '') + '"><label>Meeting time</label><input id="ga" maxlength="40" value="' + esc(g.at || '') + '"><label>Video link</label><input id="gl" maxlength="300" value="' + esc(g.link || '') + '">' + btn('gset', 'Save', null, 'ghost') + '</details>';
+  } else {
+    h += '<h3>Couples who have had a date this week</h3><div class="card" id="gfams">' + gFamsHtml() + '</div>';
+  }
+  h += '<h3>Chat</h3><div id="gmsgs">' + gMsgsHtml() + '</div><div class="card"><textarea id="gm" rows="2" maxlength="600" placeholder="Say something…">' + esc(GDRAFT) + '</textarea>' + btn('gsend', 'Send') + '</div>';
+  h += btn('gleave', 'Leave this group', null, 'danger');
+  return h;
+}
+
+function svWhich() {
+  var sv = S.sv || {}, me = S.who, p = pos();
+  if (!(sv.pre && sv.pre[me])) { return 'pre'; }
+  if ((p.grad || p.w === 8) && !(sv.post && sv.post[me])) { return 'post'; }
+  if (dayIdx() >= 180 && !(sv.fu && sv.fu[me])) { return 'fu'; }
+  return '';
+}
+function svAvg(a) { var n = 0, i; if (!a) { return 0; } for (i = 0; i < a.length; i++) { n += a[i]; } return Math.round(n / a.length * 10) / 10; }
+function vSurvey() {
+  var t = SV.t || svWhich(), me = S.who, sv = S.sv || {}, h = back('Me', 'nav', 'me') + '<h1>Our check-in</h1>', i, j, nmT = {pre: 'Before starting', post: 'Week 8', fu: 'Six months on'}, a, b;
+  if (t) {
+    SV.t = t;
+    h += '<p class="sub">' + T('svintro', nmT[t], esc(nm(me))) + '</p>';
+    for (i = 0; i < SVQ.length; i++) {
+      h += '<div class="card"><label>' + (i + 1) + '. ' + SVQ[i] + '</label><div class="pills">';
+      for (j = 1; j <= 5; j++) { h += '<button class="pill num ' + (SV.a[i] === j ? 'on' : '') + '" data-a="svp" data-p="' + i + '-' + j + '">' + j + '</button>'; }
+      h += '</div></div>';
+    }
+    return h + btn('svsend', 'Send') + '<p class="hint">Scores are sent anonymously, only to measure how much the course helps overall. They carry no name and are not linked to any of your other data.</p>';
+  }
+  a = sv.pre && sv.pre[me]; b = (sv.fu && sv.fu[me]) || (sv.post && sv.post[me]);
+  h += '<div class="card main ctr"><div class="tag">' + T('svavg', esc(nm(me))) + '</div><div class="tm big">' + svAvg(a) + (b ? ' → ' + svAvg(b) : '') + '</div><p>' + (b ? T('svfromto', (sv.fu && sv.fu[me]) ? nmT.fu : nmT.post) : 'Take it again in Week 8 to see the change.') + '</p></div>';
+  h += '<table class="board"><tr><th>Statement</th><th>Before starting</th>' + (b ? '<th>After</th>' : '') + '</tr>';
+  for (i = 0; i < SVQ.length; i++) { h += '<tr><td>' + SVQ[i] + '</td><td>' + (a ? a[i] : '–') + '</td>' + (b ? '<td>' + b[i] + (b[i] > a[i] ? ' ↑' : '') + '</td>' : '') + '</tr>'; }
+  return h + '</table><p class="hint">There is no good or bad score. It simply shows you where you are.</p>';
+}
+function wake(on) {
+  try {
+    if (on && navigator.wakeLock && !WL) { navigator.wakeLock.request('screen').then(function (l) { WL = l; })['catch'](function () {}); }
+    if (!on && WL) { WL.release(); WL = null; }
+  } catch (e) {}
+}
+function vHost() {
+  var h, i, u, L, sg, x;
+  if (HOST.u < 0) {
+    h = back('Me', 'nav', 'me') + '<h1>Fun Day host page</h1><p class="sub">Connect to a large screen and tap each unit in order. The teaching is all in the videos; the host only needs to follow the page.</p>';
+    for (i = 0; i < SCHED.length; i++) {
+      u = SCHED[i];
+      h += '<div class="card row" data-a="hunit" data-p="' + i + '"><div><span class="wn">' + u[0] + ' ' + T('min', u[2]) + '</span><b>' + u[1] + (u[3] >= 0 ? ' ' + LESSON[u[3]].t : '') + '</b>' + (u[3] >= 0 ? '<p>' + LESSON[u[3]].s + '</p>' : '') + '</div><span class="arr">›</span></div>';
+    }
+    return h;
+  }
+  u = SCHED[HOST.u];
+  h = back('Schedule', 'hunit', '-1') + '<div class="wk">' + u[0] + ' ' + T('min', u[2]) + '</div>';
+  if (u[3] < 0) {
+    h += '<h1>' + u[1] + '</h1><div class="read"><p>' + u[4] + '</p></div>';
+    if (u[3] === -2) { h += '<div class="card main ctr"><div class="tag">Date card ' + (HOST.card + 1) + ' / ' + LUNCH.length + '</div><p class="act big">' + LUNCH[HOST.card] + '</p>' + btn('hcard', 'Next card', null, 'ghost') + '</div>'; }
+    h += '<div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : u[2] + ':00') + '</div>' + (HOST.end ? btn('hstop', 'Stop the timer', null, 'ghost') : btn('hgo', T('countdown', u[2]), u[2])) + '</div>';
+  } else {
+    L = LESSON[u[3]];
+    h += '<h1>' + u[1] + ' ' + L.t + '</h1><p class="sub">' + L.s + '</p><div class="pills">';
+    for (i = 0; i < SEG.length; i++) { h += '<button class="pill ' + (HOST.seg === i ? 'on' : '') + '" data-a="hseg" data-p="' + i + '">' + SEG[i][0] + ' ' + T('minshort', SEG[i][1]) + '</button>'; }
+    h += '</div>';
+    if (HOST.seg < 0) { h += '<div class="card soft"><p>Each session has four parts: video 18 min, couple conversation 20 min, activity 7 min, writing down an action 5 min. Tap a part above to begin.</p></div>'; }
+    else {
+      sg = SEG[HOST.seg];
+      h += '<div class="card main"><div class="tag">' + sg[0] + ' ' + sg[2] + '</div>';
+      if (HOST.seg === 0) { x = VIDEO[u[3]]; h += x ? '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(x) + '" allowfullscreen></iframe></div>' : '<p class="act">' + T('playvid', u[3] + 1) + '</p><p class="hint">Once the video is published it will appear here.</p>'; }
+      else if (HOST.seg === 1) { h += '<ul class="bigl"><li>' + L.talk[0] + '</li><li>' + L.talk[1] + '</li></ul><p class="hint">Each couple talks privately, out of others’ hearing. Please play soft music.</p>'; }
+      else if (HOST.seg === 2) { h += '<p class="act big">' + L.play + '</p>'; }
+      else { h += '<p class="act big">One thing I will do first</p><p>Write only what I can do myself, not what my spouse should do.</p>'; }
+      h += '</div><div class="card ctr"><div id="htm" class="tm big">' + (HOST.end ? '' : sg[1] + ':00') + '</div>' + (HOST.end ? btn('hstop', 'Stop the timer', null, 'ghost') : btn('hgo', T('countdown', sg[1]), sg[1])) + '</div>';
+    }
+  }
+  if (HOST.u < SCHED.length - 1) { h += btn('hunit', 'Next: ' + SCHED[HOST.u + 1][1], HOST.u + 1, 'ghost'); }
+  return h;
+}
+function gradImage() {
+  var c = document.createElement('canvas'), ctx, y, f = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif', url, d0 = parseD(S.start), d1 = parseD(S.start), i;
+  d1.setDate(d1.getDate() + 55);
+  c.width = 1080; c.height = 1350; ctx = c.getContext('2d');
+  if (!ctx) { toast('This browser cannot create the image'); return; }
+  ctx.fillStyle = '#FBF5EC'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = '#E9C9A8'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, 964, 1234);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#A88B76'; ctx.font = '36px ' + f; ctx.fillText('321 Couples Together · Eight weeks completed', 540, 190);
+  ctx.fillStyle = '#C8553D'; ctx.font = 'bold 84px ' + f; ctx.fillText(nm(0) + (S.names[1] ? ' ♥ ' + S.names[1] : ''), 540, 330);
+  ctx.fillStyle = '#8A6A55'; ctx.font = '34px ' + f; ctx.fillText(ymd(d0) + ' ～ ' + ymd(d1), 540, 400);
+  ctx.fillStyle = '#3B2A22'; ctx.font = 'bold 54px ' + f;
+  ctx.fillText(T('ndates', dateCount()), 540, 540);
+  ctx.fillText(T('ndeps', S.dep.length), 540, 630);
+  ctx.fillText(T('nmeets', S.meet.length), 540, 720);
+  y = 860;
+  if (S.vow[0] || S.vow[2]) {
+    ctx.fillStyle = '#A88B76'; ctx.font = '32px ' + f; ctx.fillText('Our marriage statement', 540, y); y += 60;
+    ctx.fillStyle = '#3B2A22'; ctx.font = '40px ' + f;
+    if (S.vow[0]) { y = wrapText(ctx, T('vowline0', S.vow[0]), 540, y, 840, 58); }
+    if (S.vow[2]) { y = wrapText(ctx, T('vowline2', S.vow[2]), 540, y, 840, 58); }
+  }
+  ctx.fillStyle = '#8A6A55'; ctx.font = '30px ' + f; ctx.fillText('A threefold cord is not quickly broken.  Ecclesiastes 4:12', 540, 1210);
+  ctx.fillStyle = '#B9A594'; ctx.font = '24px ' + f; ctx.fillText('Xinpu Friend Church · Kingdom 321 Air Fellowship', 540, 1258);
+  try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { toast('Could not create the image'); return; }
+  $('gout').innerHTML = '<img class="vimg" alt="Graduation card" src="' + url + '"><a class="btn ghost" download="graduation-card.jpg" href="' + url + '">Download image</a><p class="hint">You can also press and hold the image to save it.</p>';
+}
+
+function vOnboard() {
+  return '<div class="hero"><div class="logo">💞</div><h1>321 Couples Together</h1><p>The eight weeks after the Fun Day: five minutes a day, one date a week.</p></div>' +
+    '<div class="card"><label>My name</label><input id="n0" maxlength="12" placeholder="e.g. David">' +
+    '<label>My spouse’s name</label><input id="n1" maxlength="12" placeholder="e.g. Sarah (may be left blank)">' +
+    '<p class="hint">If you share this phone, you can switch “who is using it” at the top of the screen. If you each use your own phone, leave your spouse’s name blank.</p>' +
+    '<label>First day of the eight weeks</label><input id="sd" type="date" value="' + ymd(today0()) + '">' +
+    '<p class="hint">Usually the day after the Fun Day. Every seven days the next week opens automatically.</p></div>' +
+    '<div class="card soft"><b>What you write stays on this phone.</b><p>Notes, reviews and apology drafts are never uploaded and no one else can see them. Clearing your browser data deletes them too.</p></div>' +
+    btn('start', 'Begin the eight weeks');
+}
+
+function vToday() {
+  var p = pos(), h = '', x, done, t, dn, nd, i;
+  if (S.pause) { h += '<div class="card warn" data-a="tool" data-p="pause"><b>Paused</b> <span id="pz"></span> Tap to view</div>'; }
+  if (p.pre) {
+    h += '<div class="card"><h2>' + T('startson', showD(parseD(S.start))) + '</h2><p>' + T('prestart', p.pre) + '</p></div>';
+  } else if (p.grad) {
+    h += '<div class="card grad"><div class="logo">🎉</div><h2>Eight weeks completed</h2><p>' + esc(nm(0)) + (solo() ? '' : ' and ' + esc(nm(1))) + ', thank you for walking this far together.</p><p>Eight weeks is not the end. It is the start of your family’s new habits. Keep at least one date night a month; the Toolbox is always here.</p>' + btn('gcard', 'Make a graduation card') + '<div id="gout"></div>' + btn('tab', 'See our marriage statement', 'vow', 'ghost') + '</div>';
+    h += '<div class="card"><h3>Our eight weeks</h3><p>' + T('donen', esc(nm(0)), countDone(0)) + (solo() ? '' : T('sep') + T('donen', esc(nm(1)), countDone(1))) + T('sep2') + T('ndates', dateCount()) + '</p>' + btn('nav', 'Look back over the eight weeks', 'weeks', 'ghost') + '</div>';
+  } else {
+    x = W[p.w - 1];
+    done = isDone(p.w, p.d, S.who);
+    h += '<div class="wk">' + T('wd', p.w, p.d) + '</div><h1 class="th">' + esc(x.t) + '</h1><p class="sub">This week’s tool: ' + esc(x.tn) + '</p>';
+    h += '<div class="card main"><div class="tag">Today’s practice</div><h2>' + esc(dayTitle(p.w, p.d)) + '</h2>';
+    if (p.d >= 2 && p.d <= 5) { h += '<p class="act">' + esc(x.d[p.d - 2].a) + '</p>'; }
+    h += btn('day', done ? 'Read again' : 'Start today’s practice', p.w + '-' + p.d, done ? 'ghost' : '') + '</div>';
+    h += '<div class="chips"><span class="chip ' + (isDone(p.w, p.d, 0) ? 'ok' : '') + '">' + (isDone(p.w, p.d, 0) ? '✓ ' : '') + esc(nm(0)) + '</span>';
+    if (!solo()) { h += '<span class="chip ' + (isDone(p.w, p.d, 1) ? 'ok' : '') + '">' + (isDone(p.w, p.d, 1) ? '✓ ' : '') + esc(nm(1)) + '</span>'; }
+    h += '</div>';
+    if (bothDone(p.w, p.d)) { h += '<div class="card ok">' + (solo() ? 'Done for today. Well done!' : 'We both did it today!') + '</div>'; }
+    dn = S.dates[p.w];
+    if (dn) { t = 'We have had our date this week 💞'; } else if (p.d < 6) { t = T('datein', 6 - p.d); } else if (p.d === 6) { t = 'Tonight is date night'; } else { t = 'No date yet this week. Today is a fine day for it'; }
+    h += '<div class="card row" data-a="date" data-p="' + p.w + '"><div><b>Date night</b><p>' + t + '</p></div><span class="arr">›</span></div>';
+  }
+  if (S.sync) { nd = newDeps(); for (i = 0; i < nd.length && i < 3; i++) { h = '<div class="card ok" data-a="tool" data-p="deposit">💛 ' + esc(nm(nd[i].w)) + T('colon') + depT(esc(nd[i].a), esc(nd[i].b)) + '</div>' + h; } }
+  if (svWhich() && !p.pre) { h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 ' + (svWhich() === 'pre' ? 'Before you begin, take a one-minute check-in' : (svWhich() === 'post' ? 'Eight weeks on: take the check-in again' : 'Six months on: take the check-in again')) + '</b><p>Ten statements to see where you are</p></div><span class="arr">›</span></div>'; }
+  h += '<div class="card row" data-a="nav" data-p="weeks"><div><b>📅 Eight-week progress</b><p>Look back or catch up on any day</p></div><span class="arr">›</span></div>';
+  if (!S.sync && !S.names[1]) { h += '<div class="card row" data-a="nav" data-p="pair"><div><b>📱 Pair with your spouse’s phone</b><p>Once paired, you can each see whether the other has finished today</p></div><span class="arr">›</span></div>'; }
+  h += '<div class="card row" data-a="tool" data-p="deposit"><div><b>💛 Send a thank-you</b><p>' + T('mydeps', depCount(S.who)) + '</p></div><span class="arr">›</span></div>';
+  return h;
+}
+function depCount(who) { var n = 0, i; for (i = 0; i < S.dep.length; i++) { if (S.dep[i].w === who) { n++; } } return n; }
+function dateCount() { var n = 0, w; for (w = 1; w <= 8; w++) { if (S.dates[w]) { n++; } } return n; }
+
+function vDay(w, d) {
+  var x = W[w - 1], k = w + '-' + d, h, it, done = isDone(w, d, S.who), val;
+  h = back('Today', 'nav', 'today') + '<div class="wk">' + T('wd', w, d) + '</div>';
+  if (d === 1) {
+    val = (S.first[w] && S.first[w][S.who]) || '';
+    h += '<h1>' + esc(x.t) + '</h1><div class="read">' + para(x.intro) + '</div>' + verseCard(x.v1) +
+      '<div class="card"><label>This week, one thing I will do first</label><textarea data-bind="first:' + w + '" rows="3" placeholder="Write only what I can do myself, not what my spouse should do.">' + esc(val) + '</textarea></div>' +
+      (x.tool === 'hug' ? '<div class="card"><b>This week’s habit</b><p>' + T('hug', esc(x.tn)) + '</p></div>' : '<div class="card row" data-a="tool" data-p="' + x.tool + '"><div><b>This week’s tool</b><p>' + esc(x.tn) + '</p></div><span class="arr">›</span></div>');
+  } else {
+    it = x.d[d - 2];
+    val = (S.notes[k] && S.notes[k][S.who]) || '';
+    h += '<h1>' + esc(it.t) + '</h1><div class="read">' + para(it.r) + '</div>' +
+      '<div class="card main"><div class="tag">Today’s small action</div><p class="act">' + esc(it.a) + '</p></div>' + verseCard(it.v) +
+      '<div class="card"><label>My notes (only I can see these)</label><textarea data-bind="note:' + k + '" rows="3">' + esc(val) + '</textarea></div>';
+  }
+  h += done ? '<div class="card ok">✓ ' + esc(nm(S.who)) + ' done</div>' : btn('done', d === 1 ? 'I have written it' : 'I did it', k);
+  return h;
+}
+
+function vWeeks() {
+  var h = back('Today', 'nav', 'today') + '<h1>Eight weeks</h1><p class="sub">Every seven days the next week opens. Anything you miss can be caught up or skipped.</p>', w, d, x, open, p = pos(), cur = p.w || (p.grad ? 8 : 0);
+  for (w = 1; w <= 8; w++) {
+    x = W[w - 1]; open = unlocked(w);
+    h += '<div class="card wkc ' + (open ? '' : 'lock') + '"><div class="wkh"' + (open ? ' data-a="wtog" data-p="' + w + '"' : '') + '><div><span class="wn">' + T('wk', w) + '</span><b>' + esc(x.t) + '</b><p>' + (open ? esc(x.tn) : '🔒 ' + T('opens', showD(unlockDate(w)))) + '</p></div>' + (open ? '<span class="arr">' + (V.a === w || (V.a == null && w === cur) ? '⌄' : '›') + '</span>' : '') + '</div>';
+    if (open && (V.a === w || (V.a == null && w === cur))) {
+      h += '<div class="days">';
+      for (d = 1; d <= 7; d++) {
+        h += '<div class="dayr" data-a="day" data-p="' + w + '-' + d + '"><span class="dk ' + (isDone(w, d, S.who) ? 'ok' : '') + '">' + (isDone(w, d, S.who) ? '✓' : d) + '</span><span>' + esc(dayTitle(w, d)) + '</span></div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+function vTools() {
+  var p = pos(), cur = p.w ? W[p.w - 1].tool : '', h = '<h1>Toolbox</h1><p class="sub">The six tools from the Fun Day, ready whenever you need them.</p><div class="grid">', i, t;
+  for (i = 0; i < TOOLS.length; i++) {
+    t = TOOLS[i];
+    h += '<div class="tool" data-a="tool" data-p="' + t[0] + '">' + (cur === t[0] ? '<span class="now">This week</span>' : '') + '<div class="ti">' + t[3] + '</div><b>' + t[1] + '</b><p>' + t[2] + '</p></div>';
+  }
+  return h + '</div>';
+}
+
+function vDeposit() {
+  if (S.sync) { S.depSeen = new Date().getTime(); save(); }
+  var h = back('Toolbox', 'nav', 'tools') + '<h1>Love deposits</h1><p class="sub">One specific thank-you a day. Record only what you deposit, never what your spouse owes.</p>', i, e, n = 0;
+  h += '<div class="card"><label>Thank you for … today</label><input id="da" maxlength="60" placeholder="filling my water bottle"><label>It made me feel …</label><input id="db" maxlength="60" placeholder="thought of">' + (S.sync ? btn('dep', 'Make a deposit and send it') + '<p class="hint">Your spouse will see it when they open the app.</p></div>' : btn('dep', 'Make a deposit and share it') + '<p class="hint">This opens your phone’s share menu so you can send it through your usual messaging app.</p></div>');
+  h += '<h3>' + T('ledger', esc(nm(S.who)), depCount(S.who)) + '</h3>';
+  for (i = S.dep.length - 1; i >= 0 && n < 30; i--, n++) {
+    e = S.dep[i];
+    h += '<div class="card dep"><span class="from">' + esc(nm(e.w)) + ' ' + showD(new Date(e.ts)) + '</span>' + depT(esc(e.a), esc(e.b)) + '</div>';
+  }
+  if (!S.dep.length) { h += '<p class="hint">No deposits yet. Make the first one today.</p>'; }
+  return h;
+}
+
+function vTalk() {
+  var who = TK.who;
+  return back('Toolbox', 'nav', 'tools') + '<div class="talk"><p class="sub">Speaker card</p><div class="spk">Speaking now</div><div class="spn">' + esc(solo() ? (who === 0 ? nm(0) : 'My spouse') : nm(who)) + '</div><div class="spk">has the card</div><div id="tkt" class="tm">0:00</div>' +
+    '<div class="card soft"><b>The speaker</b><p>Two or three sentences at a time, only about how “I” feel.</p><b>The listener</b><p>Only repeat back: “So what you mean is… Is that right?” No rebuttal, no explaining, no advice.</p></div>' + btn('swap', 'I am done. Your turn') + '</div>';
+}
+
+function vPause() {
+  var h = back('Toolbox', 'nav', 'tools') + '<h1>Pause and repair</h1>', i, f;
+  if (S.pause) {
+    h += '<div class="card main ctr"><div class="tag">Paused</div><div id="pzb" class="tm big">--:--</div><p>Step away, have some water, breathe deeply. Do not keep arguing in your head.</p>' + btn('pstop', 'I am back', null, 'ghost') + '</div>';
+  } else {
+    h += '<p class="sub">Nothing said in anger helps. Whoever calls the pause is responsible for coming back when the time is up.</p>' + btn('pstart', 'We need a 20-minute pause');
+  }
+  h += '<h3>Repair phrases</h3><p class="hint">Tap the star to save the ones you could really say. Use one of them as your first sentence when you come back.</p>';
+  for (i = 0; i < REPAIR.length; i++) {
+    f = S.fav.indexOf(i) >= 0;
+    if (f) { h += '<div class="card rp" data-a="fav" data-p="' + i + '"><span>' + REPAIR[i] + '</span><span class="star on">★</span></div>'; }
+  }
+  for (i = 0; i < REPAIR.length; i++) {
+    f = S.fav.indexOf(i) >= 0;
+    if (!f) { h += '<div class="card rp" data-a="fav" data-p="' + i + '"><span>' + REPAIR[i] + '</span><span class="star">☆</span></div>'; }
+  }
+  return h;
+}
+
+function vSorry() {
+  var q = ['I did…', 'That made you feel…', 'I am sorry. Please forgive me.', 'From now on I will…'], h = back('Toolbox', 'nav', 'tools') + '<h1>The complete apology</h1><p class="sub">When you have written it, put the phone down, look at your spouse and say it aloud. Nothing written here is saved.</p>', i;
+  for (i = 0; i < 4; i++) {
+    h += '<div class="card"><label>' + (i + 1) + '. ' + q[i] + '</label>' + (i === 2 ? '<p class="hint">Just say this one as it is. Then wait for your spouse to respond, without hurrying them.</p>' : '<textarea class="sr" rows="2"></textarea>') + '</div>';
+  }
+  return h + btn('sclear', 'Clear', null, 'ghost') + '<div class="card soft"><p>For serious harm such as an affair, violence or addiction, please do not rely on this tool alone. Tap “I need help” at the bottom of the page.</p></div>';
+}
+
+function vMeet() {
+  var h = back('Toolbox', 'nav', 'tools') + '<h1>Family meeting</h1><p class="sub">Once a week, thirty minutes. When you talk at a set time, you do not have to talk in the middle of a crisis.</p>', i, m, dft = S.meetDraft || [];
+  for (i = 0; i < AGENDA.length; i++) {
+    h += '<div class="card"><label>' + (i + 1) + '. ' + AGENDA[i][0] + '</label><p class="hint">' + AGENDA[i][1] + '</p><textarea data-bind="meet:' + i + '" rows="2" placeholder="What we agreed">' + esc(dft[i] || '') + '</textarea></div>';
+  }
+  h += '<div class="card"><label>Date of the next meeting</label><input type="date" data-bind="meetnext" value="' + esc(S.meetNext || '') + '"></div>' + btn('msave', 'End the meeting and save');
+  if (S.meet.length) {
+    h += '<h3>Last meeting</h3>';
+    m = S.meet[0];
+    h += '<div class="card"><span class="from">' + showD(new Date(m.ts)) + '</span>';
+    for (i = 0; i < AGENDA.length; i++) { if (m.c[i]) { h += '<p><b>' + AGENDA[i][0] + '</b> ' + esc(m.c[i]) + '</p>'; } }
+    h += '</div>';
+  }
+  return h;
+}
+
+function vVow() {
+  var q = ['What our family values most', 'We want to be a couple who…', 'In the coming year, together we will'], h = back('Toolbox', 'nav', 'tools') + '<h1>Marriage statement</h1><p class="sub">Write it together. When it is done you can turn it into an image to print and hang at home.</p>', i;
+  for (i = 0; i < 3; i++) { h += '<div class="card"><label>' + q[i] + '</label><textarea data-bind="vow:' + i + '" rows="2">' + esc(S.vow[i] || '') + '</textarea></div>'; }
+  return h + btn('vimg', 'Make it an image') + '<div id="vout"></div>';
+}
+
+function vDate(w) {
+  var p = pos(), h, x, i, opts = '';
+  if (!w) { w = p.w || (p.grad ? 8 : 1); }
+  x = W[w - 1];
+  h = '<h1>Date night</h1><p class="sub">' + T('dateintro', dateCount()) + '</p>';
+  for (i = 1; i <= 8; i++) { if (unlocked(i) || i === 1) { opts += '<button class="pill ' + (i === w ? 'on' : '') + '" data-a="date" data-p="' + i + '">' + T('wk', i) + '</button>'; } }
+  h += '<div class="pills">' + opts + '</div><div class="card main"><div class="tag">' + T('wk', w) + '</div><h2>' + esc(x.date.t) + '</h2></div><h3>Date ideas</h3><div class="card"><ul>';
+  for (i = 0; i < x.date.ideas.length; i++) { h += '<li>' + esc(x.date.ideas[i]) + '</li>'; }
+  h += '</ul></div><h3>Conversation cards</h3>';
+  for (i = 0; i < x.date.cards.length; i++) { h += '<div class="card qc"><span class="qn">' + (i + 1) + '</span>' + esc(x.date.cards[i]) + '</div>'; }
+  h += S.dates[w] ? '<div class="card ok">✓ ' + showD(new Date(S.dates[w])) + ' we had our date 💞</div>' : btn('dated', 'We had our date', w);
+  return h;
+}
+
+function vReview(w) {
+  var h = back('Today', 'nav', 'today') + '<div class="wk">' + T('wd', w, 7) + '</div><h1>Our week</h1>', me = S.who, r = S.rev[w] || [[], []], dn = S.revDone[w] || [0, 0], i, show = dn[me] && (solo() || dn[other()]);
+  h += verseCard(W[w - 1].v7);
+  if (!dn[me]) {
+    h += '<p class="sub">' + T('revof', esc(nm(me))) + (solo() ? '' : 'Answers are shown only after both of you have submitted.') + '</p>';
+    for (i = 0; i < REVQ.length; i++) { h += '<div class="card"><label>' + (i + 1) + '. ' + REVQ[i] + '</label><textarea data-bind="rev:' + w + ':' + i + '" rows="2">' + esc((r[me] && r[me][i]) || '') + '</textarea></div>'; }
+    h += btn('rsend', 'Submit my review', w);
+  } else if (!show) {
+    h += '<div class="card ok">✓ ' + T('revwait', esc(nm(me)), esc(nm(other()))) + '</div>' + (S.sync ? '' : '<p class="hint">' + T('revswitch', esc(nm(other()))) + '</p>');
+  } else {
+    for (i = 0; i < REVQ.length; i++) {
+      h += '<div class="card"><label>' + (i + 1) + '. ' + REVQ[i] + '</label><p><b>' + esc(nm(0)) + '</b> ' + esc((r[0] && r[0][i]) || '(left blank)') + '</p>' + (solo() ? '' : '<p><b>' + esc(nm(1)) + '</b> ' + esc((r[1] && r[1][i]) || '(left blank)') + '</p>') + '</div>';
+    }
+    h += '<div class="card soft"><p>After reading them together, thank each other. Do not comment on what your spouse wrote.</p></div>';
+  }
+  return h;
+}
+
+function vMe() {
+  var h = '<h1>Me</h1>';
+  h += '<div class="card"><label>My name</label><input data-bind="' + (S.sync && S.sync.me === 1 ? 'n1' : 'n0') + '" maxlength="12" value="' + esc(S.names[S.sync ? S.sync.me : 0]) + '">' +
+    (S.sync ? '<label>My spouse</label><p>' + esc(nm(1 - S.sync.me)) + (S.sync.paired ? ' (paired)' : ' (waiting for your spouse to enter the code)') + '</p>' : '<label>My spouse’s name</label><input data-bind="n1" maxlength="12" value="' + esc(S.names[1]) + '" placeholder="Leave blank if you each use your own phone">') +
+    (S.sync && S.sync.me === 1 ? '<label>Eight-week start date</label><p>' + esc(S.start) + ' (set by your spouse)</p>' : '<label>Eight-week start date</label><input type="date" data-bind="start" value="' + esc(S.start) + '"><p class="hint">Changing the start date changes when each week opens.</p>') + '</div>';
+  h += S.sync ? '<div class="card"><h3>Phone pairing</h3><p>' + (S.sync.paired ? T('pairedsync', esc(nm(1 - S.sync.me))) : 'Code created. Waiting for your spouse to enter it.') + '</p>' + (S.sync.paired ? '' : btn('nav', 'Show the code', 'pair', 'ghost')) + btn('unpair', 'Unpair', null, 'danger') + '</div>' : '<div class="card row" data-a="nav" data-p="pair"><div><b>📱 Pair with your spouse’s phone</b><p>Each on your own phone, synced automatically</p></div><span class="arr">›</span></div>';
+  h += '<div class="card"><label>Text size</label><div class="pills">' + '<button class="pill ' + (S.set.fs === 0 ? 'on' : '') + '" data-a="fs" data-p="0">Standard</button><button class="pill ' + (S.set.fs === 1 ? 'on' : '') + '" data-a="fs" data-p="1">Large</button><button class="pill ' + (S.set.fs === 2 ? 'on' : '') + '" data-a="fs" data-p="2">Extra large</button></div>';
+  h += '<label>“What the Bible says”</label><div class="pills"><button class="pill ' + (!S.set.bible ? 'on' : '') + '" data-a="bible" data-p="0">Show when tapped</button><button class="pill ' + (S.set.bible ? 'on' : '') + '" data-a="bible" data-p="1">Always show</button></div></div>';
+  h += '<div class="card"><h3>Our record</h3><p>' + T('donen', esc(nm(0)), countDone(0)) + (solo() ? '' : T('sep') + T('donen', esc(nm(1)), countDone(1))) + '</p><p>' + T('ndates', dateCount()) + T('sep2') + T('ndeps', S.dep.length) + T('sep2') + T('nmeets', S.meet.length) + '</p></div>';
+  h += '<div class="card"><label>' + T('lang') + '</label><div class="pills">' + (function () { var o = '', i; for (i = 0; i < LANGS.length; i++) { o += LANGS[i][1] ? '<a class="pill" href="' + LANGS[i][1] + '">' + LANGS[i][0] + '</a>' : '<span class="pill on">' + LANGS[i][0] + '</span>'; } return o; })() + '</div></div>';
+  h += '<div class="card soft"><b>About your data</b><p>Unpaired, everything stays on this phone and nothing is uploaded. Once paired, only completion status, love deposits, date nights, submitted reviews, family meeting conclusions and the marriage statement are synced; notes and drafts stay on your phone. In a group, others see only your names, whether you had a date this week, and chat messages; the companion can also see whether each weekly item was done.</p></div>';
+  h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 Our check-in</b><p>Before starting, in Week 8, and six months on</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 Fun Day host page</b><p>On the day: connect a large screen, follow the schedule, play and time</p></div><span class="arr">›</span></div>';
+  h += btn('nav', 'I need help', 'help', 'ghost') + btn('reset', 'Delete all my data', null, 'danger');
+  h += '<p class="sign">Xinpu Friend Church · Kingdom 321 Air Fellowship<br>Preview 0.5</p>';
+  return h;
+}
+
+function vHelp() {
+  var h = back('Back', 'nav', 'today') + '<h1>I need help</h1><div class="card warn"><b>If you or your children are in danger right now, call your local emergency number immediately.</b></div>', i;
+  h += '<div class="card"><h3>In these situations, please seek professional help first</h3><ul><li>Physical violence, threats, or living in ongoing fear</li><li>Being restricted in movement, money or contact with others</li><li>Addiction to alcohol, gambling, drugs or the like</li><li>An ongoing affair</li><li>Severe depression, or thoughts of harming yourself</li></ul><p>The tools in this app are for couples where both are safe and equal. In an unsafe relationship you do not need to apologize first or take the blame first. It is not your fault.</p></div>';
+  h += '<div class="card soft"><p>You can also contact your companion couple or the Fun Day care team privately. What you share will be kept confidential.</p><p>Nothing you tap on this page is recorded.</p></div>';
+  return h;
+}
+
+function render() {
+  var h, n = V.n, top = '', tabs = [['today', 'Today', '☀'], ['tools', 'Toolbox', '🧰'], ['dates', 'Date night', '💞'], ['group', 'Group', '🏡'], ['me', 'Me', '👤']], i, nav = '', cur;
+  document.documentElement.className = 'fs' + ((S && S.set.fs) || 0);
+  if (!S) { $('app').innerHTML = '<main>' + vOnboard() + '</main>'; return; }
+  if (n === 'today') { h = vToday(); }
+  else if (n === 'day') { h = (V.b === 6) ? vDate(V.a) : (V.b === 7 ? vReview(V.a) : vDay(V.a, V.b)); }
+  else if (n === 'weeks') { h = vWeeks(); }
+  else if (n === 'tools') { h = vTools(); }
+  else if (n === 'deposit') { h = vDeposit(); }
+  else if (n === 'talk') { h = vTalk(); }
+  else if (n === 'pause') { h = vPause(); }
+  else if (n === 'sorry') { h = vSorry(); }
+  else if (n === 'meet') { h = vMeet(); }
+  else if (n === 'vow') { h = vVow(); }
+  else if (n === 'dates') { h = vDate(V.a); }
+  else if (n === 'me') { h = vMe(); }
+  else if (n === 'help') { h = vHelp(); }
+  else if (n === 'pair') { h = vPair(); }
+  else if (n === 'group') { h = vGroup(); }
+  else if (n === 'host') { h = vHost(); }
+  else if (n === 'survey') { h = vSurvey(); }
+  else { h = vToday(); }
+  top = '<header><span class="brand">321 Couples Together</span>' + (S.sync ? (S.sync.paired ? '<span class="who">🔗 ' + esc(nm(S.sync.me)) + '</span>' : '') : (solo() ? '' : '<button class="who" data-a="who">Now: <b>' + esc(nm(S.who)) + '</b> ⇄</button>')) + '</header>';
+  cur = (n === 'day') ? (V.b === 6 ? 'dates' : 'today') : ((n === 'deposit' || n === 'talk' || n === 'pause' || n === 'sorry' || n === 'meet' || n === 'vow') ? 'tools' : (n === 'help' || n === 'pair' || n === 'host' || n === 'survey' ? 'me' : (n === 'weeks' ? 'today' : n)));
+  for (i = 0; i < tabs.length; i++) { nav += '<button class="' + (cur === tabs[i][0] ? 'on' : '') + '" data-a="nav" data-p="' + tabs[i][0] + '"><span>' + tabs[i][2] + (tabs[i][0] === 'group' ? '<i id="gbadge" class="badge' + (S.grp && n !== 'group' && (S.grp.last || 0) > (S.grp.read || 0) ? ' on' : '') + '"></i>' : '') + '</span>' + tabs[i][1] + '</button>'; }
+  $('app').innerHTML = top + '<main' + (n === 'host' ? ' class="wide"' : '') + '>' + h + '<button class="helpl" data-a="nav" data-p="help">I need help</button></main><nav>' + nav + '</nav>';
+  tick();
+}
+
+function mmss(sec) { if (sec < 0) { sec = 0; } return Math.floor(sec / 60) + ':' + pad(sec % 60); }
+function tick() {
+  var now = new Date().getTime(), e, left;
+  if (!S) { return; }
+  e = $('tkt'); if (e) { e.textContent = mmss(Math.floor((now - TK.t0) / 1000)); }
+  if (HOST.end) { left = Math.ceil((HOST.end - now) / 1000); e = $('htm'); if (e) { e.textContent = left > 0 ? mmss(left) : 'Time is up'; e.className = 'tm big' + (left <= 60 ? ' last' : ''); } if (left <= 0 && !HOST.rang) { HOST.rang = 1; if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400]); } catch (x2) {} } } }
+  if (S.pause) {
+    left = Math.ceil((S.pause - now) / 1000);
+    e = $('pz'); if (e) { e.textContent = left > 0 ? T('left', mmss(left)) : 'Time is up. Come back and talk'; }
+    e = $('pzb'); if (e) { e.textContent = left > 0 ? mmss(left) : 'Time is up'; }
+    if (left <= 0 && !S.pauseRang) { S.pauseRang = 1; save(); if (navigator.vibrate) { try { navigator.vibrate([300, 200, 300]); } catch (x) {} } if (V.n === 'pause') { toast('Time is up. Begin with a repair phrase when you come back.'); } }
+  }
+}
+
+function bind(k, v) {
+  var p = k.split(':'), w, me = S.who;
+  if (p[0] === 'first') { w = +p[1]; if (!S.first[w]) { S.first[w] = ['', '']; } S.first[w][me] = v; }
+  else if (p[0] === 'note') { if (!S.notes[p[1]]) { S.notes[p[1]] = ['', '']; } S.notes[p[1]][me] = v; }
+  else if (p[0] === 'rev') { w = +p[1]; if (!S.rev[w]) { S.rev[w] = [[], []]; } S.rev[w][me][+p[2]] = v; }
+  else if (p[0] === 'vow') { S.vow[+p[1]] = v; }
+  else if (p[0] === 'meet') { if (!S.meetDraft) { S.meetDraft = []; } S.meetDraft[+p[1]] = v; }
+  else if (p[0] === 'meetnext') { S.meetNext = v; }
+  else if (p[0] === 'n0') { S.names[0] = v; }
+  else if (p[0] === 'n1') { S.names[1] = v; if (!v && !S.sync) { S.who = 0; } }
+  else if (p[0] === 'start') { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { S.start = v; } }
+  save();
+}
+
+function wrapText(ctx, text, x, y, maxW, lh) {
+  var line = '', i, ch;
+  for (i = 0; i < text.length; i++) {
+    ch = text.charAt(i);
+    if (ch === '\n' || ctx.measureText(line + ch).width > maxW) { ctx.fillText(line, x, y); y += lh; line = (ch === '\n') ? '' : ch; }
+    else { line += ch; }
+  }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+function vowImage() {
+  var c = document.createElement('canvas'), ctx, y, q = ['What our family values most', 'We want to be a couple who', 'In the coming year, together we will'], tail = ['', '', ''], i, url, f = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  c.width = 1080; c.height = 1350; ctx = c.getContext('2d');
+  if (!ctx) { toast('This browser cannot create the image'); return; }
+  ctx.fillStyle = '#FBF5EC'; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1270);
+  ctx.strokeStyle = '#E9C9A8'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, 964, 1234);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#C8553D'; ctx.font = 'bold 76px ' + f; ctx.fillText('Our marriage statement', 540, 210);
+  ctx.fillStyle = '#8A6A55'; ctx.font = '34px ' + f; ctx.fillText(nm(0) + (S.names[1] ? '  ♥  ' + S.names[1] : ''), 540, 280);
+  y = 400;
+  for (i = 0; i < 3; i++) {
+    ctx.fillStyle = '#A88B76'; ctx.font = '34px ' + f; ctx.fillText(q[i], 540, y); y += 64;
+    ctx.fillStyle = '#3B2A22'; ctx.font = 'bold 50px ' + f; y = wrapText(ctx, (S.vow[i] || '____') + tail[i], 540, y, 840, 70); y += 60;
+  }
+  ctx.fillStyle = '#8A6A55'; ctx.font = '30px ' + f; ctx.fillText('A threefold cord is not quickly broken.  Ecclesiastes 4:12', 540, 1200);
+  ctx.fillStyle = '#B9A594'; ctx.font = '26px ' + f; ctx.fillText(ymd(today0()), 540, 1250);
+  try { url = c.toDataURL('image/jpeg', 0.92); } catch (e) { toast('Could not create the image'); return; }
+  $('vout').innerHTML = '<img class="vimg" alt="Marriage statement" src="' + url + '"><a class="btn ghost" download="marriage-statement.jpg" href="' + url + '">Download image</a><p class="hint">You can also press and hold the image to save it.</p>';
+}
+
+function act(a, p, el) {
+  var w, d, k, x, y, i, ta, s;
+  if (a === 'start') {
+    x = $('n0').value.replace(/^\s+|\s+$/g, ''); y = $('n1').value.replace(/^\s+|\s+$/g, ''); s = $('sd').value;
+    if (!x) { toast('Please enter your name first'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) { s = ymd(today0()); }
+    S = {names: [x, y], who: 0, start: s, done: {}, first: {}, notes: {}, dep: [], dates: {}, rev: {}, revDone: {}, meet: [], vow: [], fav: [], set: {fs: 0, bible: 0}, pause: 0};
+    save(); go('today'); return;
+  }
+  if (a === 'nav') { if (V.n === 'group' && $('gm')) { GDRAFT = $('gm').value; } if (p === 'group' && S.grp) { S.grp.read = S.grp.last || 0; save(); } go(p); if (p === 'group') { gpoll(); } return; }
+  if (a === 'tab') { go(p); return; }
+  if (a === 'who') { if (S.sync) { return; } S.who = other(); SV = {t: '', a: []}; save(); render(); toast(T('nowis', nm(S.who))); return; }
+  if (a === 'day') { k = p.split('-'); w = +k[0]; d = +k[1]; if (!unlocked(w)) { toast('This week has not opened yet'); return; } go('day', w, d); return; }
+  if (a === 'done') { k = p.split('-'); w = +k[0]; d = +k[1]; if (d === 1 && !(S.first[w] && S.first[w][S.who])) { toast('First write the one thing you will do this week'); return; } markDone(w, d); render(); toast(bothDone(w, d) && !solo() ? 'We both did it today!' : 'Done. Well done!'); return; }
+  if (a === 'wtog') { w = +p; go('weeks', V.a === w ? 0 : w); return; }
+  if (a === 'tool') { if (p === 'talk') { TK.who = S.who; TK.t0 = new Date().getTime(); } go(p); return; }
+  if (a === 'date') { w = +p; if (w > 1 && !unlocked(w)) { return; } go('dates', w); return; }
+  if (a === 'dated') { S.dates[+p] = new Date().getTime(); save(); q('date:' + (+p), S.dates[+p]); render(); toast(T('dated', dateCount())); return; }
+  if (a === 'dep') {
+    x = $('da').value.replace(/^\s+|\s+$/g, ''); y = $('db').value.replace(/^\s+|\s+$/g, '');
+    if (!x) { toast('First write what you want to thank your spouse for'); return; }
+    k = {id: uidn(), w: S.who, a: x, b: y, ts: new Date().getTime()}; S.dep.push(k); save(); q('dep:' + k.id, JSON.stringify({a: x, b: y, ts: k.ts})); render();
+    if (S.sync) { toast('Deposit made. Your spouse will see it when they open the app'); return; }
+    share(depT(x, y) + '💛'); return;
+  }
+  if (a === 'swap') { TK.who = TK.who === 0 ? 1 : 0; TK.t0 = new Date().getTime(); render(); return; }
+  if (a === 'pstart') { S.pause = new Date().getTime() + 20 * 60000; S.pauseRang = 0; save(); render(); return; }
+  if (a === 'pstop') { S.pause = 0; S.pauseRang = 0; save(); render(); toast('Welcome back. Begin with a repair phrase.'); return; }
+  if (a === 'fav') { i = S.fav.indexOf(+p); if (i >= 0) { S.fav.splice(i, 1); } else { S.fav.push(+p); } save(); render(); return; }
+  if (a === 'sclear') { ta = document.querySelectorAll('.sr'); for (i = 0; i < ta.length; i++) { ta[i].value = ''; } toast('Cleared'); return; }
+  if (a === 'msave') {
+    x = S.meetDraft || []; y = 0; for (i = 0; i < 6; i++) { if (x[i]) { y = 1; } }
+    if (!y) { toast('Write at least one conclusion'); return; }
+    k = {ts: new Date().getTime(), c: x.slice(0, 6), next: S.meetNext || ''}; S.meet.unshift(k); S.meetDraft = []; save(); q('meet:' + k.ts, JSON.stringify({c: k.c, next: k.next})); render(); toast('Meeting conclusions saved'); return;
+  }
+  if (a === 'vimg') { save(); q('vow', JSON.stringify(S.vow)); vowImage(); return; }
+  if (a === 'rsend') { w = +p; x = (S.rev[w] && S.rev[w][S.who]) || []; y = 0; for (i = 0; i < 5; i++) { if (x[i]) { y = 1; } } if (!y) { toast('Answer at least one question'); return; } if (!S.revDone[w]) { S.revDone[w] = [0, 0]; } S.revDone[w][S.who] = new Date().getTime(); save(); q('rev:' + w, JSON.stringify(x)); render(); return; }
+  if (a === 'pnew') {
+    if (PAIR.busy) { return; } PAIR.busy = 1; toast('Connecting…');
+    api('/pair/new', 'POST', {name: S.names[0], start: S.start}, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? 'No connection. Please try again later' : 'Could not create a code just now'); return; }
+      S.sync = {tok: j.tok, me: 0, since: 0, out: [], paired: 0, cid: j.cid || ''}; S.who = 0; PAIR.code = j.code; save(); pushAll(); go('pair');
+    }); return;
+  }
+  if (a === 'pcode') {
+    if (PAIR.busy) { return; } PAIR.busy = 1;
+    api('/pair/code', 'POST', {}, function (j) { PAIR.busy = 0; if (j.ok) { PAIR.code = j.code; render(); } else if (j.err === 'full') { sync(); } else { toast('Could not create a code just now'); } }); return;
+  }
+  if (a === 'puse') {
+    x = $('pc').value.replace(/\D/g, '');
+    if (x.length !== 6) { toast('Please enter the six-digit code'); return; }
+    if (PAIR.busy) { return; } PAIR.busy = 1; toast('Connecting…');
+    api('/pair/use', 'POST', {code: x, name: S.names[0]}, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? 'No connection. Please try again later' : (j.err === 'full' ? 'This code has already been used' : (j.err === 'slow' ? 'Too many attempts. Please try again in ten minutes' : 'The code is wrong or has expired'))); return; }
+      y = S.names[0]; swapIdx(); S.names = [j.partner || '', y]; S.who = 1;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(j.start || '')) { S.start = j.start; }
+      S.sync = {tok: j.tok, me: 1, since: 0, out: [], paired: 1, cid: j.cid || ''}; save(); pushAll(); go('today'); toast(T('pairok', j.partner || nm(0))); sync();
+    }); return;
+  }
+  if (a === 'unpair') {
+    if (!window.confirm('Unpair? What you synced to the cloud will be deleted. What is on this phone will be kept.')) { return; }
+    api('/me', 'DELETE', null, function () {});
+    S.sync = null; PAIR = {}; save(); go('me'); toast('Unpaired'); return;
+  }
+  if (a === 'gnew' || a === 'gjoin') {
+    if (PAIR.busy) { return; }
+    if (a === 'gnew') { x = $('gn').value.replace(/^\s+|\s+$/g, ''); if (!x) { toast('Please enter a group name'); return; } y = {gname: x, at: $('ga').value, link: $('gl').value.replace(/^\s+|\s+$/g, ''), name: gName(), fam: gFam()}; if (y.link && !/^https:\/\//.test(y.link)) { toast('The video link must begin with https://'); return; } }
+    else { x = $('gc').value.replace(/\s/g, '').toUpperCase(); if (x.length !== 6) { toast('Please enter the six-character group code'); return; } y = {code: x, name: gName(), fam: gFam()}; }
+    PAIR.busy = 1; toast('Connecting…');
+    gapi(a === 'gnew' ? '/g/new' : '/g/join', y, function (j) {
+      PAIR.busy = 0;
+      if (!j.ok) { toast(j.err === 'net' ? 'No connection. Please try again later' : (j.err === 'code' ? 'No group found with this code' : (j.err === 'slow' ? 'Too many attempts. Please try again in ten minutes' : (j.err === 'full' ? 'This group is full' : 'Could not complete this just now. Please try again later')))); return; }
+      S.grp = {tok: j.gtok, role: j.role, code: j.code, name: a === 'gnew' ? y.gname : '', at: '', link: '', fams: [], msgs: [], last: 0, read: 0}; save(); go('group'); gpoll(); toast(a === 'gnew' ? T('gcreated', j.code) : 'You have joined the group');
+    }); return;
+  }
+  if (a === 'gsend') {
+    x = $('gm').value.replace(/^\s+|\s+$/g, ''); if (!x) { return; }
+    $('gm').value = ''; GDRAFT = '';
+    gapi('/g/send', {text: x, name: gName()}, function (j) { if (!j.ok) { GDRAFT = x; toast(j.err === 'net' ? 'Not sent. Please check your connection' : 'Not sent. Please try again later'); if (V.n === 'group') { render(); } return; } if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } gpoll(); }); return;
+  }
+  if (a === 'gdel') { if (!window.confirm('Delete this message?')) { return; } y = +p; gapi('/g/del', {id: y}, function (j) { if (j.ok) { x = []; for (i = 0; i < S.grp.msgs.length; i++) { if (S.grp.msgs[i].id !== y) { x.push(S.grp.msgs[i]); } } S.grp.msgs = x; save(); if (V.n === 'group') { GDRAFT = $('gm') ? $('gm').value : GDRAFT; render(); } } else { toast('Could not delete'); } }); return; }
+  if (a === 'ggreet') { GDRAFT = p ? T('greet', p) : T('greet0'); render(); if ($('gm')) { $('gm').focus(); } return; }
+  if (a === 'gset') { y = {gname: $('gn').value, at: $('ga').value, link: $('gl').value.replace(/^\s+|\s+$/g, '')}; if (y.link && !/^https:\/\//.test(y.link)) { toast('The video link must begin with https://'); return; } gapi('/g/set', y, function (j) { if (j.ok) { toast('Saved'); if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } gpoll(); } else { toast('Could not save'); } }); return; }
+  if (a === 'gleave') { if (!window.confirm('Leave this group?')) { return; } gapi('/g/leave', {}, function () {}); S.grp = null; GDRAFT = ''; save(); go('group'); toast('You have left the group'); return; }
+  if (a === 'hunit') { HOST.u = +p; HOST.seg = -1; HOST.end = 0; HOST.rang = 0; HOST.card = 0; wake(HOST.u >= 0); render(); window.scrollTo(0, 0); return; }
+  if (a === 'hseg') { HOST.seg = +p; HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hgo') { HOST.end = new Date().getTime() + (+p) * 60000; HOST.rang = 0; wake(1); render(); return; }
+  if (a === 'hstop') { HOST.end = 0; HOST.rang = 0; render(); return; }
+  if (a === 'hcard') { HOST.card = (HOST.card + 1) % LUNCH.length; render(); return; }
+  if (a === 'gcard') { gradImage(); return; }
+  if (a === 'svp') { k = p.split('-'); SV.a[+k[0]] = +k[1]; x = el.parentNode.querySelectorAll('.pill'); for (i = 0; i < x.length; i++) { x[i].className = 'pill num' + (i + 1 === +k[1] ? ' on' : ''); } return; }
+  if (a === 'svsend') {
+    for (i = 0; i < SVQ.length; i++) { if (!SV.a[i]) { toast(T('svmiss', i + 1)); return; } }
+    if (!S.sv) { S.sv = {}; } if (!S.sv[SV.t]) { S.sv[SV.t] = [null, null]; }
+    S.sv[SV.t][S.who] = SV.a.slice(0, 10);
+    if (!S.aid) { S.aid = [uidn(), uidn()]; }
+    x = {aid: S.aid[S.who], t: SV.t, a: SV.a.slice(0, 10)};
+    try { fetch(API + '/survey', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(x)})['catch'](function () {}); } catch (e) {}
+    SV = {t: '', a: []}; save(); render(); window.scrollTo(0, 0); toast('Thank you. It has been recorded'); return;
+  }
+  if (a === 'fs') { S.set.fs = +p; save(); render(); return; }
+  if (a === 'bible') { S.set.bible = +p; save(); render(); return; }
+  if (a === 'reset') { if (window.confirm('Delete all data on this phone? This cannot be undone.')) { if (S.sync) { api('/me', 'DELETE', null, function () {}); } if (S.grp) { gapi('/g/leave', {}, function () {}); } try { localStorage.removeItem(KEY); } catch (e) {} S = null; V = {n: 'today'}; render(); } return; }
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== document) {
+    if (t.getAttribute && t.getAttribute('data-a')) { act(t.getAttribute('data-a'), t.getAttribute('data-p'), t); return; }
+    t = t.parentNode;
+  }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target, k = t && t.getAttribute && t.getAttribute('data-bind');
+  if (k && S) { bind(k, t.value); }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target, k = t && t.getAttribute && t.getAttribute('data-bind');
+  if (k && S) { bind(k, t.value); if (k.indexOf('vow:') === 0) { q('vow', JSON.stringify(S.vow)); } if (k === 'n0' || k === 'n1' || k === 'start') { render(); if (S.sync) { clearTimeout(SYNCT); SYNCT = setTimeout(sync, 800); } } }
+});
+S = load();
+if (S) { if (!S.set) { S.set = {fs: 0, bible: 0}; } if (!S.revDone) { S.revDone = {}; } if (!S.fav) { S.fav = []; } if (S.sync) { S.who = S.sync.me; } }
+render();
+setInterval(tick, 1000);
+setInterval(function () { if (S && S.sync && document.visibilityState !== 'hidden') { sync(); } }, 10000);
+setInterval(function () { if (S && S.grp && V.n === 'group' && document.visibilityState !== 'hidden') { gpoll(); } }, 10000);
+setInterval(function () { if (S && S.grp && V.n !== 'group' && document.visibilityState !== 'hidden') { gpoll(); } }, 120000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { sync(); gpoll(); } });
+if (S && S.sync) { sync(); }
+if (S && S.grp) { gpoll(); }
+if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js')['catch'](function () {}); }); }
+
+</script>
+</body>
+</html>
