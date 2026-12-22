@@ -56,7 +56,7 @@ ul{margin:.2rem 0;padding-left:1.2rem}li{margin:.3rem 0}
 .wkc.lock{opacity:.6}.wkc.lock .wkh{cursor:default}
 .days{border-top:1px solid #F0E4D4}.dayr{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid #F7EEE2;cursor:pointer}
 .dk{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EFE3D2;color:#8A6A55;text-align:center;line-height:1.9rem;font-size:.9rem;font-weight:700}.dk.ok{background:#4E9A57;color:#fff}
-.hero{text-align:center;padding:1.5rem 0 .5rem}.logo{font-size:3.4rem;line-height:1.2}
+.hero{text-align:center;padding:.5rem 0 .5rem}.cover{display:block;width:100%;max-width:22rem;margin:0 auto .8rem;border-radius:1.2rem;box-shadow:0 3px 12px rgba(90,50,20,.2)}.logo{font-size:3.4rem;line-height:1.2}
 .vimg{display:block;width:100%;border-radius:.8rem;margin-top:1rem;box-shadow:0 2px 8px rgba(90,50,20,.15)}
 .helpl{display:block;margin:2rem auto 0;border:0;background:none;color:#A08672;text-decoration:underline;font:inherit;font-size:.9rem;min-height:2.6rem}
 .sign{text-align:center;color:#B9A594;font-size:.8rem;margin-top:1.5rem}
@@ -595,7 +595,7 @@ function gradImage() {
 }
 
 function vOnboard() {
-  return '<div class="hero"><div class="logo">💞</div><h1>321夫妻同行</h1><p>同樂會之後的八週：每天 5 分鐘，每週一次約會。</p></div>' +
+  return '<div class="hero"><img class="cover" src="cover.jpg" alt=""><h1>321夫妻同行</h1><p>同樂會之後的八週：每天 5 分鐘，每週一次約會。</p></div>' +
     '<div class="card"><label>我的暱稱</label><input id="n0" maxlength="12" placeholder="例如：志明">' +
     '<label>另一半的暱稱</label><input id="n1" maxlength="12" placeholder="例如：春嬌（可先留空）">' +
     '<p class="hint">兩個人共用這支手機時，畫面上方可以切換「現在是誰」。各用各的手機也可以，另一半的暱稱留空就好。</p>' +
@@ -796,7 +796,7 @@ function vMe() {
   h += '<div class="card soft"><b>關於你的資料</b><p>沒有配對時，所有內容只存在這支手機裡，不會上傳。配對後，只同步完成狀態、愛的存款、約會夜、送出的回顧、家庭會議結論與婚姻宣言；筆記和草稿仍然只在你的手機。加入小家後，小家的人只看得到你們的暱稱、這週有沒有約會，和聊天室的訊息；陪伴員另外看得到每週各項「有沒有做」。</p></div>';
   h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 我們的小測驗</b><p>開始前、第 8 週、半年後各一次</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 同樂會主持頁</b><p>當天接大螢幕，照流程播放與計時</p></div><span class="arr">›</span></div>';
   h += btn('nav', '我需要幫助', 'help', 'ghost') + btn('reset', '刪除我的全部資料', null, 'danger');
-  h += '<p class="sign">貴格會新埔教會 · 國度321空中團契<br>試用版 0.5.1</p>';
+  h += '<p class="sign">貴格會新埔教會 · 國度321空中團契<br>試用版 0.5.2</p>';
   return h;
 }
 

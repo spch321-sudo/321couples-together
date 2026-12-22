@@ -56,7 +56,7 @@ ul{margin:.2rem 0;padding-left:1.2rem}li{margin:.3rem 0}
 .wkc.lock{opacity:.6}.wkc.lock .wkh{cursor:default}
 .days{border-top:1px solid #F0E4D4}.dayr{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-bottom:1px solid #F7EEE2;cursor:pointer}
 .dk{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:#EFE3D2;color:#8A6A55;text-align:center;line-height:1.9rem;font-size:.9rem;font-weight:700}.dk.ok{background:#4E9A57;color:#fff}
-.hero{text-align:center;padding:1.5rem 0 .5rem}.logo{font-size:3.4rem;line-height:1.2}
+.hero{text-align:center;padding:.5rem 0 .5rem}.cover{display:block;width:100%;max-width:22rem;margin:0 auto .8rem;border-radius:1.2rem;box-shadow:0 3px 12px rgba(90,50,20,.2)}.logo{font-size:3.4rem;line-height:1.2}
 .vimg{display:block;width:100%;border-radius:.8rem;margin-top:1rem;box-shadow:0 2px 8px rgba(90,50,20,.15)}
 .helpl{display:block;margin:2rem auto 0;border:0;background:none;color:#A08672;text-decoration:underline;font:inherit;font-size:.9rem;min-height:2.6rem}
 .sign{text-align:center;color:#B9A594;font-size:.8rem;margin-top:1.5rem}
@@ -595,7 +595,7 @@ function gradImage() {
 }
 
 function vOnboard() {
-  return '<div class="hero"><div class="logo">💞</div><h1>321 Couples Together</h1><p>The eight weeks after the Fun Gathering: five minutes a day, one date a week.</p></div>' +
+  return '<div class="hero"><img class="cover" src="cover.jpg" alt=""><h1>321 Couples Together</h1><p>The eight weeks after the Fun Gathering: five minutes a day, one date a week.</p></div>' +
     '<div class="card"><label>My name</label><input id="n0" maxlength="12" placeholder="e.g. David">' +
     '<label>My spouse’s name</label><input id="n1" maxlength="12" placeholder="e.g. Sarah (may be left blank)">' +
     '<p class="hint">If you share this phone, you can switch “who is using it” at the top of the screen. If you each use your own phone, leave your spouse’s name blank.</p>' +
@@ -796,7 +796,7 @@ function vMe() {
   h += '<div class="card soft"><b>About your data</b><p>Unpaired, everything stays on this phone and nothing is uploaded. Once paired, only completion status, love deposits, date nights, submitted reviews, family meeting conclusions and the marriage statement are synced; notes and drafts stay on your phone. In a group, others see only your names, whether you had a date this week, and chat messages; the companion can also see whether each weekly item was done.</p></div>';
   h += '<div class="card row" data-a="nav" data-p="survey"><div><b>📝 Our check-in</b><p>Before starting, in Week 8, and six months on</p></div><span class="arr">›</span></div><div class="card row" data-a="nav" data-p="host"><div><b>🎬 Fun Gathering host page</b><p>On the day: connect a large screen, follow the schedule, play and time</p></div><span class="arr">›</span></div>';
   h += btn('nav', 'I need help', 'help', 'ghost') + btn('reset', 'Delete all my data', null, 'danger');
-  h += '<p class="sign">Xinpu Friend Church · Kingdom 321 Air Fellowship<br>Preview 0.5.1</p>';
+  h += '<p class="sign">Xinpu Friend Church · Kingdom 321 Air Fellowship<br>Preview 0.5.2</p>';
   return h;
 }
 
