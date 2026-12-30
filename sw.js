@@ -1,5 +1,5 @@
 var C = 'cf321-v0.5.3';
-var FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './cover.jpg'];
+var FILES = ['./', './index.html', './eco321.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './cover.jpg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
